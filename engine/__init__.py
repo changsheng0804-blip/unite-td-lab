@@ -3,7 +3,7 @@
 from .coords import BOARD_SIZE, COLS, area3x3, in_bounds, is_adjacent4, neighbors4, parse_label, to_label
 from .core import INITIAL_TAG_COUNTER, OPEN_BOARD_EMPTY, STAR_NUM, UniteEngine
 from .env import UniteEnv, parse_action
-from .rng import PieceStream
+from .rng import PieceStream, salted_seed
 from .fast_sim import FastState, apply_placement, evaluate_afterstate
 from .models import Action, GameStats, Piece, StepResult
 from .policies import GreedyScorePolicy, HeuristicAfterstatePolicy, Policy, RandomPolicy
@@ -19,6 +19,7 @@ __all__ = [
     "UniteEnv",
     "parse_action",
     "PieceStream",
+    "salted_seed",
     "OPEN_BOARD_EMPTY",
     "FastState",
     "apply_placement",

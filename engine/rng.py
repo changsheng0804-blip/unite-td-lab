@@ -20,11 +20,25 @@ direction ~ U{0,1}.
 
 from __future__ import annotations
 
+import hashlib
 import os
 import random
 from typing import Optional
 
 from .models import Piece
+
+
+def salted_seed(seed: int, salt: Optional[str]) -> int:
+    """Map a public seed id (e.g. 1001) to the real stream seed using a referee-only salt.
+
+    Public seed ids are small integers, so a coding agent could brute-force them from
+    the first few pieces it sees. With a secret salt the real seed is a 64-bit value
+    nobody but the referee knows. ``salt=None`` keeps the public id (dev / baselines).
+    """
+    if not salt:
+        return int(seed)
+    digest = hashlib.sha256(f"unite-salt:{salt}:{seed}".encode()).digest()
+    return int.from_bytes(digest[:8], "big")
 
 
 def _fresh_seed() -> int:

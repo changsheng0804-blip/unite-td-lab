@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import statistics
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -18,6 +19,7 @@ from engine import (
     Policy,
     RandomPolicy,
     UniteEngine,
+    salted_seed,
 )
 
 
@@ -50,7 +52,9 @@ def play_episode(
     record_history: bool = False,
 ) -> dict[str, Any]:
     """Run one complete game episode and return collected diagnostics."""
-    eng = UniteEngine(seed=seed, record_history=record_history)
+    # UNITE_SECRET_SALT (referee-only) maps public seed ids to unguessable stream seeds,
+    # so baselines can be compared against MCP agents on exactly the same deals.
+    eng = UniteEngine(seed=salted_seed(seed, os.environ.get("UNITE_SECRET_SALT")), record_history=record_history)
     policy.reset()
 
     reroll_guard = 0
