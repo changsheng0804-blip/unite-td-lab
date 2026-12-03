@@ -53,15 +53,19 @@ class PieceStream:
     def __init__(self, seed: Optional[int]) -> None:
         self._seed = _fresh_seed() if seed is None else int(seed)
 
-    def draw(self, turn: int, attempt: int, has_adjacent_empty_pair: bool) -> tuple[Piece, bool]:
-        """Return (piece, forced_single) for this (turn, attempt)."""
+    def raw(self, turn: int, attempt: int) -> tuple[int, int, int, int]:
+        """The underlying uniform draw (r, num1, num2, direction) for this (turn, attempt)."""
         # str seeding uses SHA-512 internally -> deterministic across processes/platforms.
         rng = random.Random(f"unite:{self._seed}:{turn}:{attempt}")
         r = rng.randrange(3)
         num1 = rng.randrange(1, 7)
         num2 = [v for v in range(1, 7) if v != num1][rng.randrange(5)]
         direction = rng.randrange(2)
+        return r, num1, num2, direction
 
+    def draw(self, turn: int, attempt: int, has_adjacent_empty_pair: bool) -> tuple[Piece, bool]:
+        """Return (piece, forced_single) for this (turn, attempt)."""
+        r, num1, num2, direction = self.raw(turn, attempt)
         if not has_adjacent_empty_pair:
             return Piece(kind="single", num1=num1, num2=None, direction=0), True
         if r == 0:
