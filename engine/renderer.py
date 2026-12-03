@@ -14,7 +14,9 @@ def _cell_token(val: int) -> str:
     if val == 0:
         return "."
     if val == STAR_NUM:
-        return "★"
+        # ASCII '*' instead of '★': the full-width glyph breaks column alignment
+        # in many terminals and tokenizers.
+        return "*"
     return str(val)
 
 
@@ -100,7 +102,7 @@ def render_observation(
         sections.append("=== 上一步结算反馈 ===")
         sections.append(format_step_trace(last_result))
 
-    sections.append("=== 当前棋盘 (A-E 列, 1-5 行) ===")
+    sections.append("=== 当前棋盘 (A-E 列, 1-5 行；. = 空位，* = 星星★) ===")
     sections.append(render_board_ascii(engine))
 
     empty_cnt = engine.empty_count()

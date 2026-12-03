@@ -3,16 +3,18 @@
 from __future__ import annotations
 
 import json
-import random
 from collections import deque
 from pathlib import Path
 from typing import Any, Optional
 
 from .coords import BOARD_SIZE, area3x3, in_bounds, is_adjacent4, neighbors4, to_label
 from .models import Action, GameStats, Piece, StepResult
+from .rng import PieceStream, SealedStream
 
 STAR_NUM = 7
 INITIAL_TAG_COUNTER = 100
+# A reroll spent while >= this many cells are empty counts as "open-board" (wasteful-tendency metric).
+OPEN_BOARD_EMPTY = 13
 
 
 class UniteEngine:
@@ -27,7 +29,9 @@ class UniteEngine:
         self.seed = seed
         self.initial_rerolls = initial_rerolls
         self.record_history = record_history
-        self.rng = random.Random(seed)
+        # Counter-based stream: piece at (turn, attempt) depends only on (seed, turn, attempt).
+        self._stream: PieceStream | SealedStream = PieceStream(seed)
+        self.turn_rerolls: int = 0  # rerolls already spent on the current turn
 
         self.grid: list[list[int]] = [[0] * BOARD_SIZE for _ in range(BOARD_SIZE)]
         self.tags: list[list[int]] = [[0] * BOARD_SIZE for _ in range(BOARD_SIZE)]
@@ -109,24 +113,8 @@ class UniteEngine:
     # ------------------------------------------------------------------
 
     def _generate_piece(self) -> tuple[Piece, bool]:
-        """Generate the next piece using exact original RNG probabilities and rules."""
-        has_adj = self.has_adjacent_empty_pair()
-        forced_single = False
-        if not has_adj:
-            kind: str = "single"
-            forced_single = True
-        else:
-            r = self.rng.randrange(3)
-            kind = "double" if r != 0 else "single"
-
-        num1 = self.rng.randrange(1, 7)
-        pool = [v for v in range(1, 7) if v != num1]
-        num2 = pool[self.rng.randrange(5)]
-        direction = self.rng.randrange(2)
-
-        if kind == "single":
-            return Piece(kind="single", num1=num1, num2=None, direction=0), forced_single
-        return Piece(kind="double", num1=num1, num2=num2, direction=direction), False
+        """Draw the piece for (turn, turn_rerolls) with the original probabilities and rules."""
+        return self._stream.draw(self.turn, self.turn_rerolls, self.has_adjacent_empty_pair())
 
     # ------------------------------------------------------------------
     # Validation & execution
@@ -220,10 +208,11 @@ class UniteEngine:
             old_piece = self.current_piece
             had_adj = self.has_adjacent_empty_pair()
             self.rerolls_left -= 1
+            self.turn_rerolls += 1
             self.stats.rerolls_used += 1
             self.stats.rerolls_left = self.rerolls_left
-            if self.turn < 20:
-                self.stats.rerolls_used_early += 1
+            if self.empty_count() >= OPEN_BOARD_EMPTY:
+                self.stats.rerolls_used_open_board += 1
             if had_adj:
                 self.stats.rerolls_used_with_adjacent_empty += 1
             else:
@@ -306,6 +295,7 @@ class UniteEngine:
             self.stats.max_score_in_turn = score_delta
 
         self.turn += 1
+        self.turn_rerolls = 0
         self.stats.turns = self.turn
 
         if self.empty_count() == 0:
@@ -464,14 +454,14 @@ class UniteEngine:
     # Cloning, zero-leakage simulation, and serialization
     # ------------------------------------------------------------------
 
-    def clone(self, record_history: bool = False) -> UniteEngine:
-        """Create an independent copy of the engine including RNG state."""
+    def clone(self, record_history: bool = False, sealed: bool = False) -> UniteEngine:
+        """Create an independent copy. ``sealed=True`` strips the seed and forbids future draws."""
         copy_eng = UniteEngine.__new__(UniteEngine)
-        copy_eng.seed = self.seed
+        copy_eng.seed = None if sealed else self.seed
         copy_eng.initial_rerolls = self.initial_rerolls
         copy_eng.record_history = record_history
-        copy_eng.rng = random.Random()
-        copy_eng.rng.setstate(self.rng.getstate())
+        copy_eng._stream = SealedStream() if sealed else self._stream
+        copy_eng.turn_rerolls = self.turn_rerolls
         copy_eng.grid = [row[:] for row in self.grid]
         copy_eng.tags = [row[:] for row in self.tags]
         copy_eng.tag_counter = self.tag_counter
@@ -485,10 +475,10 @@ class UniteEngine:
         return copy_eng
 
     def preview_action(self, action: Action) -> tuple[UniteEngine, StepResult]:
-        """Deterministically simulate a placement action without touching RNG or self."""
+        """Deterministically simulate a placement on a sealed clone (cannot reveal future pieces)."""
         if action.kind == "reroll":
             raise ValueError("preview_action only supports deterministic placement actions, not reroll.")
-        sim = self.clone(record_history=False)
+        sim = self.clone(record_history=False, sealed=True)
         res = sim.step(action, generate_next=False)
         return sim, res
 
@@ -498,6 +488,7 @@ class UniteEngine:
             "seed": self.seed,
             "initial_rerolls": self.initial_rerolls,
             "turn": self.turn,
+            "turn_rerolls": self.turn_rerolls,
             "score": self.score,
             "rerolls_left": self.rerolls_left,
             "game_over": self.game_over,
@@ -522,11 +513,10 @@ class UniteEngine:
         eng.initial_rerolls = int(snapshot.get("initial_rerolls", 3))
         eng.record_history = record_history
 
-        eng.rng = random.Random(eng.seed)
-        rng_state = snapshot.get("rng_state")
-        if rng_state is not None:
-            version, internal, gauss_next = rng_state
-            eng.rng.setstate((int(version), tuple(internal), gauss_next))
+        # seed=None (e.g. public puzzles) -> continuation uses a fresh, unpredictable seed.
+        # Legacy "rng_state" fields from the old shared-stream design are ignored.
+        eng._stream = PieceStream(eng.seed)
+        eng.turn_rerolls = int(snapshot.get("turn_rerolls", 0))
 
         grid_in = snapshot["grid"]
         if len(grid_in) != BOARD_SIZE or any(len(r) != BOARD_SIZE for r in grid_in):
@@ -573,7 +563,7 @@ class UniteEngine:
             turns=int(stats_in.get("turns", eng.turn)),
             rerolls_used=int(stats_in.get("rerolls_used", max(0, eng.initial_rerolls - eng.rerolls_left))),
             rerolls_left=eng.rerolls_left,
-            rerolls_used_early=int(stats_in.get("rerolls_used_early", 0)),
+            rerolls_used_open_board=int(stats_in.get("rerolls_used_open_board", 0)),
             rerolls_used_with_adjacent_empty=int(stats_in.get("rerolls_used_with_adjacent_empty", 0)),
             rerolls_used_on_island=int(stats_in.get("rerolls_used_on_island", 0)),
             invalid_attempts=int(stats_in.get("invalid_attempts", 0)),

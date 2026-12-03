@@ -8,7 +8,77 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
 
-from engine import ExpectimaxPolicy, STAR_NUM, UniteEngine, render_board_ascii
+import statistics
+
+from engine import Action, ExpectimaxPolicy, STAR_NUM, UniteEngine, render_board_ascii
+from engine.policies import GreedyScorePolicy
+from engine.search import FastHeuristicPolicy
+
+ROLLOUTS = 60          # Monte Carlo continuations per candidate move
+MAX_MOVES = 4          # distinct placements checked (Expectimax top moves) + reroll option
+ROLLOUT_SEED_BASE = 7_000_000
+
+
+def _rollout_values(snapshot: dict[str, Any], action: Action, n: int) -> list[int]:
+    """Future points gained after `action`, continuing with FastHeuristic(3-Rerolls).
+
+    Rollout k uses seed ROLLOUT_SEED_BASE + k for every candidate move (common random
+    numbers), so move-vs-move differences are paired.
+    """
+    out: list[int] = []
+    pol = FastHeuristicPolicy(use_reroll=True)
+    for k in range(n):
+        snap = dict(snapshot)
+        snap["seed"] = ROLLOUT_SEED_BASE + k
+        eng = UniteEngine.from_snapshot(snap, record_history=False)
+        base = eng.score
+        res = eng.step(action)
+        if not res.ok:
+            raise RuntimeError(f"rollout illegal {action.format()}: {res.error_message}")
+        guard = 0
+        while not eng.game_over and guard < 3000:
+            eng.step(pol.select_action(eng))
+            guard += 1
+        out.append(eng.score - base)
+    return out
+
+
+def _verify_answer(eng: UniteEngine, analysis: dict[str, Any]) -> dict[str, Any]:
+    """Monte Carlo answer key: is there a move that is clearly (paired 95% CI) best?"""
+    snap = eng.to_state_dict()
+    moves: list[Action] = []
+    for m in analysis["top_moves"]:
+        if m["action"] not in moves:
+            moves.append(m["action"])
+        if len(moves) >= MAX_MOVES:
+            break
+    if eng.rerolls_left > 0:
+        moves.append(Action.reroll())
+
+    vals = {mv.format(): _rollout_values(snap, mv, ROLLOUTS) for mv in moves}
+    ranked = sorted(vals.items(), key=lambda kv: statistics.mean(kv[1]), reverse=True)
+    best_name, best_v = ranked[0]
+    second_name, second_v = ranked[1] if len(ranked) > 1 else (None, None)
+    margin = ci = 0.0
+    verified = False
+    if second_v is not None:
+        diffs = [a - b for a, b in zip(best_v, second_v)]
+        margin = statistics.mean(diffs)
+        ci = 1.96 * statistics.stdev(diffs) / len(diffs) ** 0.5
+        verified = margin - ci > 0
+    greedy = GreedyScorePolicy().select_action(eng).format()
+    return {
+        "answer": best_name,
+        "verified": verified,
+        "margin_vs_second": round(margin, 1),
+        "margin_ci95": round(ci, 1),
+        "second_best": second_name,
+        "expectimax_agrees": analysis["recommended_action"].format() == best_name,
+        "greedy_solves": greedy == best_name,
+        "move_means": {k: round(statistics.mean(v), 1) for k, v in ranked},
+        "rollouts_per_move": ROLLOUTS,
+        "rollout_policy": "FastHeuristic(3-Rerolls)",
+    }
 
 
 def _score_candidate_puzzle(engine: UniteEngine, analysis: dict[str, Any]) -> tuple[float, str, str] | None:
@@ -76,8 +146,7 @@ def _extract_from_seed(seed: int) -> list[dict[str, Any]]:
         if scored is not None:
             p_score, category, rationale = scored
             snap = eng.to_state_dict()
-            version, internal, gauss_next = eng.rng.getstate()
-            snap["rng_state"] = [version, list(internal), gauss_next]
+            snap["seed"] = None  # public puzzles must not reveal future pieces
             candidates.append(
                 {
                     "puzzle_score": round(p_score, 2),
@@ -114,6 +183,7 @@ def _extract_from_seed(seed: int) -> list[dict[str, Any]]:
                         ],
                     },
                     "snapshot": snap,
+                    "_analysis": analysis,
                 }
             )
 
@@ -126,7 +196,7 @@ def _extract_from_seed(seed: int) -> list[dict[str, Any]]:
             if reroll_guard > 10:
                 break
 
-    # Pick at most 2 well-spaced puzzles per seed to keep dataset diverse
+    # Pick at most 2 well-spaced puzzles per seed, then verify their answer key by Monte Carlo.
     candidates.sort(key=lambda c: c["puzzle_score"], reverse=True)
     picked: list[dict[str, Any]] = []
     for cand in candidates:
@@ -134,13 +204,17 @@ def _extract_from_seed(seed: int) -> list[dict[str, Any]]:
             picked.append(cand)
             if len(picked) >= 2:
                 break
+    for cand in picked:
+        eng_v = UniteEngine.from_snapshot(cand["snapshot"], record_history=False)
+        cand["mc_check"] = _verify_answer(eng_v, cand.pop("_analysis"))
+        cand["answer"] = cand["mc_check"]["answer"]
     return picked
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Extract curated UNITE! endgame puzzles.")
     parser.add_argument("--seeds", type=int, default=30, help="Number of seeds to scan.")
-    parser.add_argument("--seed-start", type=int, default=1, help="Starting seed.")
+    parser.add_argument("--seed-start", type=int, default=2001, help="Starting seed (2001+ keeps puzzles off dev/benchmark seeds).")
     parser.add_argument("--top", type=int, default=20, help="Number of puzzles to keep.")
     parser.add_argument("--workers", type=int, default=1, help="Parallel worker processes.")
     parser.add_argument(
@@ -158,15 +232,19 @@ def main() -> None:
     else:
         nested = [_extract_from_seed(s) for s in seeds]
 
-    all_cands = [item for sub in nested for item in sub]
-    all_cands.sort(key=lambda c: c["puzzle_score"], reverse=True)
+    raw_cands = [item for sub in nested for item in sub]
+    n_raw = len(raw_cands)
+    # Keep only puzzles whose answer is clearly best under Monte Carlo; rank puzzles
+    # that one-step greedy cannot solve first (they actually test planning).
+    all_cands = [c for c in raw_cands if c["mc_check"]["verified"]]
+    all_cands.sort(key=lambda c: (not c["mc_check"]["greedy_solves"], c["puzzle_score"]), reverse=True)
 
     # Ensure category diversity while keeping highest-quality puzzles
     selected: list[dict[str, Any]] = []
     cat_counts: dict[str, int] = {}
     for cand in all_cands:
         cat = cand["category"]
-        if cat_counts.get(cat, 0) < max(3, args.top // 2):
+        if cat_counts.get(cat, 0) < max(3, args.top // 3):
             selected.append(cand)
             cat_counts[cat] = cat_counts.get(cat, 0) + 1
         if len(selected) >= args.top:
@@ -182,15 +260,19 @@ def main() -> None:
             if len(selected) >= args.top:
                 break
 
+    cat_counts = {}
     for idx, p in enumerate(selected):
         p["id"] = f"puzzle_{idx:02d}"
+        cat_counts[p["category"]] = cat_counts.get(p["category"], 0) + 1
 
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "seed_start": args.seed_start,
         "seeds_scanned": args.seeds,
-        "total_candidates": len(all_cands),
+        "candidates_checked": n_raw,
+        "candidates_verified": len(all_cands),
+        "note": "answer = Monte Carlo best move (paired 95% CI vs runner-up > 0) under FastHeuristic continuation; NOT a proven optimum. Snapshots carry no seed.",
         "count": len(selected),
         "category_counts": cat_counts,
         "puzzles": selected,
@@ -199,7 +281,7 @@ def main() -> None:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
     print(
-        f"已扫描 {args.seeds} 个 Seed，发现 {len(all_cands)} 个高价值残局候选，"
+        f"已扫描 {args.seeds} 个 Seed，候选 {n_raw} 个，蒙特卡洛验证通过 {len(all_cands)} 个，"
         f"筛选导出 {len(selected)} 道残局题至 {out_path}"
     )
     print("分类分布:", cat_counts)

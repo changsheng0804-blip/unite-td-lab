@@ -142,29 +142,31 @@ class TestPhase2SearchAndFastSim(unittest.TestCase):
         act = policy.select_action(eng)
         self.assertEqual(act, Action.reroll())
 
-    def test_snapshot_roundtrip_and_rng_state(self) -> None:
+    def test_snapshot_roundtrip_continues_identically(self) -> None:
         eng = UniteEngine(seed=77)
         for _ in range(10):
             eng.step(eng.legal_actions(include_reroll=False)[0])
+        eng.step(Action.reroll())  # mid-turn reroll must survive the snapshot too
 
         snap = eng.to_state_dict()
-        v, internal, g = eng.rng.getstate()
-        snap["rng_state"] = [v, list(internal), g]
-
         restored = UniteEngine.from_snapshot(snap)
         self.assertEqual(restored.grid, eng.grid)
         self.assertEqual(restored.tags, eng.tags)
         self.assertEqual(restored.score, eng.score)
         self.assertEqual(restored.turn, eng.turn)
+        self.assertEqual(restored.turn_rerolls, eng.turn_rerolls)
         self.assertEqual(restored.rerolls_left, eng.rerolls_left)
         self.assertEqual(restored.current_piece, eng.current_piece)
 
-        act = eng.legal_actions(include_reroll=False)[0]
-        r1 = eng.step(act)
-        r2 = restored.step(act)
-        self.assertEqual(r1.score_delta, r2.score_delta)
-        self.assertEqual(restored.grid, eng.grid)
-        self.assertEqual(restored.current_piece, eng.current_piece)
+        for _ in range(8):
+            if eng.game_over:
+                break
+            act = eng.legal_actions(include_reroll=False)[0]
+            r1 = eng.step(act)
+            r2 = restored.step(act)
+            self.assertEqual(r1.score_delta, r2.score_delta)
+            self.assertEqual(restored.grid, eng.grid)
+            self.assertEqual(restored.current_piece, eng.current_piece)
 
 
 if __name__ == "__main__":

@@ -97,7 +97,7 @@ def summarize_results(policy_name: str, runs: list[dict[str, Any]], elapsed_sec:
     blast_cleared = [r["stats"]["star_blast_cells_cleared"] for r in runs]
     cells_placed = [r["stats"]["total_cells_placed"] for r in runs]
     rerolls_used = [r["stats"]["rerolls_used"] for r in runs]
-    rerolls_early = [r["stats"]["rerolls_used_early"] for r in runs]
+    rerolls_open = [r["stats"]["rerolls_used_open_board"] for r in runs]
     rerolls_left = [r["stats"]["rerolls_left"] for r in runs]
     rerolls_adj = [r["stats"]["rerolls_used_with_adjacent_empty"] for r in runs]
     forced_singles = [r["stats"]["forced_single_spawns"] for r in runs]
@@ -112,6 +112,8 @@ def summarize_results(policy_name: str, runs: list[dict[str, Any]], elapsed_sec:
         "policy": policy_name,
         "games": n,
         "mean_score": statistics.mean(scores),
+        "sd_score": statistics.stdev(scores) if n > 1 else 0.0,
+        "ci95_score": 1.96 * statistics.stdev(scores) / n ** 0.5 if n > 1 else 0.0,
         "median_score": statistics.median(scores),
         "max_score": max(scores),
         "mean_turns": statistics.mean(turns),
@@ -121,7 +123,7 @@ def summarize_results(policy_name: str, runs: list[dict[str, Any]], elapsed_sec:
         "avg_blast_clear": (sum(blast_cleared) / total_stars_sum) if total_stars_sum else 0.0,
         "score_per_cell": (sum(scores) / total_cells_sum) if total_cells_sum else 0.0,
         "mean_rerolls_used": statistics.mean(rerolls_used),
-        "early_reroll_pct": (sum(rerolls_early) / total_rerolls_sum * 100.0) if total_rerolls_sum else 0.0,
+        "open_board_reroll_pct": (sum(rerolls_open) / total_rerolls_sum * 100.0) if total_rerolls_sum else 0.0,
         "unused_rerolls_at_death": statistics.mean(rerolls_left),
         "adj_window_reroll_pct": (sum(rerolls_adj) / total_rerolls_sum * 100.0) if total_rerolls_sum else 0.0,
         "mean_forced_singles": statistics.mean(forced_singles),
@@ -134,8 +136,10 @@ def summarize_results(policy_name: str, runs: list[dict[str, Any]], elapsed_sec:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run UNITE! Tier 0 baseline & Expectimax benchmarks.")
-    parser.add_argument("--seeds", type=int, default=30, help="Number of fixed seeds to evaluate.")
-    parser.add_argument("--seed-start", type=int, default=1, help="Starting seed integer.")
+    # Seeds 1-99 are the DEV range (heuristics may be tuned on them).
+    # Report results on the HELD-OUT range (default 1001+), never on dev seeds.
+    parser.add_argument("--seeds", type=int, default=200, help="Number of fixed seeds to evaluate (>=200 for claims).")
+    parser.add_argument("--seed-start", type=int, default=1001, help="Starting seed (1001+ = held-out).")
     parser.add_argument("--suite", choices=("basic", "full"), default="full", help="Policy suite to run.")
     parser.add_argument("--workers", type=int, default=1, help="Parallel worker processes.")
     parser.add_argument("--save-replays", type=str, default="", help="Optional directory to save sample JSONL replays.")
@@ -191,6 +195,7 @@ def main() -> None:
     headers = [
         "Policy",
         "MeanScore",
+        "±95%CI",
         "Median",
         "MaxScore",
         "MeanTurns",
@@ -208,6 +213,7 @@ def main() -> None:
         [
             s["policy"],
             f"{s['mean_score']:.1f}",
+            f"±{s['ci95_score']:.1f}",
             f"{s['median_score']:.1f}",
             f"{s['max_score']}",
             f"{s['mean_turns']:.1f}",
@@ -235,9 +241,23 @@ def main() -> None:
         print(
             f"- {s['policy']}: 到星率(≥1★)={s['reach_star_pct']:.1f}%, "
             f"引发星爆率={s['star_blast_game_pct']:.1f}%, "
-            f"早用重抽(<20回合)={s['early_reroll_pct']:.1f}%, "
+            f"开阔盘面重抽(空位≥13)={s['open_board_reroll_pct']:.1f}%, "
             f"平均孤岛单块={s['mean_forced_singles']:.2f}次/局"
         )
+
+    # Paired comparisons (same seeds => common random numbers, much tighter than unpaired CIs)
+    names = [s["policy"] for s in summaries]
+    if len(names) >= 2:
+        print("\n相邻策略配对差（同 seed，均值 ±95%CI，胜局数）：")
+        for a, b in zip(names[1:], names[:-1]):
+            da = {r["seed"]: r["score"] for r in per_policy_runs[a]}
+            db = {r["seed"]: r["score"] for r in per_policy_runs[b]}
+            diffs = [da[k] - db[k] for k in da]
+            if len(diffs) > 1:
+                m = statistics.mean(diffs)
+                ci = 1.96 * statistics.stdev(diffs) / len(diffs) ** 0.5
+                wins = sum(1 for d in diffs if d > 0)
+                print(f"- {a} − {b}: {m:+.1f} ±{ci:.1f}（{wins}/{len(diffs)} 局更高）")
 
     if args.save_json:
         out_path = Path(args.save_json)

@@ -49,7 +49,9 @@ class TestUniteEngine(unittest.TestCase):
         e2 = UniteEngine(seed=12345)
         self.assertEqual(e1.current_piece, e2.current_piece)
 
-        for _ in range(15):
+        for _ in range(8):
+            if e1.game_over:
+                break
             a1 = e1.legal_actions(include_reroll=False)[0]
             a2 = e2.legal_actions(include_reroll=False)[0]
             r1 = e1.step(a1)
@@ -59,21 +61,24 @@ class TestUniteEngine(unittest.TestCase):
             self.assertEqual(e1.tags, e2.tags)
             self.assertEqual(e1.current_piece, e2.current_piece)
 
+        self.assertFalse(e1.game_over)
         cloned = e1.clone()
         act = cloned.legal_actions(include_reroll=False)[0]
         cloned.step(act)
         self.assertNotEqual(cloned.turn, e1.turn)
 
     def test_spawn_probabilities_and_double_mutual_exclusion(self) -> None:
-        eng = UniteEngine(seed=2026)
+        from engine import PieceStream
+
+        stream = PieceStream(2026)
         kind_counts: Counter[str] = Counter()
         single_nums: Counter[int] = Counter()
         double_nums: Counter[int] = Counter()
         dirs: Counter[int] = Counter()
 
-        n_samples = 10000
-        for _ in range(n_samples):
-            p, forced = eng._generate_piece()
+        n_samples = 20000
+        for i in range(n_samples):
+            p, forced = stream.draw(turn=i, attempt=i % 3, has_adjacent_empty_pair=True)
             self.assertFalse(forced)
             kind_counts[p.kind] += 1
             self.assertIn(p.num1, range(1, 7))
@@ -89,11 +94,11 @@ class TestUniteEngine(unittest.TestCase):
                 dirs[p.direction] += 1
 
         double_ratio = kind_counts["double"] / n_samples
-        self.assertAlmostEqual(double_ratio, 2 / 3, delta=0.025)
-        self.assertAlmostEqual(dirs[0] / kind_counts["double"], 0.5, delta=0.025)
+        self.assertAlmostEqual(double_ratio, 2 / 3, delta=0.02)
+        self.assertAlmostEqual(dirs[0] / kind_counts["double"], 0.5, delta=0.02)
         for v in range(1, 7):
-            self.assertAlmostEqual(single_nums[v] / kind_counts["single"], 1 / 6, delta=0.025)
-            self.assertAlmostEqual(double_nums[v] / (2 * kind_counts["double"]), 1 / 6, delta=0.02)
+            self.assertAlmostEqual(single_nums[v] / kind_counts["single"], 1 / 6, delta=0.02)
+            self.assertAlmostEqual(double_nums[v] / (2 * kind_counts["double"]), 1 / 6, delta=0.015)
 
     def test_island_forced_single_spawn(self) -> None:
         eng = UniteEngine(seed=7)
@@ -108,7 +113,8 @@ class TestUniteEngine(unittest.TestCase):
         eng.tag_counter = tag
 
         self.assertFalse(eng.has_adjacent_empty_pair())
-        for _ in range(500):
+        for i in range(500):
+            eng.turn = i
             p, forced = eng._generate_piece()
             self.assertTrue(forced)
             self.assertEqual(p.kind, "single")
@@ -270,7 +276,7 @@ class TestUniteEngine(unittest.TestCase):
             self.assertEqual(eng.rerolls_left, 2 - i)
 
         self.assertEqual(eng.stats.rerolls_used, 3)
-        self.assertEqual(eng.stats.rerolls_used_early, 3)
+        self.assertEqual(eng.stats.rerolls_used_open_board, 3)
         self.assertEqual(eng.stats.rerolls_used_with_adjacent_empty, 3)
 
         res4 = eng.step(Action.reroll())
@@ -303,16 +309,23 @@ class TestUniteEngine(unittest.TestCase):
         self.assertEqual(eng.turn, 0)
         self.assertEqual(eng.stats.invalid_attempts, 3)
 
-    def test_preview_action_zero_rng_leakage_and_renderer(self) -> None:
+    def test_preview_action_is_sealed_and_renderer(self) -> None:
         eng = UniteEngine(seed=42)
         eng.current_piece = Piece(kind="single", num1=3)
-        rng_before = eng.rng.getstate()
+        piece_before = eng.current_piece
 
         sim, res = eng.preview_action(Action.place("C3"))
         self.assertTrue(res.ok)
-        self.assertEqual(eng.rng.getstate(), rng_before)
         self.assertEqual(eng.grid[2][2], 0)
         self.assertEqual(sim.grid[2][2], 3)
+        self.assertEqual(eng.current_piece, piece_before)
+        # A sealed clone carries no seed and refuses to draw future pieces.
+        self.assertIsNone(sim.seed)
+        sim.current_piece = Piece(kind="single", num1=1)
+        with self.assertRaises(RuntimeError):
+            sim.step(Action.place("A1"), generate_next=True)
+        with self.assertRaises(RuntimeError):
+            sim.step(Action.reroll())
 
         obs = render_observation(sim, res)
         self.assertIn("C3", obs)

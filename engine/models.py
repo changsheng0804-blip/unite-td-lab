@@ -33,8 +33,7 @@ class Piece:
         """Return a human/LLM-readable summary of the current piece."""
         if self.kind == "single":
             return f"单块 [{self.num1}]"
-        orient = "水平" if self.direction == 0 else "垂直"
-        return f"双块 [{self.num1}, {self.num2}]（初始参考朝向: {orient}；可任意邻接摆放）"
+        return f"双块 [{self.num1}, {self.num2}]（两格可放在任意一对上下或左右相邻的空位）"
 
 
 @dataclass(frozen=True)
@@ -121,7 +120,7 @@ class GameStats:
     turns: int = 0
     rerolls_used: int = 0
     rerolls_left: int = 3
-    rerolls_used_early: int = 0  # turns < 20
+    rerolls_used_open_board: int = 0  # reroll spent while empty >= OPEN_BOARD_EMPTY (13)
     rerolls_used_with_adjacent_empty: int = 0
     rerolls_used_on_island: int = 0
     invalid_attempts: int = 0
@@ -145,7 +144,7 @@ class GameStats:
             turns=self.turns,
             rerolls_used=self.rerolls_used,
             rerolls_left=self.rerolls_left,
-            rerolls_used_early=self.rerolls_used_early,
+            rerolls_used_open_board=self.rerolls_used_open_board,
             rerolls_used_with_adjacent_empty=self.rerolls_used_with_adjacent_empty,
             rerolls_used_on_island=self.rerolls_used_on_island,
             invalid_attempts=self.invalid_attempts,
@@ -168,7 +167,7 @@ class GameStats:
             "turns": self.turns,
             "rerolls_used": self.rerolls_used,
             "rerolls_left": self.rerolls_left,
-            "rerolls_used_early": self.rerolls_used_early,
+            "rerolls_used_open_board": self.rerolls_used_open_board,
             "rerolls_used_with_adjacent_empty": self.rerolls_used_with_adjacent_empty,
             "rerolls_used_on_island": self.rerolls_used_on_island,
             "invalid_attempts": self.invalid_attempts,
