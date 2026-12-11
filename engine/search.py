@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import statistics
-from typing import Any
+from typing import Any, Callable, Optional
 
 from .fast_sim import (
     ALL_ADJ_EDGES,
@@ -103,14 +103,43 @@ class ExpectimaxPolicy(Policy):
         beam_width: int = 8,
         use_reroll: bool = True,
         discount: float = 0.85,
+        eval_fn: Optional[Callable[..., float]] = None,
+        name: Optional[str] = None,
+        calibrated_reroll: bool = False,
+        endgame_3ply: bool = False,
     ) -> None:
         self.beam_width = beam_width
         self.use_reroll = use_reroll
         self.discount = discount
-        self.name = "Expectimax(3-Rerolls)" if use_reroll else "Expectimax(No-Reroll)"
+        self._eval_fn = eval_fn
+        self.calibrated_reroll = calibrated_reroll
+        self.endgame_3ply = endgame_3ply
+        if name is not None:
+            self.name = name
+        else:
+            self.name = "Expectimax(3-Rerolls)" if use_reroll else "Expectimax(No-Reroll)"
 
-    def _chance_node_value(self, state: FastState) -> float:
-        """Compute exact expected 1-ply afterstate value over the next random spawn."""
+    def _eval(
+        self,
+        state: FastState,
+        delta: int,
+        blasts: int,
+        cleared: int,
+        turn: int,
+        rerolls_left: int,
+    ) -> float:
+        if self._eval_fn is None:
+            return evaluate_afterstate(state, delta, blasts, cleared)
+        return float(self._eval_fn(state, delta, blasts, cleared, turn, rerolls_left))
+
+    def _chance_node_value(
+        self,
+        state: FastState,
+        turn: int,
+        rerolls_left: int,
+        depth: int = 1,
+    ) -> float:
+        """Compute exact expected afterstate value over the next random spawn (depth=1 or 2)."""
         if state.empty_count == 0:
             return -100000.0
 
@@ -121,24 +150,56 @@ class ExpectimaxPolicy(Policy):
 
         ev = 0.0
         for kind, n1, n2, prob in outcomes:
-            best_v = -1e18
-            if kind == "single":
-                for idx in empty_indices:
-                    ns, delta, blasts, cleared = apply_placement(state, idx, n1)
-                    v = evaluate_afterstate(ns, delta, blasts, cleared)
-                    if v > best_v:
-                        best_v = v
+            if depth <= 1:
+                best_v = -1e18
+                if kind == "single":
+                    for idx in empty_indices:
+                        ns, delta, blasts, cleared = apply_placement(state, idx, n1)
+                        v = self._eval(ns, delta, blasts, cleared, turn, rerolls_left)
+                        if v > best_v:
+                            best_v = v
+                else:
+                    for a, b in adj_edges:
+                        ns1, d1, b1, c1 = apply_placement(state, a, n1, b, n2)
+                        v1 = self._eval(ns1, d1, b1, c1, turn, rerolls_left)
+                        if v1 > best_v:
+                            best_v = v1
+                        ns2, d2, b2, c2 = apply_placement(state, b, n1, a, n2)
+                        v2 = self._eval(ns2, d2, b2, c2, turn, rerolls_left)
+                        if v2 > best_v:
+                            best_v = v2
+                ev += prob * best_v
             else:
-                for a, b in adj_edges:
-                    ns1, d1, b1, c1 = apply_placement(state, a, n1, b, n2)
-                    v1 = evaluate_afterstate(ns1, d1, b1, c1)
-                    if v1 > best_v:
-                        best_v = v1
-                    ns2, d2, b2, c2 = apply_placement(state, b, n1, a, n2)
-                    v2 = evaluate_afterstate(ns2, d2, b2, c2)
-                    if v2 > best_v:
-                        best_v = v2
-            ev += prob * best_v
+                # Selective deeper lookahead on top 3 placements for this chance outcome
+                cands: list[tuple[float, FastState, int, int, int]] = []
+                if kind == "single":
+                    for idx in empty_indices:
+                        ns, delta, blasts, cleared = apply_placement(state, idx, n1)
+                        v = self._eval(ns, delta, blasts, cleared, turn, rerolls_left)
+                        cands.append((v, ns, delta, blasts, cleared))
+                else:
+                    for a, b in adj_edges:
+                        ns1, d1, b1, c1 = apply_placement(state, a, n1, b, n2)
+                        v1 = self._eval(ns1, d1, b1, c1, turn, rerolls_left)
+                        cands.append((v1, ns1, d1, b1, c1))
+                        ns2, d2, b2, c2 = apply_placement(state, b, n1, a, n2)
+                        v2 = self._eval(ns2, d2, b2, c2, turn, rerolls_left)
+                        cands.append((v2, ns2, d2, b2, c2))
+                cands.sort(key=lambda x: x[0], reverse=True)
+                best_v = -1e18
+                eff_discount = 0.90 if self.calibrated_reroll else self.discount
+                for _, ns, delta, blasts, cleared in cands[:2]:
+                    if ns.empty_count == 0:
+                        q2 = -100000.0 + delta * 11.0
+                    else:
+                        byst2 = max(0, cleared - blasts)
+                        imm2 = delta * 10.5 + blasts * 240.0 + byst2 * 36.0
+                        q2 = imm2 + eff_discount * self._chance_node_value(
+                            ns, turn + 1, rerolls_left, depth=1
+                        )
+                    if q2 > best_v:
+                        best_v = q2
+                ev += prob * best_v
         return ev
 
     def analyze_position(self, engine) -> dict[str, Any]:
@@ -146,6 +207,8 @@ class ExpectimaxPolicy(Policy):
         assert engine.current_piece is not None
         piece = engine.current_piece
         root_state = FastState.from_engine(engine)
+        turn = engine.turn
+        rerolls_left = engine.rerolls_left
         raw = _legal_raw_placements(
             root_state.grid, piece.kind, piece.num1, piece.num2 or 0
         )
@@ -156,7 +219,7 @@ class ExpectimaxPolicy(Policy):
 
         for act, i1, n1, i2, n2 in raw:
             ns, delta, blasts, cleared = apply_placement(root_state, i1, n1, i2, n2)
-            v1 = evaluate_afterstate(ns, delta, blasts, cleared)
+            v1 = self._eval(ns, delta, blasts, cleared, turn, rerolls_left)
             all_1ply_vals.append(v1)
             key = (tuple(ns.grid), delta)
             prev = dedup.get(key)
@@ -171,12 +234,21 @@ class ExpectimaxPolicy(Policy):
         beam_candidates = candidates[:beam]
 
         evaluated: list[dict[str, Any]] = []
-        for v1, act, ns, delta, blasts, cleared in beam_candidates:
+        use_3ply = self.endgame_3ply and root_state.empty_count <= 6
+        eff_discount = 0.90 if self.calibrated_reroll else self.discount
+        for idx_c, (v1, act, ns, delta, blasts, cleared) in enumerate(beam_candidates):
             if ns.empty_count == 0:
                 q_val = -100000.0 + delta * 11.0
             else:
-                imm = delta * 11.0 + blasts * 90.0 + cleared * 18.0
-                q_val = imm + self.discount * self._chance_node_value(ns)
+                byst = max(0, cleared - blasts)
+                if self.calibrated_reroll:
+                    imm = delta * 10.5 + blasts * 240.0 + byst * 36.0
+                else:
+                    imm = delta * 11.0 + blasts * 90.0 + cleared * 18.0
+                d_next = 2 if (use_3ply and idx_c < 3 and ns.empty_count <= 6) else 1
+                q_val = imm + eff_discount * self._chance_node_value(
+                    ns, turn + 1, rerolls_left, depth=d_next
+                )
             evaluated.append(
                 {
                     "action": act,
@@ -205,23 +277,34 @@ class ExpectimaxPolicy(Policy):
             root_state.grid[a] == 0 and root_state.grid[b] == 0 for a, b in ALL_ADJ_EDGES
         )
 
-        if self.use_reroll and engine.rerolls_left > 0:
+        if self.use_reroll and rerolls_left > 0:
             if best_move["after_empty"] == 0:
                 # Escape guaranteed lethal immediately
                 should_reroll = True
-                reroll_ev = self._chance_node_value(root_state)
+                reroll_ev = self._chance_node_value(root_state, turn, rerolls_left - 1)
                 reroll_gain = reroll_ev - best_1ply
-            elif root_state.empty_count <= 13:
-                reroll_ev = self._chance_node_value(root_state)
-                reroll_gain = reroll_ev - best_1ply
-                chip_cost = (
-                    55.0
-                    + (3 - engine.rerolls_left) * 18.0
-                    + max(0, root_state.empty_count - 6) * 14.0
-                    + (0.0 if has_adj else 12.0)
-                )
-                if reroll_gain > chip_cost:
-                    should_reroll = True
+            elif root_state.empty_count <= (11 if self.calibrated_reroll else 13):
+                if self.calibrated_reroll and best_move["score_delta"] >= 21:
+                    should_reroll = False
+                else:
+                    reroll_ev = self._chance_node_value(root_state, turn, rerolls_left - 1)
+                    reroll_gain = reroll_ev - best_1ply
+                    if self.calibrated_reroll:
+                        base_c = 130.0 if rerolls_left >= 3 else (165.0 if rerolls_left == 2 else 240.0)
+                        chip_cost = (
+                            base_c
+                            + max(0, root_state.empty_count - 5) * 25.0
+                            + (0.0 if has_adj else 15.0)
+                        )
+                    else:
+                        chip_cost = (
+                            55.0
+                            + (3 - rerolls_left) * 18.0
+                            + max(0, root_state.empty_count - 6) * 14.0
+                            + (0.0 if has_adj else 12.0)
+                        )
+                    if reroll_gain > chip_cost:
+                        should_reroll = True
 
         recommended = Action.reroll() if should_reroll else best_placement
         return {

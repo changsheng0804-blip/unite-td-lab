@@ -1,0 +1,36 @@
+{
+ "pass": true,
+ "rows": [
+  {
+   "seed": 1001,
+   "new": 3589,
+   "ref_r3_s03": 3589,
+   "match": true
+  },
+  {
+   "seed": 1002,
+   "new": 1395,
+   "ref_r3_s03": 1395,
+   "match": true
+  },
+  {
+   "seed": 1003,
+   "new": 378,
+   "ref_r3_s03": 378,
+   "match": true
+  },
+  {
+   "seed": 1004,
+   "new": 2635,
+   "ref_r3_s03": 2635,
+   "match": true
+  },
+  {
+   "seed": 1005,
+   "new": 3721,
+   "ref_r3_s03": 3721,
+   "match": true
+  }
+ ],
+ "config": "S03 base + scales(1,1,1) mode2"
+}

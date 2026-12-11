@@ -1,0 +1,77 @@
+{
+ "seeds": [
+  16001,
+  16100
+ ],
+ "elapsed_sec": 106.8,
+ "summary": {
+  "C0_对照组": {
+   "games": 100,
+   "mean": 341.9,
+   "ci95": 30.7,
+   "p10": 214,
+   "p25": 237,
+   "median": 306,
+   "max": 1279,
+   "min": 117,
+   "avg_turns": 56,
+   "blast_ge3_pct": 2.0,
+   "avg_blasts": 0.43,
+   "stranded_ge3_pct": 88.0,
+   "avg_stranded": 3.88,
+   "early_death_lt600_pct": 96.0,
+   "avg_rerolls": 3,
+   "cpu_seconds": 273.6
+  },
+  "L1_学习叶子": {
+   "games": 100,
+   "mean": 438.7,
+   "ci95": 45.3,
+   "p10": 205,
+   "p25": 273,
+   "median": 390,
+   "max": 1358,
+   "min": 165,
+   "avg_turns": 67.5,
+   "blast_ge3_pct": 10.0,
+   "avg_blasts": 0.89,
+   "stranded_ge3_pct": 83.0,
+   "avg_stranded": 3.53,
+   "early_death_lt600_pct": 79.0,
+   "avg_rerolls": 3,
+   "cpu_seconds": 427.4
+  }
+ },
+ "paired_vs_C0": {
+  "C0_对照组": {
+   "wins": 0,
+   "losses": 0,
+   "draws": 100,
+   "paired_mean_diff": 0,
+   "paired_se": 0.0
+  },
+  "L1_学习叶子": {
+   "wins": 61,
+   "losses": 39,
+   "draws": 0,
+   "paired_mean_diff": 96.9,
+   "paired_se": 26.4
+  }
+ },
+ "route_configs": {
+  "C0_对照组": {
+   "kind": "expectimax",
+   "leaf": "base",
+   "risk_lambda": 0.0,
+   "beam": "pure",
+   "reroll": "standard"
+  },
+  "L1_学习叶子": {
+   "kind": "expectimax",
+   "leaf": "learned2",
+   "risk_lambda": 0.0,
+   "beam": "pure",
+   "reroll": "standard"
+  }
+ }
+}

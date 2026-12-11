@@ -1,0 +1,884 @@
+{
+  "entries": [
+    {
+      "id": "gen1_structural",
+      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen1_structural.py",
+      "meta": {
+        "id": "gen1_structural",
+        "generation": 1,
+        "parents": [
+          "gen0_baseline"
+        ],
+        "role": "StructuralInnovator",
+        "hypothesis": "引入全局拓扑特征以消除滞留孤星与空位碎片化：通过星星磁力场（牵引 5/6 向已有星星汇聚、重罚被杂格阻隔或远距滞留的双星、奖励星旁空位落点与双星金色引爆垫）、星星与 6 的呼吸空间（替代基线错误的星周堆满奖励）、空位连通分量凝聚度以及精确 2-合并连通分量与连消桥分析，显著提升星爆转化率与残局存活回合。"
+      },
+      "train": {
+        "games": 30,
+        "mean_score": 345.27,
+        "median_score": 302.5,
+        "max_score": 720,
+        "min_score": 168,
+        "mean_turns": 56.17,
+        "chain_rate": 16.33,
+        "mean_stars": 0.767,
+        "star_blast_game_pct": 56.67,
+        "avg_blast_clear": 3.83,
+        "score_per_cell": 3.838,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 100.0,
+        "mean_forced_singles": 4.27,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 154.1
+      },
+      "holdout": {
+        "games": 30,
+        "mean_score": 337.33,
+        "median_score": 265.5,
+        "max_score": 1143,
+        "min_score": 123,
+        "mean_turns": 55.07,
+        "chain_rate": 13.75,
+        "mean_stars": 0.733,
+        "star_blast_game_pct": 46.67,
+        "avg_blast_clear": 3.59,
+        "score_per_cell": 3.816,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 100.0,
+        "mean_forced_singles": 4.33,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 174.4
+      },
+      "won_niches": [
+        "overall_champion",
+        "star_blast_champion",
+        "chain_champion",
+        "longevity_champion"
+      ]
+    },
+    {
+      "id": "gen1_reroll",
+      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen1_reroll.py",
+      "meta": {
+        "id": "gen1_reroll",
+        "generation": 1,
+        "parents": [
+          "gen0_baseline"
+        ],
+        "role": "RerollStrategist",
+        "hypothesis": "Replacing blind heuristic reroll rules with exact 21/6-outcome expected 1-ply afterstate value (E[V_reroll] - best_val) gated on empty_count <= 13 and a dynamic option cost calibrated to reroll scarcity, board openness, island state, and 2-Star/Star-adjacent-6 conversion windows will eliminate wasted rerolls and convert stranded Star boards into blasts."
+      },
+      "train": {
+        "games": 30,
+        "mean_score": 247.2,
+        "median_score": 226.5,
+        "max_score": 546,
+        "min_score": 78,
+        "mean_turns": 45.2,
+        "chain_rate": 9.5,
+        "mean_stars": 0.167,
+        "star_blast_game_pct": 16.67,
+        "avg_blast_clear": 3.0,
+        "score_per_cell": 3.483,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 2.22,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 94.44,
+        "mean_forced_singles": 6.47,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 66.9
+      },
+      "holdout": {
+        "games": 30,
+        "mean_score": 224.63,
+        "median_score": 218.0,
+        "max_score": 397,
+        "min_score": 66,
+        "mean_turns": 42.27,
+        "chain_rate": 10.4,
+        "mean_stars": 0.067,
+        "star_blast_game_pct": 6.67,
+        "avg_blast_clear": 4.0,
+        "score_per_cell": 3.395,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 92.22,
+        "mean_forced_singles": 6.1,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 67.0
+      },
+      "won_niches": []
+    },
+    {
+      "id": "gen1_zoning",
+      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen1_zoning.py",
+      "meta": {
+        "id": "gen1_zoning",
+        "generation": 1,
+        "parents": [
+          "gen0_baseline"
+        ],
+        "role": "ZoningArchitect",
+        "hypothesis": "Enforce radial spatial zoning (5/6/★ anchored in the inner 3x3 core, 1/2/3 grouped in outer nurseries), reward inward monotonic v->v+1 gradients and multi-way cascade merge slots, and penalize center clogging and split stars to prevent stranded-star deaths."
+      },
+      "train": {
+        "games": 30,
+        "mean_score": 249.03,
+        "median_score": 219.5,
+        "max_score": 517,
+        "min_score": 123,
+        "mean_turns": 45.57,
+        "chain_rate": 8.37,
+        "mean_stars": 0.233,
+        "star_blast_game_pct": 20.0,
+        "avg_blast_clear": 4.86,
+        "score_per_cell": 3.494,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 100.0,
+        "mean_forced_singles": 5.93,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 176.5
+      },
+      "holdout": {
+        "games": 30,
+        "mean_score": 184.97,
+        "median_score": 178.5,
+        "max_score": 354,
+        "min_score": 24,
+        "mean_turns": 37.8,
+        "chain_rate": 8.7,
+        "mean_stars": 0.067,
+        "star_blast_game_pct": 6.67,
+        "avg_blast_clear": 2.5,
+        "score_per_cell": 3.133,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 98.89,
+        "mean_forced_singles": 5.37,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 227.9
+      },
+      "won_niches": []
+    },
+    {
+      "id": "gen1_challenger",
+      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen1_challenger.py",
+      "meta": {
+        "id": "gen1_challenger",
+        "generation": 1,
+        "parents": [
+          "gen0_baseline"
+        ],
+        "role": "AssumptionChallenger",
+        "hypothesis": "挑战 gen0_baseline 的静态高值奖励、静态权重与盲目重抽假设：(1) 以 1-tile-away 覆盖概率 P_merge(distinct_1..6) 替代静态对子计数，精确最大化下回合立刻消除概率；(2) 区分受支撑高块与孤立 5/6 及分散星星的熵债（Entropy Debt），惩罚 3x3 局部数值杂乱度以自然诱导分区布局；(3) 全部权重随盘面压力 empty_count 动态演化，并采用覆盖率/星爆感知的条件重抽策略，避免零覆盖空抽浪费。"
+      },
+      "train": {
+        "games": 30,
+        "mean_score": 388.17,
+        "median_score": 359.0,
+        "max_score": 895,
+        "min_score": 130,
+        "mean_turns": 61.73,
+        "chain_rate": 17.06,
+        "mean_stars": 0.9,
+        "star_blast_game_pct": 53.33,
+        "avg_blast_clear": 4.19,
+        "score_per_cell": 3.933,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 82.22,
+        "mean_forced_singles": 6.1,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 156.5
+      },
+      "holdout": {
+        "games": 30,
+        "mean_score": 393.17,
+        "median_score": 332.5,
+        "max_score": 1014,
+        "min_score": 171,
+        "mean_turns": 61.6,
+        "chain_rate": 17.23,
+        "mean_stars": 0.9,
+        "star_blast_game_pct": 56.67,
+        "avg_blast_clear": 3.33,
+        "score_per_cell": 3.955,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 80.0,
+        "mean_forced_singles": 5.7,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 162.3
+      },
+      "won_niches": [
+        "overall_champion",
+        "chain_champion",
+        "longevity_champion"
+      ]
+    },
+    {
+      "id": "gen2_star_corridor",
+      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen2_star_corridor.py",
+      "meta": {
+        "id": "gen2_star_corridor",
+        "generation": 2,
+        "parents": [
+          "gen1_challenger"
+        ],
+        "role": "StarCorridorArchitect",
+        "hypothesis": "在 gen1_challenger 的动态压力、覆盖概率与熵债框架基础上，针对归因报告中多星棋盘格/近距孤星被中低值杂格阻断致死的典型败局（Seed 6/20/21），引入两大 O(25) 机制：(1) 星廊与正交桥保护（Star-Corridor & Orthogonal Bridge）：对双星及多星间的 1-2 个正交桥接格（尤重对角 d=2 桥格及共享枢纽桥格）逐格评分，重奖保持空位或活跃 6、重罚填入 1..4 杂格与完全封死通道，并对 d=3 通道阻断施压；(2) 星星漏斗牵引（Star-Funneling）：利用 max(tag) 合并落点规则，在盘面存在 1+ 星星时大幅激励落点正交邻接星星的 6-对/6-桥及 5-对/5-桥完成格，将高阶合并与 5->6->★ 连消直接导入星旁或星桥以高效引爆星爆。"
+      },
+      "train": {
+        "games": 30,
+        "mean_score": 412.33,
+        "median_score": 354.5,
+        "max_score": 949,
+        "min_score": 130,
+        "mean_turns": 64.23,
+        "chain_rate": 17.12,
+        "mean_stars": 0.967,
+        "star_blast_game_pct": 50.0,
+        "avg_blast_clear": 3.72,
+        "score_per_cell": 4.012,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 73.33,
+        "mean_forced_singles": 6.53,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 144.8
+      },
+      "holdout": {
+        "games": 30,
+        "mean_score": 372.93,
+        "median_score": 287.5,
+        "max_score": 1161,
+        "min_score": 108,
+        "mean_turns": 59.5,
+        "chain_rate": 18.51,
+        "mean_stars": 0.933,
+        "star_blast_game_pct": 56.67,
+        "avg_blast_clear": 3.64,
+        "score_per_cell": 3.879,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 80.0,
+        "mean_forced_singles": 6,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 152.0
+      },
+      "won_niches": []
+    },
+    {
+      "id": "gen2_reroll_ev",
+      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen2_reroll_ev.py",
+      "meta": {
+        "id": "gen2_reroll_ev",
+        "generation": 2,
+        "parents": [
+          "gen1_challenger",
+          "gen1_reroll"
+        ],
+        "role": "ExactEVRerollHybrid",
+        "hypothesis": "Pairing gen1_challenger's dynamic-pressure, merge-coverage, and entropy-debt evaluator (with refined stranded-Star separation & suffocation penalties) with an exact 1-ply E[V_reroll] option-value policy over OPEN_CHANCE_OUTCOMES (21) / ISLAND_CHANCE_OUTCOMES (6) — gated to empty_count <= 11 and (best_delta == 0 or best_after_empty <= 3) with value-scale-calibrated scarcity/openness option costs and lethal-sentinel clamping — eliminates heuristic reroll errors while converting tight and Star-ready boards."
+      },
+      "train": {
+        "games": 30,
+        "mean_score": 411.4,
+        "median_score": 363.5,
+        "max_score": 964,
+        "min_score": 108,
+        "mean_turns": 64.57,
+        "chain_rate": 17.31,
+        "mean_stars": 1,
+        "star_blast_game_pct": 56.67,
+        "avg_blast_clear": 3.93,
+        "score_per_cell": 3.999,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 78.89,
+        "mean_forced_singles": 6.3,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 79.6
+      },
+      "holdout": {
+        "games": 30,
+        "mean_score": 395.17,
+        "median_score": 345.5,
+        "max_score": 1083,
+        "min_score": 147,
+        "mean_turns": 62.5,
+        "chain_rate": 16.18,
+        "mean_stars": 0.8,
+        "star_blast_game_pct": 56.67,
+        "avg_blast_clear": 3.83,
+        "score_per_cell": 3.941,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 83.33,
+        "mean_forced_singles": 6.57,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 79.2
+      },
+      "won_niches": []
+    },
+    {
+      "id": "gen3_ev_hybrid",
+      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen3_ev_hybrid.py",
+      "meta": {
+        "id": "gen3_ev_hybrid",
+        "generation": 3,
+        "parents": [
+          "gen2_hybrid",
+          "gen2_reroll_ev"
+        ],
+        "role": "ApexEVReroll",
+        "hypothesis": "Integrating gen2_hybrid's champion afterstate evaluator (merge-coverage probability, isolated 5/6 entropy debt, Star-Magnet field, bridge-clutter penalties, and empty-space cohesion) with gen2_reroll_ev's exact 1-ply E[V_reroll] option-value engine over 21 open / 6 island chance outcomes — gated on empty_count <= 11 and (best_delta == 0 or best_after_empty <= 3) with option costs calibrated to gen2_hybrid's value scale, reroll scarcity, island vs. adjacent-empty windows, and 2-Star blast urgency — preserves gen2_hybrid's placement dominance while unlocking higher-EV reroll decisions on tight and multi-Star boards."
+      },
+      "train": {
+        "games": 30,
+        "mean_score": 433.07,
+        "median_score": 398.0,
+        "max_score": 1142,
+        "min_score": 81,
+        "mean_turns": 65.97,
+        "chain_rate": 18.27,
+        "mean_stars": 1.167,
+        "star_blast_game_pct": 63.33,
+        "avg_blast_clear": 3.66,
+        "score_per_cell": 4.063,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 90.0,
+        "mean_forced_singles": 3.87,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 63.0
+      },
+      "holdout": {
+        "games": 30,
+        "mean_score": 427.8,
+        "median_score": 396.0,
+        "max_score": 989,
+        "min_score": 132,
+        "mean_turns": 65.57,
+        "chain_rate": 17.11,
+        "mean_stars": 1.2,
+        "star_blast_game_pct": 73.33,
+        "avg_blast_clear": 3.75,
+        "score_per_cell": 4.031,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 96.67,
+        "mean_forced_singles": 4.13,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 60.9
+      },
+      "won_niches": [
+        "chain_champion"
+      ]
+    },
+    {
+      "id": "gen0_baseline",
+      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen0_baseline.py",
+      "meta": {
+        "id": "gen0_baseline",
+        "generation": 0,
+        "parents": [],
+        "role": "Baseline",
+        "hypothesis": "Phase 2 人工校准的 1-ply FastHeuristic(3-Rerolls) 初始基线"
+      },
+      "train": {
+        "games": 60,
+        "mean_score": 257.47,
+        "median_score": 212.0,
+        "max_score": 702,
+        "min_score": 87,
+        "mean_turns": 46.43,
+        "chain_rate": 9.73,
+        "mean_stars": 0.217,
+        "star_blast_game_pct": 16.67,
+        "avg_blast_clear": 3.85,
+        "score_per_cell": 3.549,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 97.78,
+        "mean_forced_singles": 6.52,
+        "reach_star_pct": 98.33,
+        "games_per_sec": 131.1
+      },
+      "holdout": {
+        "games": 40,
+        "mean_score": 232.05,
+        "median_score": 211.5,
+        "max_score": 489,
+        "min_score": 66,
+        "mean_turns": 43.27,
+        "chain_rate": 9.03,
+        "mean_stars": 0.05,
+        "star_blast_game_pct": 5.0,
+        "avg_blast_clear": 5.0,
+        "score_per_cell": 3.415,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 100.0,
+        "mean_forced_singles": 5.7,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 182.9
+      },
+      "won_niches": []
+    },
+    {
+      "id": "gen2_hybrid",
+      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen2_hybrid.py",
+      "meta": {
+        "id": "gen2_hybrid",
+        "generation": 2,
+        "parents": [
+          "gen1_challenger",
+          "gen1_structural"
+        ],
+        "role": "CrossNicheHybridizer",
+        "hypothesis": "融合总分/连消/长寿冠军 gen1_challenger 与星爆冠军 gen1_structural 的互补优势：(1) 保留 gen1_challenger 的精确 1-tile-away 合并覆盖概率 P_merge(distinct_1..6)、孤立 5/6 熵债、3x3 局部杂乱度惩罚与覆盖率感知重抽；(2) 注入 gen1_structural 的星星磁力场（有星后将 5/6 牵引极点由棋盘中心切换至最近星星）、双星对角/间隔杂格阻隔重罚、每星呼吸空间与金色引爆垫就绪度，直接根治 Seed 6/20 的多星对角滞留死因；(3) 引入空位连通分量凝聚度，在高压残局维持连续双块落子空间。"
+      },
+      "train": {
+        "games": 60,
+        "mean_score": 402.22,
+        "median_score": 351.5,
+        "max_score": 1115,
+        "min_score": 81,
+        "mean_turns": 62.3,
+        "chain_rate": 16.94,
+        "mean_stars": 0.983,
+        "star_blast_game_pct": 60.0,
+        "avg_blast_clear": 3.76,
+        "score_per_cell": 4.0,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 83.33,
+        "mean_forced_singles": 4.85,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 107.4
+      },
+      "holdout": {
+        "games": 40,
+        "mean_score": 509.98,
+        "median_score": 436.0,
+        "max_score": 1343,
+        "min_score": 136,
+        "mean_turns": 75.08,
+        "chain_rate": 18.46,
+        "mean_stars": 1.55,
+        "star_blast_game_pct": 77.5,
+        "avg_blast_clear": 3.66,
+        "score_per_cell": 4.177,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 85.83,
+        "mean_forced_singles": 5.78,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 85.5
+      },
+      "won_niches": []
+    },
+    {
+      "id": "gen2_double_coverage",
+      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen2_double_coverage.py",
+      "meta": {
+        "id": "gen2_double_coverage",
+        "generation": 2,
+        "parents": [
+          "gen1_challenger"
+        ],
+        "role": "DoubleCoverageChallenger",
+        "hypothesis": "挑战 gen1_challenger 将所有空位一视同仁的 1-tile 覆盖假设：(1) 区分双块可达空位与孤立空位，精确计算下回合消除概率 P_merge = k_single/18 + (2/3)*P_double(k_double)，并评估相邻空位对 (e1, e2) 的双块落子人体工学（双消配对、伴随格同色衔接与呼吸空间）；(2) 精确识别 2-step 及 3-step 连消触发格（含 5->6->★ 星爆连消）与相邻双对子连消桥；(3) 严惩被 3-4 个互异数字包围且无法触发消除的死单格口袋（Dead 1-Cell Pockets），并在重抽策略中区分双块可达与单块独占的星爆窗口。"
+      },
+      "train": {
+        "games": 60,
+        "mean_score": 515.2,
+        "median_score": 409.0,
+        "max_score": 1482,
+        "min_score": 158,
+        "mean_turns": 75.88,
+        "chain_rate": 18.21,
+        "mean_stars": 1.283,
+        "star_blast_game_pct": 56.67,
+        "avg_blast_clear": 3.73,
+        "score_per_cell": 4.205,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 63.89,
+        "mean_forced_singles": 6.43,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 72.2
+      },
+      "holdout": {
+        "games": 40,
+        "mean_score": 489.18,
+        "median_score": 441.5,
+        "max_score": 1529,
+        "min_score": 179,
+        "mean_turns": 71.9,
+        "chain_rate": 18.6,
+        "mean_stars": 1.175,
+        "star_blast_game_pct": 62.5,
+        "avg_blast_clear": 3.85,
+        "score_per_cell": 4.182,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 60.0,
+        "mean_forced_singles": 6.78,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 78.7
+      },
+      "won_niches": [
+        "overall_champion",
+        "longevity_champion"
+      ]
+    },
+    {
+      "id": "gen3_anti_diagonal",
+      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen3_anti_diagonal.py",
+      "meta": {
+        "id": "gen3_anti_diagonal",
+        "generation": 3,
+        "parents": [
+          "gen2_hybrid"
+        ],
+        "role": "AntiDiagonalSpecialist",
+        "hypothesis": "保留 gen2_hybrid 的核心合并覆盖概率、孤立高块熵债、3x3 局部杂乱度、空位凝聚度与重抽机制，并针对归因报告中 Seed 3/9/10 对角滞留双星/三星的唯一残余死因注入两项 O(25) 定向机制：(1) 严格防对角成星（Strict Diagonal-Star Prevention）：当盘面已有 1 颗星时，大幅强化正交邻接星星的 6/5 站位与星旁 6-触发/5-触发落点奖励（使第 2 颗星正交贴合第 1 颗星诞生），同时惩罚在非正交邻接位置（尤重 d=2 对角位）形成第 2 颗星的 6-触发格与无桥接对角 6-对；(2) 双星贴合对保护与神圣桥格优先（2-Star Pair Protection & Bridge Priority）：当盘面存在 2+ 颗星时，将对角/间隔双星的正交桥接格视为神圣通道（空位重奖、活跃 6 温和保值、1..5 杂格重罚），并强力保护已贴合 ★-★ 对的呼吸空间与星旁 6 牵引，杜绝双星被杂格锁死。"
+      },
+      "train": {
+        "games": 60,
+        "mean_score": 423.82,
+        "median_score": 372.5,
+        "max_score": 960,
+        "min_score": 81,
+        "mean_turns": 65.12,
+        "chain_rate": 16.35,
+        "mean_stars": 1.067,
+        "star_blast_game_pct": 58.33,
+        "avg_blast_clear": 3.92,
+        "score_per_cell": 4.039,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 80.56,
+        "mean_forced_singles": 5.58,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 100.7
+      },
+      "holdout": {
+        "games": 40,
+        "mean_score": 433.48,
+        "median_score": 348.0,
+        "max_score": 1592,
+        "min_score": 159,
+        "mean_turns": 65.85,
+        "chain_rate": 17.13,
+        "mean_stars": 1.225,
+        "star_blast_game_pct": 72.5,
+        "avg_blast_clear": 3.96,
+        "score_per_cell": 4.052,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 89.17,
+        "mean_forced_singles": 4.72,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 96.8
+      },
+      "won_niches": []
+    },
+    {
+      "id": "gen3_apex_hybrid",
+      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen3_apex_hybrid.py",
+      "meta": {
+        "id": "gen3_apex_hybrid",
+        "generation": 3,
+        "parents": [
+          "gen2_hybrid",
+          "gen2_double_coverage"
+        ],
+        "role": "ApexHybridizer",
+        "hypothesis": "深度融合 Gen 2 双流派冠军 gen2_hybrid 与 gen2_double_coverage 的正交优势并消除重叠双计：(1) 保留 gen2_hybrid 的星星磁力场（有星后将 5/6 牵引极点切换至最近星星）、每星呼吸空间、双星对角/间隔杂格阻隔重罚、金色引爆垫与空位连通分量凝聚度；(2) 接入 gen2_double_coverage 的精确单/双块合并概率 P_merge = k_single/18 + (2/3)*P_double(k_double)、相邻空位对双块落子人体工学、2-step/3-step 连消链（含 5->6->★ 星爆连消）与相邻双对子连消桥；(3) 将孤立空位惩罚与死单格口袋（Dead 1-Cell Pockets）合并为单一去重机制，并在重抽策略中同时采用双块可达星爆门控与拓扑恶化保护。"
+      },
+      "train": {
+        "games": 60,
+        "mean_score": 514.97,
+        "median_score": 453.5,
+        "max_score": 1898,
+        "min_score": 129,
+        "mean_turns": 75.38,
+        "chain_rate": 18.3,
+        "mean_stars": 1.433,
+        "star_blast_game_pct": 68.33,
+        "avg_blast_clear": 3.55,
+        "score_per_cell": 4.215,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 63.89,
+        "mean_forced_singles": 6.02,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 65.9
+      },
+      "holdout": {
+        "games": 40,
+        "mean_score": 430.12,
+        "median_score": 339.5,
+        "max_score": 1600,
+        "min_score": 127,
+        "mean_turns": 65.4,
+        "chain_rate": 17.27,
+        "mean_stars": 1.05,
+        "star_blast_game_pct": 57.5,
+        "avg_blast_clear": 3.81,
+        "score_per_cell": 4.031,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 55.0,
+        "mean_forced_singles": 6.05,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 78.6
+      },
+      "won_niches": [
+        "chain_champion"
+      ]
+    },
+    {
+      "id": "gen4_pruned_generalizer",
+      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen4_pruned_generalizer.py",
+      "meta": {
+        "id": "gen4_pruned_generalizer",
+        "generation": 4,
+        "parents": [
+          "gen2_double_coverage",
+          "gen2_hybrid"
+        ],
+        "role": "PrunedGeneralizer",
+        "hypothesis": "以 100-seed 总冠军 gen2_double_coverage（精确单/双块合并概率、相邻空位对人体工学、多步连消触发与死单格口袋惩罚）为精简主干，仅无重叠地嫁接 gen2_hybrid 中泛化性最强的两项正交机制：(1) 星星磁力场切换（盘面有 1+ 星星时将 5/6 牵引极点由棋盘中心切换至最近星星，并用星磁替代重复的星旁 6 计数，同时升级 d=2 双星桥格为区分空桥/6桥/杂格封死的阻隔重罚）；(2) 轻量化空位连通分量凝聚惩罚（仅惩罚 extra empty components，不与死单格口袋或空位计数重叠），避免特征堆叠过拟合，在 60 训练集与 40 盲测集上同步实现高均值与高星爆率。"
+      },
+      "train": {
+        "games": 60,
+        "mean_score": 461.52,
+        "median_score": 420.0,
+        "max_score": 1401,
+        "min_score": 147,
+        "mean_turns": 69.1,
+        "chain_rate": 18.33,
+        "mean_stars": 1.067,
+        "star_blast_game_pct": 60.0,
+        "avg_blast_clear": 3.64,
+        "score_per_cell": 4.123,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 64.44,
+        "mean_forced_singles": 5.72,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 104.8
+      },
+      "holdout": {
+        "games": 40,
+        "mean_score": 436.6,
+        "median_score": 389.0,
+        "max_score": 1372,
+        "min_score": 152,
+        "mean_turns": 65.58,
+        "chain_rate": 18.33,
+        "mean_stars": 1.05,
+        "star_blast_game_pct": 62.5,
+        "avg_blast_clear": 3.74,
+        "score_per_cell": 4.065,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 55.83,
+        "mean_forced_singles": 6.25,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 120.9
+      },
+      "won_niches": [
+        "chain_champion"
+      ]
+    },
+    {
+      "id": "gen4_reroll_refined",
+      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen4_reroll_refined.py",
+      "meta": {
+        "id": "gen4_reroll_refined",
+        "generation": 4,
+        "parents": [
+          "gen2_double_coverage"
+        ],
+        "role": "RerollRefiner",
+        "hypothesis": "完整保留百种子冠军 gen2_double_coverage 的 score_afterstate 落子评估引擎，系统升级残局生存与 3 次重抽芯片策略 should_reroll：(1) 精确刻画 has_adj 开放盘（27.8% / 51.1%）与孤岛盘（16.7% / 33.3%）的概率优势不对称，在双块或最后相邻空位对即将破坏 has_adj 前抢占高胜率重抽窗口，并避免在孤岛 5-6 空位期过早耗尽重抽；(2) 扩展星爆救援检测至 6->★、5->6->★ 及 4->5->6->★ 连消星爆与 2-step 连消窗口，以精确命中率 p_blast 与 3x3 清场数门控，根治孤立单格 5.6% 假星爆误抽；(3) 严守安全消除不浪费与零触发盘不空抽（非致死/非双块保命）纪律，最大化残局翻转率。"
+      },
+      "train": {
+        "games": 60,
+        "mean_score": 495.28,
+        "median_score": 403.0,
+        "max_score": 1482,
+        "min_score": 149,
+        "mean_turns": 73.15,
+        "chain_rate": 18.18,
+        "mean_stars": 1.183,
+        "star_blast_game_pct": 58.33,
+        "avg_blast_clear": 3.7,
+        "score_per_cell": 4.19,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 76.67,
+        "mean_forced_singles": 5.53,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 123.0
+      },
+      "holdout": {
+        "games": 40,
+        "mean_score": 477.23,
+        "median_score": 456.5,
+        "max_score": 955,
+        "min_score": 201,
+        "mean_turns": 70.45,
+        "chain_rate": 18.28,
+        "mean_stars": 1.1,
+        "star_blast_game_pct": 67.5,
+        "avg_blast_clear": 3.84,
+        "score_per_cell": 4.149,
+        "mean_rerolls_used": 3,
+        "early_reroll_pct": 0.0,
+        "unused_rerolls_at_death": 0,
+        "adj_window_reroll_pct": 81.67,
+        "mean_forced_singles": 5.55,
+        "reach_star_pct": 100.0,
+        "games_per_sec": 119.5
+      },
+      "won_niches": []
+    }
+  ],
+  "niches": {
+    "overall_champion": "gen2_double_coverage",
+    "star_blast_champion": "gen3_apex_hybrid",
+    "chain_champion": "gen4_pruned_generalizer",
+    "longevity_champion": "gen2_double_coverage"
+  },
+  "lessons": [
+    {
+      "genome_id": "gen0_baseline",
+      "generation": 0,
+      "note": "Train=265.73 (星爆23.33%, Turns=47.63), Holdout=235.97 (星爆6.67%) | 假说: Phase 2 人工校准的 1-ply FastHeuristic(3-Rerolls) 初始基线"
+    },
+    {
+      "genome_id": "gen1_structural",
+      "generation": 1,
+      "note": "Train=345.27 (星爆56.67%, Turns=56.17), Holdout=337.33 (星爆46.67%) | 假说: 引入全局拓扑特征以消除滞留孤星与空位碎片化：通过星星磁力场（牵引 5/6 向已有星星汇聚、重罚被杂格阻隔或远距滞留的双星、奖励星旁空位落点与双星金色引爆垫）、星星与 6 的呼吸空间（替代基线错误的星周堆满奖励）、空位连通分量凝聚度以及精确 2-合并连通分量与连消桥分析，显著提升星爆转化率与残局存活回合。"
+    },
+    {
+      "genome_id": "gen1_reroll",
+      "generation": 1,
+      "note": "Train=247.2 (星爆16.67%, Turns=45.2), Holdout=224.63 (星爆6.67%) | 假说: Replacing blind heuristic reroll rules with exact 21/6-outcome expected 1-ply afterstate value (E[V_reroll] - best_val) gated on empty_count <= 13 and a dynamic option cost calibrated to reroll scarcity, board openness, island state, and 2-Star/Star-adjacent-6 conversion windows will eliminate wasted rerolls and convert stranded Star boards into blasts."
+    },
+    {
+      "genome_id": "gen1_zoning",
+      "generation": 1,
+      "note": "Train=249.03 (星爆20.0%, Turns=45.57), Holdout=184.97 (星爆6.67%) | 假说: Enforce radial spatial zoning (5/6/★ anchored in the inner 3x3 core, 1/2/3 grouped in outer nurseries), reward inward monotonic v->v+1 gradients and multi-way cascade merge slots, and penalize center clogging and split stars to prevent stranded-star deaths."
+    },
+    {
+      "genome_id": "gen1_challenger",
+      "generation": 1,
+      "note": "Train=388.17 (星爆53.33%, Turns=61.73), Holdout=393.17 (星爆56.67%) | 假说: 挑战 gen0_baseline 的静态高值奖励、静态权重与盲目重抽假设：(1) 以 1-tile-away 覆盖概率 P_merge(distinct_1..6) 替代静态对子计数，精确最大化下回合立刻消除概率；(2) 区分受支撑高块与孤立 5/6 及分散星星的熵债（Entropy Debt），惩罚 3x3 局部数值杂乱度以自然诱导分区布局；(3) 全部权重随盘面压力 empty_count 动态演化，并采用覆盖率/星爆感知的条件重抽策略，避免零覆盖空抽浪费。"
+    },
+    {
+      "genome_id": "gen2_hybrid",
+      "generation": 2,
+      "note": "Train=438.7 (星爆60.0%, Turns=66.5), Holdout=521.4 (星爆80.0%) | 假说: 融合总分/连消/长寿冠军 gen1_challenger 与星爆冠军 gen1_structural 的互补优势：(1) 保留 gen1_challenger 的精确 1-tile-away 合并覆盖概率 P_merge(distinct_1..6)、孤立 5/6 熵债、3x3 局部杂乱度惩罚与覆盖率感知重抽；(2) 注入 gen1_structural 的星星磁力场（有星后将 5/6 牵引极点由棋盘中心切换至最近星星）、双星对角/间隔杂格阻隔重罚、每星呼吸空间与金色引爆垫就绪度，直接根治 Seed 6/20 的多星对角滞留死因；(3) 引入空位连通分量凝聚度，在高压残局维持连续双块落子空间。"
+    },
+    {
+      "genome_id": "gen2_star_corridor",
+      "generation": 2,
+      "note": "Train=412.33 (星爆50.0%, Turns=64.23), Holdout=372.93 (星爆56.67%) | 假说: 在 gen1_challenger 的动态压力、覆盖概率与熵债框架基础上，针对归因报告中多星棋盘格/近距孤星被中低值杂格阻断致死的典型败局（Seed 6/20/21），引入两大 O(25) 机制：(1) 星廊与正交桥保护（Star-Corridor & Orthogonal Bridge）：对双星及多星间的 1-2 个正交桥接格（尤重对角 d=2 桥格及共享枢纽桥格）逐格评分，重奖保持空位或活跃 6、重罚填入 1..4 杂格与完全封死通道，并对 d=3 通道阻断施压；(2) 星星漏斗牵引（Star-Funneling）：利用 max(tag) 合并落点规则，在盘面存在 1+ 星星时大幅激励落点正交邻接星星的 6-对/6-桥及 5-对/5-桥完成格，将高阶合并与 5->6->★ 连消直接导入星旁或星桥以高效引爆星爆。"
+    },
+    {
+      "genome_id": "gen2_reroll_ev",
+      "generation": 2,
+      "note": "Train=411.4 (星爆56.67%, Turns=64.57), Holdout=395.17 (星爆56.67%) | 假说: Pairing gen1_challenger's dynamic-pressure, merge-coverage, and entropy-debt evaluator (with refined stranded-Star separation & suffocation penalties) with an exact 1-ply E[V_reroll] option-value policy over OPEN_CHANCE_OUTCOMES (21) / ISLAND_CHANCE_OUTCOMES (6) — gated to empty_count <= 11 and (best_delta == 0 or best_after_empty <= 3) with value-scale-calibrated scarcity/openness option costs and lethal-sentinel clamping — eliminates heuristic reroll errors while converting tight and Star-ready boards."
+    },
+    {
+      "genome_id": "gen2_double_coverage",
+      "generation": 2,
+      "note": "Train=419.53 (星爆46.67%, Turns=65.43), Holdout=493.27 (星爆70.0%) | 假说: 挑战 gen1_challenger 将所有空位一视同仁的 1-tile 覆盖假设：(1) 区分双块可达空位与孤立空位，精确计算下回合消除概率 P_merge = k_single/18 + (2/3)*P_double(k_double)，并评估相邻空位对 (e1, e2) 的双块落子人体工学（双消配对、伴随格同色衔接与呼吸空间）；(2) 精确识别 2-step 及 3-step 连消触发格（含 5->6->★ 星爆连消）与相邻双对子连消桥；(3) 严惩被 3-4 个互异数字包围且无法触发消除的死单格口袋（Dead 1-Cell Pockets），并在重抽策略中区分双块可达与单块独占的星爆窗口。"
+    },
+    {
+      "genome_id": "gen3_apex_hybrid",
+      "generation": 3,
+      "note": "Train=440.5 (星爆73.33%, Turns=67.07), Holdout=429.47 (星爆56.67%) | 假说: 深度融合 Gen 2 双流派冠军 gen2_hybrid 与 gen2_double_coverage 的正交优势并消除重叠双计：(1) 保留 gen2_hybrid 的星星磁力场（有星后将 5/6 牵引极点切换至最近星星）、每星呼吸空间、双星对角/间隔杂格阻隔重罚、金色引爆垫与空位连通分量凝聚度；(2) 接入 gen2_double_coverage 的精确单/双块合并概率 P_merge = k_single/18 + (2/3)*P_double(k_double)、相邻空位对双块落子人体工学、2-step/3-step 连消链（含 5->6->★ 星爆连消）与相邻双对子连消桥；(3) 将孤立空位惩罚与死单格口袋（Dead 1-Cell Pockets）合并为单一去重机制，并在重抽策略中同时采用双块可达星爆门控与拓扑恶化保护。"
+    },
+    {
+      "genome_id": "gen3_ev_hybrid",
+      "generation": 3,
+      "note": "Train=433.07 (星爆63.33%, Turns=65.97), Holdout=427.8 (星爆73.33%) | 假说: Integrating gen2_hybrid's champion afterstate evaluator (merge-coverage probability, isolated 5/6 entropy debt, Star-Magnet field, bridge-clutter penalties, and empty-space cohesion) with gen2_reroll_ev's exact 1-ply E[V_reroll] option-value engine over 21 open / 6 island chance outcomes — gated on empty_count <= 11 and (best_delta == 0 or best_after_empty <= 3) with option costs calibrated to gen2_hybrid's value scale, reroll scarcity, island vs. adjacent-empty windows, and 2-Star blast urgency — preserves gen2_hybrid's placement dominance while unlocking higher-EV reroll decisions on tight and multi-Star boards."
+    },
+    {
+      "genome_id": "gen3_anti_diagonal",
+      "generation": 3,
+      "note": "Train=437 (星爆56.67%, Turns=66.43), Holdout=457.23 (星爆76.67%) | 假说: 保留 gen2_hybrid 的核心合并覆盖概率、孤立高块熵债、3x3 局部杂乱度、空位凝聚度与重抽机制，并针对归因报告中 Seed 3/9/10 对角滞留双星/三星的唯一残余死因注入两项 O(25) 定向机制：(1) 严格防对角成星（Strict Diagonal-Star Prevention）：当盘面已有 1 颗星时，大幅强化正交邻接星星的 6/5 站位与星旁 6-触发/5-触发落点奖励（使第 2 颗星正交贴合第 1 颗星诞生），同时惩罚在非正交邻接位置（尤重 d=2 对角位）形成第 2 颗星的 6-触发格与无桥接对角 6-对；(2) 双星贴合对保护与神圣桥格优先（2-Star Pair Protection & Bridge Priority）：当盘面存在 2+ 颗星时，将对角/间隔双星的正交桥接格视为神圣通道（空位重奖、活跃 6 温和保值、1..5 杂格重罚），并强力保护已贴合 ★-★ 对的呼吸空间与星旁 6 牵引，杜绝双星被杂格锁死。"
+    },
+    {
+      "genome_id": "gen0_baseline",
+      "generation": 0,
+      "note": "Train=257.47 (星爆16.67%, Turns=46.43), Holdout=232.05 (星爆5.0%) | 假说: Phase 2 人工校准的 1-ply FastHeuristic(3-Rerolls) 初始基线"
+    },
+    {
+      "genome_id": "gen2_hybrid",
+      "generation": 2,
+      "note": "Train=402.22 (星爆60.0%, Turns=62.3), Holdout=509.98 (星爆77.5%) | 假说: 融合总分/连消/长寿冠军 gen1_challenger 与星爆冠军 gen1_structural 的互补优势：(1) 保留 gen1_challenger 的精确 1-tile-away 合并覆盖概率 P_merge(distinct_1..6)、孤立 5/6 熵债、3x3 局部杂乱度惩罚与覆盖率感知重抽；(2) 注入 gen1_structural 的星星磁力场（有星后将 5/6 牵引极点由棋盘中心切换至最近星星）、双星对角/间隔杂格阻隔重罚、每星呼吸空间与金色引爆垫就绪度，直接根治 Seed 6/20 的多星对角滞留死因；(3) 引入空位连通分量凝聚度，在高压残局维持连续双块落子空间。"
+    },
+    {
+      "genome_id": "gen2_double_coverage",
+      "generation": 2,
+      "note": "Train=515.2 (星爆56.67%, Turns=75.88), Holdout=489.18 (星爆62.5%) | 假说: 挑战 gen1_challenger 将所有空位一视同仁的 1-tile 覆盖假设：(1) 区分双块可达空位与孤立空位，精确计算下回合消除概率 P_merge = k_single/18 + (2/3)*P_double(k_double)，并评估相邻空位对 (e1, e2) 的双块落子人体工学（双消配对、伴随格同色衔接与呼吸空间）；(2) 精确识别 2-step 及 3-step 连消触发格（含 5->6->★ 星爆连消）与相邻双对子连消桥；(3) 严惩被 3-4 个互异数字包围且无法触发消除的死单格口袋（Dead 1-Cell Pockets），并在重抽策略中区分双块可达与单块独占的星爆窗口。"
+    },
+    {
+      "genome_id": "gen3_anti_diagonal",
+      "generation": 3,
+      "note": "Train=423.82 (星爆58.33%, Turns=65.12), Holdout=433.48 (星爆72.5%) | 假说: 保留 gen2_hybrid 的核心合并覆盖概率、孤立高块熵债、3x3 局部杂乱度、空位凝聚度与重抽机制，并针对归因报告中 Seed 3/9/10 对角滞留双星/三星的唯一残余死因注入两项 O(25) 定向机制：(1) 严格防对角成星（Strict Diagonal-Star Prevention）：当盘面已有 1 颗星时，大幅强化正交邻接星星的 6/5 站位与星旁 6-触发/5-触发落点奖励（使第 2 颗星正交贴合第 1 颗星诞生），同时惩罚在非正交邻接位置（尤重 d=2 对角位）形成第 2 颗星的 6-触发格与无桥接对角 6-对；(2) 双星贴合对保护与神圣桥格优先（2-Star Pair Protection & Bridge Priority）：当盘面存在 2+ 颗星时，将对角/间隔双星的正交桥接格视为神圣通道（空位重奖、活跃 6 温和保值、1..5 杂格重罚），并强力保护已贴合 ★-★ 对的呼吸空间与星旁 6 牵引，杜绝双星被杂格锁死。"
+    },
+    {
+      "genome_id": "gen3_apex_hybrid",
+      "generation": 3,
+      "note": "Train=514.97 (星爆68.33%, Turns=75.38), Holdout=430.12 (星爆57.5%) | 假说: 深度融合 Gen 2 双流派冠军 gen2_hybrid 与 gen2_double_coverage 的正交优势并消除重叠双计：(1) 保留 gen2_hybrid 的星星磁力场（有星后将 5/6 牵引极点切换至最近星星）、每星呼吸空间、双星对角/间隔杂格阻隔重罚、金色引爆垫与空位连通分量凝聚度；(2) 接入 gen2_double_coverage 的精确单/双块合并概率 P_merge = k_single/18 + (2/3)*P_double(k_double)、相邻空位对双块落子人体工学、2-step/3-step 连消链（含 5->6->★ 星爆连消）与相邻双对子连消桥；(3) 将孤立空位惩罚与死单格口袋（Dead 1-Cell Pockets）合并为单一去重机制，并在重抽策略中同时采用双块可达星爆门控与拓扑恶化保护。"
+    },
+    {
+      "genome_id": "gen4_pruned_generalizer",
+      "generation": 4,
+      "note": "Train=461.52 (星爆60.0%, Turns=69.1), Holdout=436.6 (星爆62.5%) | 假说: 以 100-seed 总冠军 gen2_double_coverage（精确单/双块合并概率、相邻空位对人体工学、多步连消触发与死单格口袋惩罚）为精简主干，仅无重叠地嫁接 gen2_hybrid 中泛化性最强的两项正交机制：(1) 星星磁力场切换（盘面有 1+ 星星时将 5/6 牵引极点由棋盘中心切换至最近星星，并用星磁替代重复的星旁 6 计数，同时升级 d=2 双星桥格为区分空桥/6桥/杂格封死的阻隔重罚）；(2) 轻量化空位连通分量凝聚惩罚（仅惩罚 extra empty components，不与死单格口袋或空位计数重叠），避免特征堆叠过拟合，在 60 训练集与 40 盲测集上同步实现高均值与高星爆率。"
+    },
+    {
+      "genome_id": "gen4_reroll_refined",
+      "generation": 4,
+      "note": "Train=495.28 (星爆58.33%, Turns=73.15), Holdout=477.23 (星爆67.5%) | 假说: 完整保留百种子冠军 gen2_double_coverage 的 score_afterstate 落子评估引擎，系统升级残局生存与 3 次重抽芯片策略 should_reroll：(1) 精确刻画 has_adj 开放盘（27.8% / 51.1%）与孤岛盘（16.7% / 33.3%）的概率优势不对称，在双块或最后相邻空位对即将破坏 has_adj 前抢占高胜率重抽窗口，并避免在孤岛 5-6 空位期过早耗尽重抽；(2) 扩展星爆救援检测至 6->★、5->6->★ 及 4->5->6->★ 连消星爆与 2-step 连消窗口，以精确命中率 p_blast 与 3x3 清场数门控，根治孤立单格 5.6% 假星爆误抽；(3) 严守安全消除不浪费与零触发盘不空抽（非致死/非双块保命）纪律，最大化残局翻转率。"
+    }
+  ]
+}

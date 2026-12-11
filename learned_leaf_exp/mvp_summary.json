@@ -1,0 +1,10 @@
+{
+  "train_states": 140431,
+  "val_states": 13777,
+  "best_val_rmse": 51.36,
+  "nt_1ply_mean": 150.8,
+  "s03_2ply_mean": 914.0,
+  "nt_2ply_mean": 291.7,
+  "paired_2ply": "12W/88L/0D",
+  "diff_2ply": -622.2
+}

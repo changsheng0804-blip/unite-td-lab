@@ -2,3 +2,13 @@
 .DS_Store
 __pycache__/
 runs/
+*.log
+
+# Build artifacts (rebuild with scripts/build.sh; sources are archived, binaries are not)
+*.dylib
+*.so
+learned_leaf_exp/overnight_td/td_train
+learned_leaf_exp/v3_multistage/td_train_v3
+
+# V3 campaign was still training at archive time; its weights/logs are not in this snapshot
+learned_leaf_exp/v3_multistage/models/

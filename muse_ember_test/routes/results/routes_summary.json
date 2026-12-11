@@ -1,0 +1,288 @@
+{
+ "seeds": [
+  11001,
+  11040
+ ],
+ "elapsed_sec": 111.6,
+ "summary": {
+  "C0_对照组": {
+   "games": 40,
+   "mean": 344.6,
+   "ci95": 48.9,
+   "p10": 192,
+   "p25": 243,
+   "median": 275,
+   "max": 806,
+   "min": 165,
+   "avg_turns": 57.2,
+   "blast_ge3_pct": 2.5,
+   "avg_blasts": 0.57,
+   "stranded_ge3_pct": 95.0,
+   "avg_stranded": 3.9,
+   "early_death_lt600_pct": 92.5,
+   "avg_rerolls": 3,
+   "cpu_seconds": 108.7
+  },
+  "R1a_连通弱": {
+   "games": 40,
+   "mean": 323.4,
+   "ci95": 60.5,
+   "p10": 165,
+   "p25": 191,
+   "median": 261,
+   "max": 1045,
+   "min": 120,
+   "avg_turns": 52.7,
+   "blast_ge3_pct": 7.5,
+   "avg_blasts": 0.6,
+   "stranded_ge3_pct": 82.5,
+   "avg_stranded": 3.48,
+   "early_death_lt600_pct": 92.5,
+   "avg_rerolls": 3,
+   "cpu_seconds": 150.4
+  },
+  "R1b_连通强": {
+   "games": 40,
+   "mean": 280.1,
+   "ci95": 35.9,
+   "p10": 156,
+   "p25": 208,
+   "median": 258,
+   "max": 606,
+   "min": 127,
+   "avg_turns": 47.9,
+   "blast_ge3_pct": 2.5,
+   "avg_blasts": 0.45,
+   "stranded_ge3_pct": 75.0,
+   "avg_stranded": 3.23,
+   "early_death_lt600_pct": 97.5,
+   "avg_rerolls": 3,
+   "cpu_seconds": 146.0
+  },
+  "R2a_避险0.7": {
+   "games": 40,
+   "mean": 296.6,
+   "ci95": 37.6,
+   "p10": 171,
+   "p25": 210,
+   "median": 267,
+   "max": 601,
+   "min": 140,
+   "avg_turns": 51.4,
+   "blast_ge3_pct": 0.0,
+   "avg_blasts": 0.33,
+   "stranded_ge3_pct": 90.0,
+   "avg_stranded": 3.9,
+   "early_death_lt600_pct": 97.5,
+   "avg_rerolls": 3,
+   "cpu_seconds": 98.3
+  },
+  "R2b_避险1.5": {
+   "games": 40,
+   "mean": 179.9,
+   "ci95": 20.8,
+   "p10": 75,
+   "p25": 146,
+   "median": 199,
+   "max": 344,
+   "min": 48,
+   "avg_turns": 37.9,
+   "blast_ge3_pct": 0.0,
+   "avg_blasts": 0,
+   "stranded_ge3_pct": 67.5,
+   "avg_stranded": 2.85,
+   "early_death_lt600_pct": 100.0,
+   "avg_rerolls": 3,
+   "cpu_seconds": 79.3
+  },
+  "R3_海选保送": {
+   "games": 40,
+   "mean": 345.8,
+   "ci95": 48.8,
+   "p10": 192,
+   "p25": 243,
+   "median": 282,
+   "max": 806,
+   "min": 165,
+   "avg_turns": 57.3,
+   "blast_ge3_pct": 2.5,
+   "avg_blasts": 0.57,
+   "stranded_ge3_pct": 95.0,
+   "avg_stranded": 3.9,
+   "early_death_lt600_pct": 92.5,
+   "avg_rerolls": 3,
+   "cpu_seconds": 117.4
+  },
+  "R4_重抽看生死": {
+   "games": 40,
+   "mean": 351.6,
+   "ci95": 49.5,
+   "p10": 216,
+   "p25": 238,
+   "median": 284,
+   "max": 786,
+   "min": 189,
+   "avg_turns": 58.0,
+   "blast_ge3_pct": 2.5,
+   "avg_blasts": 0.57,
+   "stranded_ge3_pct": 97.5,
+   "avg_stranded": 4.05,
+   "early_death_lt600_pct": 92.5,
+   "avg_rerolls": 3,
+   "cpu_seconds": 102.2
+  },
+  "R5_打分去重": {
+   "games": 40,
+   "mean": 284.1,
+   "ci95": 41.8,
+   "p10": 152,
+   "p25": 187,
+   "median": 249,
+   "max": 658,
+   "min": 110,
+   "avg_turns": 49.1,
+   "blast_ge3_pct": 0.0,
+   "avg_blasts": 0.4,
+   "stranded_ge3_pct": 77.5,
+   "avg_stranded": 3.52,
+   "early_death_lt600_pct": 92.5,
+   "avg_rerolls": 3,
+   "cpu_seconds": 27.2
+  },
+  "R6_自学价值": {
+   "games": 40,
+   "mean": 247.4,
+   "ci95": 30.3,
+   "p10": 141,
+   "p25": 171,
+   "median": 235,
+   "max": 461,
+   "min": 84,
+   "avg_turns": 44.8,
+   "blast_ge3_pct": 0.0,
+   "avg_blasts": 0.2,
+   "stranded_ge3_pct": 75.0,
+   "avg_stranded": 3.17,
+   "early_death_lt600_pct": 100.0,
+   "avg_rerolls": 3,
+   "cpu_seconds": 0.9
+  }
+ },
+ "paired_vs_C0": {
+  "C0_对照组": {
+   "wins": 0,
+   "losses": 0,
+   "draws": 40,
+   "paired_mean_diff": 0
+  },
+  "R1a_连通弱": {
+   "wins": 16,
+   "losses": 24,
+   "draws": 0,
+   "paired_mean_diff": -21.2
+  },
+  "R1b_连通强": {
+   "wins": 14,
+   "losses": 25,
+   "draws": 1,
+   "paired_mean_diff": -64.4
+  },
+  "R2a_避险0.7": {
+   "wins": 16,
+   "losses": 23,
+   "draws": 1,
+   "paired_mean_diff": -48.0
+  },
+  "R2b_避险1.5": {
+   "wins": 6,
+   "losses": 34,
+   "draws": 0,
+   "paired_mean_diff": -164.7
+  },
+  "R3_海选保送": {
+   "wins": 3,
+   "losses": 0,
+   "draws": 37,
+   "paired_mean_diff": 1.2
+  },
+  "R4_重抽看生死": {
+   "wins": 19,
+   "losses": 17,
+   "draws": 4,
+   "paired_mean_diff": 7.0
+  },
+  "R5_打分去重": {
+   "wins": 13,
+   "losses": 25,
+   "draws": 2,
+   "paired_mean_diff": -60.5
+  },
+  "R6_自学价值": {
+   "wins": 13,
+   "losses": 26,
+   "draws": 1,
+   "paired_mean_diff": -97.2
+  }
+ },
+ "route_configs": {
+  "C0_对照组": {
+   "kind": "expectimax",
+   "leaf": "base",
+   "risk_lambda": 0.0,
+   "beam": "pure",
+   "reroll": "standard"
+  },
+  "R1a_连通弱": {
+   "kind": "expectimax",
+   "leaf": "conn1",
+   "risk_lambda": 0.0,
+   "beam": "pure",
+   "reroll": "standard"
+  },
+  "R1b_连通强": {
+   "kind": "expectimax",
+   "leaf": "conn2",
+   "risk_lambda": 0.0,
+   "beam": "pure",
+   "reroll": "standard"
+  },
+  "R2a_避险0.7": {
+   "kind": "expectimax",
+   "leaf": "base",
+   "risk_lambda": 0.7,
+   "beam": "pure",
+   "reroll": "standard"
+  },
+  "R2b_避险1.5": {
+   "kind": "expectimax",
+   "leaf": "base",
+   "risk_lambda": 1.5,
+   "beam": "pure",
+   "reroll": "standard"
+  },
+  "R3_海选保送": {
+   "kind": "expectimax",
+   "leaf": "base",
+   "risk_lambda": 0.0,
+   "beam": "diverse",
+   "reroll": "standard"
+  },
+  "R4_重抽看生死": {
+   "kind": "expectimax",
+   "leaf": "base",
+   "risk_lambda": 0.0,
+   "beam": "pure",
+   "reroll": "survival0.15"
+  },
+  "R5_打分去重": {
+   "kind": "expectimax",
+   "leaf": "dedup",
+   "risk_lambda": 0.0,
+   "beam": "pure",
+   "reroll": "standard"
+  },
+  "R6_自学价值": {
+   "kind": "learned"
+  }
+ }
+}

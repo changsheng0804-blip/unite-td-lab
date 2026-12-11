@@ -1,0 +1,2 @@
+variant,games,mean,ci95,p10,p25,median,max,blast_ge3_pct,stranded_ge3_pct,early_death_lt600_pct,avg_blasts,avg_turns,cpu_seconds
+S03,100,2034.2,328.2,495,787,1465,9149,79.0,66.0,16.0,9.06,253.0,2836.5

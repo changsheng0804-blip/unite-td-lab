@@ -1,0 +1,1743 @@
+{
+ "stage": "grad",
+ "seeds": [
+  2001,
+  2100
+ ],
+ "champion": "S03",
+ "config": {
+  "name": "S03",
+  "desc": "4步前移≤7（k4=3）",
+  "search_mode": 2,
+  "pad_hygiene_w": 1.0,
+  "tile5_funnel_w": 1.0,
+  "star3_pen_scale": 1.0,
+  "rim_fuel_w": 1.0,
+  "endgame_4ply_empty": 7,
+  "k3_full": 6,
+  "k4_end": 3
+ },
+ "elapsed_sec": 514.3,
+ "summary": {
+  "games": 100,
+  "mean": 2034.2,
+  "ci95": 328.2,
+  "p10": 495,
+  "p25": 787,
+  "median": 1465,
+  "max": 9149,
+  "min": 177,
+  "avg_turns": 253.0,
+  "blast_ge1_pct": 96.0,
+  "blast_ge2_pct": 88.0,
+  "blast_ge3_pct": 79.0,
+  "avg_blasts": 9.06,
+  "stranded_ge3_pct": 66.0,
+  "avg_stranded": 2.93,
+  "early_death_lt600_pct": 16.0,
+  "avg_rerolls": 3,
+  "cpu_seconds": 2836.5
+ },
+ "rows": [
+  {
+   "variant": "S03",
+   "seed": 2001,
+   "score": 4548,
+   "turns": 548,
+   "blasts": 22,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "46*21",
+    "16455",
+    "44*14",
+    "2643*",
+    "42645"
+   ],
+   "seconds": 67.66
+  },
+  {
+   "variant": "S03",
+   "seed": 2002,
+   "score": 606,
+   "turns": 86,
+   "blasts": 2,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "41543",
+    "36*51",
+    "22*25",
+    "36362",
+    "51653"
+   ],
+   "seconds": 8.4
+  },
+  {
+   "variant": "S03",
+   "seed": 2003,
+   "score": 1283,
+   "turns": 175,
+   "blasts": 5,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "26226",
+    "5336*",
+    "22146",
+    "14551",
+    "*3322"
+   ],
+   "seconds": 22.81
+  },
+  {
+   "variant": "S03",
+   "seed": 2004,
+   "score": 1658,
+   "turns": 208,
+   "blasts": 8,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "56562",
+    "31562",
+    "53354",
+    "3**24",
+    "15245"
+   ],
+   "seconds": 23.25
+  },
+  {
+   "variant": "S03",
+   "seed": 2005,
+   "score": 903,
+   "turns": 120,
+   "blasts": 5,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "22563",
+    "55423",
+    "46*34",
+    "16*55",
+    "42641"
+   ],
+   "seconds": 15.0
+  },
+  {
+   "variant": "S03",
+   "seed": 2006,
+   "score": 1889,
+   "turns": 235,
+   "blasts": 8,
+   "stranded_stars": 4,
+   "rerolls_used": 3,
+   "final_board": [
+    "45223",
+    "12*34",
+    "6*6*2",
+    "22*52",
+    "54523"
+   ],
+   "seconds": 27.68
+  },
+  {
+   "variant": "S03",
+   "seed": 2007,
+   "score": 1330,
+   "turns": 174,
+   "blasts": 6,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "32653",
+    "12434",
+    "2*462",
+    "1*262",
+    "22534"
+   ],
+   "seconds": 21.05
+  },
+  {
+   "variant": "S03",
+   "seed": 2008,
+   "score": 1028,
+   "turns": 139,
+   "blasts": 4,
+   "stranded_stars": 4,
+   "rerolls_used": 3,
+   "final_board": [
+    "51*56",
+    "15621",
+    "26*14",
+    "6514*",
+    "36*32"
+   ],
+   "seconds": 16.44
+  },
+  {
+   "variant": "S03",
+   "seed": 2009,
+   "score": 460,
+   "turns": 73,
+   "blasts": 1,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "34354",
+    "3*6**",
+    "14636",
+    "16431",
+    "26564"
+   ],
+   "seconds": 9.43
+  },
+  {
+   "variant": "S03",
+   "seed": 2010,
+   "score": 5315,
+   "turns": 625,
+   "blasts": 26,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "3*354",
+    "31656",
+    "23*21",
+    "44131",
+    "15512"
+   ],
+   "seconds": 76.33
+  },
+  {
+   "variant": "S03",
+   "seed": 2011,
+   "score": 668,
+   "turns": 94,
+   "blasts": 2,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "14352",
+    "6*521",
+    "542*1",
+    "31536",
+    "35*11"
+   ],
+   "seconds": 9.97
+  },
+  {
+   "variant": "S03",
+   "seed": 2012,
+   "score": 3368,
+   "turns": 410,
+   "blasts": 15,
+   "stranded_stars": 4,
+   "rerolls_used": 3,
+   "final_board": [
+    "32414",
+    "**165",
+    "2522*",
+    "1*545",
+    "44233"
+   ],
+   "seconds": 47.74
+  },
+  {
+   "variant": "S03",
+   "seed": 2013,
+   "score": 1379,
+   "turns": 193,
+   "blasts": 6,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "53526",
+    "16265",
+    "55**2",
+    "43451",
+    "131*4"
+   ],
+   "seconds": 22.62
+  },
+  {
+   "variant": "S03",
+   "seed": 2014,
+   "score": 4117,
+   "turns": 518,
+   "blasts": 19,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "16*16",
+    "53425",
+    "52644",
+    "42*55",
+    "43534"
+   ],
+   "seconds": 57.72
+  },
+  {
+   "variant": "S03",
+   "seed": 2015,
+   "score": 229,
+   "turns": 52,
+   "blasts": 0,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "34134",
+    "2**46",
+    "66412",
+    "34335",
+    "25663"
+   ],
+   "seconds": 4.68
+  },
+  {
+   "variant": "S03",
+   "seed": 2016,
+   "score": 276,
+   "turns": 45,
+   "blasts": 0,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "11634",
+    "5*261",
+    "34*14",
+    "34*16",
+    "66125"
+   ],
+   "seconds": 5.34
+  },
+  {
+   "variant": "S03",
+   "seed": 2017,
+   "score": 1465,
+   "turns": 193,
+   "blasts": 6,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "21432",
+    "63425",
+    "*65*4",
+    "463*5",
+    "32366"
+   ],
+   "seconds": 23.54
+  },
+  {
+   "variant": "S03",
+   "seed": 2018,
+   "score": 5314,
+   "turns": 619,
+   "blasts": 24,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "52452",
+    "45**3",
+    "42532",
+    "26263",
+    "65321"
+   ],
+   "seconds": 73.93
+  },
+  {
+   "variant": "S03",
+   "seed": 2019,
+   "score": 1330,
+   "turns": 171,
+   "blasts": 6,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "12541",
+    "24636",
+    "63*56",
+    "234**",
+    "45542"
+   ],
+   "seconds": 23.41
+  },
+  {
+   "variant": "S03",
+   "seed": 2020,
+   "score": 2336,
+   "turns": 290,
+   "blasts": 10,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "15341",
+    "14265",
+    "6*521",
+    "55**6",
+    "12631"
+   ],
+   "seconds": 34.29
+  },
+  {
+   "variant": "S03",
+   "seed": 2021,
+   "score": 4834,
+   "turns": 573,
+   "blasts": 23,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "6**15",
+    "65344",
+    "165*2",
+    "34321",
+    "15141"
+   ],
+   "seconds": 70.73
+  },
+  {
+   "variant": "S03",
+   "seed": 2022,
+   "score": 570,
+   "turns": 88,
+   "blasts": 2,
+   "stranded_stars": 1,
+   "rerolls_used": 3,
+   "final_board": [
+    "11644",
+    "25653",
+    "3*561",
+    "22622",
+    "56563"
+   ],
+   "seconds": 11.18
+  },
+  {
+   "variant": "S03",
+   "seed": 2023,
+   "score": 2665,
+   "turns": 314,
+   "blasts": 12,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "13235",
+    "26153",
+    "43625",
+    "1*262",
+    "3*332"
+   ],
+   "seconds": 37.12
+  },
+  {
+   "variant": "S03",
+   "seed": 2024,
+   "score": 3896,
+   "turns": 461,
+   "blasts": 19,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "22414",
+    "61336",
+    "*4156",
+    "236*5",
+    "61442"
+   ],
+   "seconds": 57.82
+  },
+  {
+   "variant": "S03",
+   "seed": 2025,
+   "score": 574,
+   "turns": 81,
+   "blasts": 2,
+   "stranded_stars": 4,
+   "rerolls_used": 3,
+   "final_board": [
+    "1*551",
+    "44625",
+    "2*34*",
+    "36*42",
+    "23466"
+   ],
+   "seconds": 9.86
+  },
+  {
+   "variant": "S03",
+   "seed": 2026,
+   "score": 2734,
+   "turns": 328,
+   "blasts": 12,
+   "stranded_stars": 5,
+   "rerolls_used": 3,
+   "final_board": [
+    "15125",
+    "231*5",
+    "**344",
+    "31*62",
+    "1661*"
+   ],
+   "seconds": 37.54
+  },
+  {
+   "variant": "S03",
+   "seed": 2027,
+   "score": 861,
+   "turns": 112,
+   "blasts": 3,
+   "stranded_stars": 4,
+   "rerolls_used": 3,
+   "final_board": [
+    "35653",
+    "53*52",
+    "2*5*6",
+    "44221",
+    "13*62"
+   ],
+   "seconds": 13.31
+  },
+  {
+   "variant": "S03",
+   "seed": 2028,
+   "score": 1664,
+   "turns": 200,
+   "blasts": 7,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "43144",
+    "43262",
+    "36*36",
+    "44*22",
+    "22664"
+   ],
+   "seconds": 25.56
+  },
+  {
+   "variant": "S03",
+   "seed": 2029,
+   "score": 2315,
+   "turns": 288,
+   "blasts": 10,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "54514",
+    "241*6",
+    "1*521",
+    "41*61",
+    "13213"
+   ],
+   "seconds": 32.25
+  },
+  {
+   "variant": "S03",
+   "seed": 2030,
+   "score": 2602,
+   "turns": 328,
+   "blasts": 12,
+   "stranded_stars": 4,
+   "rerolls_used": 3,
+   "final_board": [
+    "2345*",
+    "45*11",
+    "62*52",
+    "4*432",
+    "34511"
+   ],
+   "seconds": 28.76
+  },
+  {
+   "variant": "S03",
+   "seed": 2031,
+   "score": 716,
+   "turns": 100,
+   "blasts": 3,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "23254",
+    "6*162",
+    "6*163",
+    "434*6",
+    "45135"
+   ],
+   "seconds": 12.86
+  },
+  {
+   "variant": "S03",
+   "seed": 2032,
+   "score": 3418,
+   "turns": 423,
+   "blasts": 14,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "65514",
+    "641*3",
+    "24665",
+    "625*4",
+    "46465"
+   ],
+   "seconds": 54.13
+  },
+  {
+   "variant": "S03",
+   "seed": 2033,
+   "score": 2427,
+   "turns": 290,
+   "blasts": 11,
+   "stranded_stars": 4,
+   "rerolls_used": 3,
+   "final_board": [
+    "162*1",
+    "3*633",
+    "46451",
+    "41**2",
+    "15314"
+   ],
+   "seconds": 33.8
+  },
+  {
+   "variant": "S03",
+   "seed": 2034,
+   "score": 1225,
+   "turns": 159,
+   "blasts": 5,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "64335",
+    "*1561",
+    "25*15",
+    "34*54",
+    "63113"
+   ],
+   "seconds": 20.52
+  },
+  {
+   "variant": "S03",
+   "seed": 2035,
+   "score": 1565,
+   "turns": 211,
+   "blasts": 6,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "16355",
+    "2*663",
+    "1*213",
+    "41*56",
+    "16521"
+   ],
+   "seconds": 24.12
+  },
+  {
+   "variant": "S03",
+   "seed": 2036,
+   "score": 464,
+   "turns": 75,
+   "blasts": 1,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "43554",
+    "636*5",
+    "5253*",
+    "3*661",
+    "56232"
+   ],
+   "seconds": 6.91
+  },
+  {
+   "variant": "S03",
+   "seed": 2037,
+   "score": 3278,
+   "turns": 381,
+   "blasts": 14,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "53113",
+    "*3264",
+    "166*5",
+    "153*2",
+    "63211"
+   ],
+   "seconds": 50.19
+  },
+  {
+   "variant": "S03",
+   "seed": 2038,
+   "score": 1861,
+   "turns": 231,
+   "blasts": 9,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "45321",
+    "36*44",
+    "32*53",
+    "11434",
+    "623*1"
+   ],
+   "seconds": 24.3
+  },
+  {
+   "variant": "S03",
+   "seed": 2039,
+   "score": 9149,
+   "turns": 1088,
+   "blasts": 46,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "43432",
+    "64561",
+    "2164*",
+    "61*32",
+    "34116"
+   ],
+   "seconds": 114.94
+  },
+  {
+   "variant": "S03",
+   "seed": 2040,
+   "score": 558,
+   "turns": 88,
+   "blasts": 1,
+   "stranded_stars": 5,
+   "rerolls_used": 3,
+   "final_board": [
+    "232*2",
+    "54355",
+    "66*24",
+    "1*43*",
+    "4*513"
+   ],
+   "seconds": 6.19
+  },
+  {
+   "variant": "S03",
+   "seed": 2041,
+   "score": 2546,
+   "turns": 301,
+   "blasts": 12,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "26562",
+    "2363*",
+    "35*22",
+    "53*64",
+    "44363"
+   ],
+   "seconds": 35.39
+  },
+  {
+   "variant": "S03",
+   "seed": 2042,
+   "score": 637,
+   "turns": 92,
+   "blasts": 2,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "14326",
+    "5**34",
+    "65546",
+    "3*143",
+    "35215"
+   ],
+   "seconds": 11.9
+  },
+  {
+   "variant": "S03",
+   "seed": 2043,
+   "score": 3055,
+   "turns": 372,
+   "blasts": 14,
+   "stranded_stars": 4,
+   "rerolls_used": 3,
+   "final_board": [
+    "12354",
+    "561*3",
+    "2*2*5",
+    "61536",
+    "*1212"
+   ],
+   "seconds": 43.67
+  },
+  {
+   "variant": "S03",
+   "seed": 2044,
+   "score": 745,
+   "turns": 99,
+   "blasts": 3,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "5*651",
+    "13541",
+    "34**6",
+    "45112",
+    "43343"
+   ],
+   "seconds": 12.83
+  },
+  {
+   "variant": "S03",
+   "seed": 2045,
+   "score": 2517,
+   "turns": 312,
+   "blasts": 12,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "13653",
+    "12352",
+    "6*4*3",
+    "21516",
+    "21334"
+   ],
+   "seconds": 37.69
+  },
+  {
+   "variant": "S03",
+   "seed": 2046,
+   "score": 6251,
+   "turns": 757,
+   "blasts": 29,
+   "stranded_stars": 4,
+   "rerolls_used": 3,
+   "final_board": [
+    "21131",
+    "34531",
+    "**65*",
+    "2446*",
+    "13326"
+   ],
+   "seconds": 96.06
+  },
+  {
+   "variant": "S03",
+   "seed": 2047,
+   "score": 1882,
+   "turns": 237,
+   "blasts": 8,
+   "stranded_stars": 4,
+   "rerolls_used": 3,
+   "final_board": [
+    "41411",
+    "233*5",
+    "*45*4",
+    "6214*",
+    "32146"
+   ],
+   "seconds": 31.0
+  },
+  {
+   "variant": "S03",
+   "seed": 2048,
+   "score": 651,
+   "turns": 91,
+   "blasts": 2,
+   "stranded_stars": 4,
+   "rerolls_used": 3,
+   "final_board": [
+    "25323",
+    "*4154",
+    "5*6*2",
+    "263*2",
+    "16311"
+   ],
+   "seconds": 10.98
+  },
+  {
+   "variant": "S03",
+   "seed": 2049,
+   "score": 1429,
+   "turns": 176,
+   "blasts": 7,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "16445",
+    "32614",
+    "536*2",
+    "4**51",
+    "13244"
+   ],
+   "seconds": 18.99
+  },
+  {
+   "variant": "S03",
+   "seed": 2050,
+   "score": 822,
+   "turns": 104,
+   "blasts": 3,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "34643",
+    "16*56",
+    "2*121",
+    "5*143",
+    "52612"
+   ],
+   "seconds": 9.97
+  },
+  {
+   "variant": "S03",
+   "seed": 2051,
+   "score": 787,
+   "turns": 101,
+   "blasts": 3,
+   "stranded_stars": 4,
+   "rerolls_used": 3,
+   "final_board": [
+    "32*12",
+    "34414",
+    "4*6*2",
+    "3*543",
+    "12654"
+   ],
+   "seconds": 13.01
+  },
+  {
+   "variant": "S03",
+   "seed": 2052,
+   "score": 1101,
+   "turns": 151,
+   "blasts": 5,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "54532",
+    "43*13",
+    "46*13",
+    "36135",
+    "23314"
+   ],
+   "seconds": 16.45
+  },
+  {
+   "variant": "S03",
+   "seed": 2053,
+   "score": 840,
+   "turns": 109,
+   "blasts": 3,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "654*1",
+    "213*4",
+    "21*26",
+    "32423",
+    "13513"
+   ],
+   "seconds": 12.39
+  },
+  {
+   "variant": "S03",
+   "seed": 2054,
+   "score": 481,
+   "turns": 74,
+   "blasts": 2,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "31543",
+    "21313",
+    "5*466",
+    "1*224",
+    "45631"
+   ],
+   "seconds": 9.04
+  },
+  {
+   "variant": "S03",
+   "seed": 2055,
+   "score": 1382,
+   "turns": 182,
+   "blasts": 5,
+   "stranded_stars": 4,
+   "rerolls_used": 3,
+   "final_board": [
+    "61651",
+    "53343",
+    "*6624",
+    "5*5*6",
+    "534*6"
+   ],
+   "seconds": 24.97
+  },
+  {
+   "variant": "S03",
+   "seed": 2056,
+   "score": 618,
+   "turns": 101,
+   "blasts": 2,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "63434",
+    "4*663",
+    "62256",
+    "63624",
+    "1*213"
+   ],
+   "seconds": 8.95
+  },
+  {
+   "variant": "S03",
+   "seed": 2057,
+   "score": 495,
+   "turns": 73,
+   "blasts": 1,
+   "stranded_stars": 4,
+   "rerolls_used": 3,
+   "final_board": [
+    "24542",
+    "1*1*1",
+    "2*232",
+    "43*64",
+    "42521"
+   ],
+   "seconds": 7.12
+  },
+  {
+   "variant": "S03",
+   "seed": 2058,
+   "score": 1736,
+   "turns": 214,
+   "blasts": 8,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "52143",
+    "4*513",
+    "4531*",
+    "35265",
+    "56153"
+   ],
+   "seconds": 26.01
+  },
+  {
+   "variant": "S03",
+   "seed": 2059,
+   "score": 2613,
+   "turns": 308,
+   "blasts": 14,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "232*3",
+    "24632",
+    "521*3",
+    "3456*",
+    "36123"
+   ],
+   "seconds": 39.68
+  },
+  {
+   "variant": "S03",
+   "seed": 2060,
+   "score": 3015,
+   "turns": 365,
+   "blasts": 14,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "36534",
+    "21454",
+    "1*13*",
+    "33635",
+    "55224"
+   ],
+   "seconds": 42.52
+  },
+  {
+   "variant": "S03",
+   "seed": 2061,
+   "score": 610,
+   "turns": 84,
+   "blasts": 3,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "33451",
+    "24*42",
+    "25*31",
+    "32266",
+    "15452"
+   ],
+   "seconds": 11.01
+  },
+  {
+   "variant": "S03",
+   "seed": 2062,
+   "score": 1680,
+   "turns": 213,
+   "blasts": 7,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "54366",
+    "64631",
+    "51*5*",
+    "16644",
+    "34153"
+   ],
+   "seconds": 26.22
+  },
+  {
+   "variant": "S03",
+   "seed": 2063,
+   "score": 856,
+   "turns": 115,
+   "blasts": 3,
+   "stranded_stars": 5,
+   "rerolls_used": 3,
+   "final_board": [
+    "4*123",
+    "33**4",
+    "51125",
+    "1*2*5",
+    "42313"
+   ],
+   "seconds": 11.52
+  },
+  {
+   "variant": "S03",
+   "seed": 2064,
+   "score": 2099,
+   "turns": 265,
+   "blasts": 9,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "22163",
+    "*6*35",
+    "26525",
+    "32*56",
+    "44261"
+   ],
+   "seconds": 31.18
+  },
+  {
+   "variant": "S03",
+   "seed": 2065,
+   "score": 458,
+   "turns": 77,
+   "blasts": 1,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "62*16",
+    "53*14",
+    "246*3",
+    "35646",
+    "23216"
+   ],
+   "seconds": 7.3
+  },
+  {
+   "variant": "S03",
+   "seed": 2066,
+   "score": 589,
+   "turns": 87,
+   "blasts": 2,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "42264",
+    "13*25",
+    "26164",
+    "64**5",
+    "24523"
+   ],
+   "seconds": 10.04
+  },
+  {
+   "variant": "S03",
+   "seed": 2067,
+   "score": 177,
+   "turns": 37,
+   "blasts": 0,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "45644",
+    "141*5",
+    "1*1*3",
+    "22324",
+    "66411"
+   ],
+   "seconds": 4.0
+  },
+  {
+   "variant": "S03",
+   "seed": 2068,
+   "score": 795,
+   "turns": 106,
+   "blasts": 3,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "26316",
+    "31453",
+    "43436",
+    "5**63",
+    "26552"
+   ],
+   "seconds": 11.63
+  },
+  {
+   "variant": "S03",
+   "seed": 2069,
+   "score": 5436,
+   "turns": 645,
+   "blasts": 26,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "54323",
+    "14621",
+    "46*62",
+    "43*56",
+    "12443"
+   ],
+   "seconds": 87.99
+  },
+  {
+   "variant": "S03",
+   "seed": 2070,
+   "score": 463,
+   "turns": 67,
+   "blasts": 1,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "36624",
+    "**241",
+    "65324",
+    "431*6",
+    "16121"
+   ],
+   "seconds": 9.62
+  },
+  {
+   "variant": "S03",
+   "seed": 2071,
+   "score": 1227,
+   "turns": 167,
+   "blasts": 5,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "24332",
+    "51**6",
+    "4*455",
+    "32631",
+    "15653"
+   ],
+   "seconds": 17.98
+  },
+  {
+   "variant": "S03",
+   "seed": 2072,
+   "score": 4239,
+   "turns": 513,
+   "blasts": 19,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "24145",
+    "55364",
+    "62461",
+    "1*6*3",
+    "23532"
+   ],
+   "seconds": 58.34
+  },
+  {
+   "variant": "S03",
+   "seed": 2073,
+   "score": 1231,
+   "turns": 163,
+   "blasts": 4,
+   "stranded_stars": 4,
+   "rerolls_used": 3,
+   "final_board": [
+    "16623",
+    "42232",
+    "3*626",
+    "*5**3",
+    "14234"
+   ],
+   "seconds": 17.2
+  },
+  {
+   "variant": "S03",
+   "seed": 2074,
+   "score": 2272,
+   "turns": 276,
+   "blasts": 10,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "43654",
+    "56533",
+    "2**24",
+    "42635",
+    "42631"
+   ],
+   "seconds": 31.07
+  },
+  {
+   "variant": "S03",
+   "seed": 2075,
+   "score": 2264,
+   "turns": 281,
+   "blasts": 10,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "15562",
+    "6**46",
+    "33462",
+    "21*11",
+    "35664"
+   ],
+   "seconds": 35.27
+  },
+  {
+   "variant": "S03",
+   "seed": 2076,
+   "score": 847,
+   "turns": 108,
+   "blasts": 4,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "22153",
+    "44*45",
+    "36*32",
+    "12361",
+    "13626"
+   ],
+   "seconds": 14.31
+  },
+  {
+   "variant": "S03",
+   "seed": 2077,
+   "score": 2439,
+   "turns": 296,
+   "blasts": 11,
+   "stranded_stars": 4,
+   "rerolls_used": 3,
+   "final_board": [
+    "14466",
+    "**125",
+    "1454*",
+    "65*22",
+    "42135"
+   ],
+   "seconds": 35.61
+  },
+  {
+   "variant": "S03",
+   "seed": 2078,
+   "score": 1170,
+   "turns": 153,
+   "blasts": 5,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "32161",
+    "23546",
+    "3*16*",
+    "5*432",
+    "32554"
+   ],
+   "seconds": 19.18
+  },
+  {
+   "variant": "S03",
+   "seed": 2079,
+   "score": 559,
+   "turns": 84,
+   "blasts": 1,
+   "stranded_stars": 5,
+   "rerolls_used": 3,
+   "final_board": [
+    "14556",
+    "53*11",
+    "612*6",
+    "3*6*4",
+    "11*12"
+   ],
+   "seconds": 7.52
+  },
+  {
+   "variant": "S03",
+   "seed": 2080,
+   "score": 4433,
+   "turns": 529,
+   "blasts": 22,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "45313",
+    "46623",
+    "32515",
+    "6**41",
+    "11523"
+   ],
+   "seconds": 61.86
+  },
+  {
+   "variant": "S03",
+   "seed": 2081,
+   "score": 1621,
+   "turns": 202,
+   "blasts": 7,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "241*3",
+    "43463",
+    "34*54",
+    "115*6",
+    "36611"
+   ],
+   "seconds": 28.27
+  },
+  {
+   "variant": "S03",
+   "seed": 2082,
+   "score": 5422,
+   "turns": 634,
+   "blasts": 27,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "22623",
+    "33*23",
+    "65434",
+    "1*3*4",
+    "12163"
+   ],
+   "seconds": 73.4
+  },
+  {
+   "variant": "S03",
+   "seed": 2083,
+   "score": 3024,
+   "turns": 361,
+   "blasts": 15,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "13351",
+    "6**52",
+    "23261",
+    "14564",
+    "4*412"
+   ],
+   "seconds": 32.86
+  },
+  {
+   "variant": "S03",
+   "seed": 2084,
+   "score": 1334,
+   "turns": 169,
+   "blasts": 6,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "54236",
+    "65*13",
+    "11322",
+    "36**6",
+    "42623"
+   ],
+   "seconds": 14.06
+  },
+  {
+   "variant": "S03",
+   "seed": 2085,
+   "score": 4750,
+   "turns": 564,
+   "blasts": 24,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "515*1",
+    "35625",
+    "41612",
+    "351*5",
+    "43422"
+   ],
+   "seconds": 46.67
+  },
+  {
+   "variant": "S03",
+   "seed": 2086,
+   "score": 1278,
+   "turns": 158,
+   "blasts": 5,
+   "stranded_stars": 6,
+   "rerolls_used": 3,
+   "final_board": [
+    "515*6",
+    "*35*5",
+    "1*21*",
+    "6321*",
+    "56431"
+   ],
+   "seconds": 12.4
+  },
+  {
+   "variant": "S03",
+   "seed": 2087,
+   "score": 259,
+   "turns": 48,
+   "blasts": 0,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "46253",
+    "1*631",
+    "*1324",
+    "*6561",
+    "64642"
+   ],
+   "seconds": 3.31
+  },
+  {
+   "variant": "S03",
+   "seed": 2088,
+   "score": 4216,
+   "turns": 533,
+   "blasts": 19,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "46311",
+    "45342",
+    "32535",
+    "*3*15",
+    "45124"
+   ],
+   "seconds": 41.14
+  },
+  {
+   "variant": "S03",
+   "seed": 2089,
+   "score": 5422,
+   "turns": 658,
+   "blasts": 24,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "11*12",
+    "23*53",
+    "25466",
+    "42521",
+    "*2345"
+   ],
+   "seconds": 50.98
+  },
+  {
+   "variant": "S03",
+   "seed": 2090,
+   "score": 975,
+   "turns": 126,
+   "blasts": 4,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "21465",
+    "*6451",
+    "12*5*",
+    "41621",
+    "66353"
+   ],
+   "seconds": 9.85
+  },
+  {
+   "variant": "S03",
+   "seed": 2091,
+   "score": 2709,
+   "turns": 329,
+   "blasts": 12,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "32311",
+    "1**56",
+    "43145",
+    "46356",
+    "56361"
+   ],
+   "seconds": 40.6
+  },
+  {
+   "variant": "S03",
+   "seed": 2092,
+   "score": 1911,
+   "turns": 237,
+   "blasts": 9,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "2*262",
+    "654*6",
+    "546*2",
+    "33161",
+    "46153"
+   ],
+   "seconds": 26.94
+  },
+  {
+   "variant": "S03",
+   "seed": 2093,
+   "score": 769,
+   "turns": 109,
+   "blasts": 3,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "13651",
+    "55*46",
+    "36341",
+    "312*5",
+    "21252"
+   ],
+   "seconds": 10.78
+  },
+  {
+   "variant": "S03",
+   "seed": 2094,
+   "score": 420,
+   "turns": 73,
+   "blasts": 1,
+   "stranded_stars": 4,
+   "rerolls_used": 3,
+   "final_board": [
+    "13624",
+    "25**3",
+    "2*345",
+    "1*532",
+    "43121"
+   ],
+   "seconds": 7.55
+  },
+  {
+   "variant": "S03",
+   "seed": 2095,
+   "score": 2027,
+   "turns": 257,
+   "blasts": 9,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "24242",
+    "4**14",
+    "545*3",
+    "16463",
+    "15531"
+   ],
+   "seconds": 23.45
+  },
+  {
+   "variant": "S03",
+   "seed": 2096,
+   "score": 894,
+   "turns": 119,
+   "blasts": 3,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "46621",
+    "1*412",
+    "4*355",
+    "55311",
+    "3*643"
+   ],
+   "seconds": 11.22
+  },
+  {
+   "variant": "S03",
+   "seed": 2097,
+   "score": 805,
+   "turns": 111,
+   "blasts": 3,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "55425",
+    "13*35",
+    "26*1*",
+    "62353",
+    "42123"
+   ],
+   "seconds": 9.13
+  },
+  {
+   "variant": "S03",
+   "seed": 2098,
+   "score": 1953,
+   "turns": 238,
+   "blasts": 9,
+   "stranded_stars": 2,
+   "rerolls_used": 3,
+   "final_board": [
+    "14153",
+    "15*35",
+    "2*326",
+    "12263",
+    "24632"
+   ],
+   "seconds": 19.42
+  },
+  {
+   "variant": "S03",
+   "seed": 2099,
+   "score": 5154,
+   "turns": 603,
+   "blasts": 26,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "25231",
+    "6*6*2",
+    "4*642",
+    "33154",
+    "12612"
+   ],
+   "seconds": 52.26
+  },
+  {
+   "variant": "S03",
+   "seed": 2100,
+   "score": 4148,
+   "turns": 498,
+   "blasts": 18,
+   "stranded_stars": 3,
+   "rerolls_used": 3,
+   "final_board": [
+    "66126",
+    "13*32",
+    "235*1",
+    "645*2",
+    "24141"
+   ],
+   "seconds": 41.39
+  }
+ ]
+}

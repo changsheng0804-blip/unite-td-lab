@@ -1,0 +1,10 @@
+{"direction": "D01_覆盖+连通", "seed": 15051, "score": 144, "turns": 37, "blasts": 0, "stranded_stars": 2, "rerolls_used": 3, "final_board": ["41242", "34142", "62**3", "55123", "44332"], "seconds": 0.015}
+{"direction": "D01_覆盖+连通", "seed": 15052, "score": 224, "turns": 43, "blasts": 0, "stranded_stars": 4, "rerolls_used": 3, "final_board": ["42*22", "215*4", "541*5", "4*234", "34323"], "seconds": 0.016}
+{"direction": "D01_覆盖+连通", "seed": 15053, "score": 178, "turns": 35, "blasts": 0, "stranded_stars": 3, "rerolls_used": 3, "final_board": ["62116", "36*51", "32613", "26*64", "545*5"], "seconds": 0.03}
+{"direction": "D01_覆盖+连通", "seed": 15054, "score": 547, "turns": 86, "blasts": 1, "stranded_stars": 5, "rerolls_used": 3, "final_board": ["6*613", "21364", "6*4*3", "*4342", "66*56"], "seconds": 0.035}
+{"direction": "D01_覆盖+连通", "seed": 15055, "score": 653, "turns": 89, "blasts": 2, "stranded_stars": 5, "rerolls_used": 3, "final_board": ["*1321", "235*2", "1*4*6", "63512", "1225*"], "seconds": 0.046}
+{"direction": "D01_覆盖+连通", "seed": 15056, "score": 345, "turns": 56, "blasts": 1, "stranded_stars": 2, "rerolls_used": 3, "final_board": ["41265", "42323", "2*556", "663*1", "54412"], "seconds": 0.023}
+{"direction": "D01_覆盖+连通", "seed": 15057, "score": 203, "turns": 41, "blasts": 0, "stranded_stars": 4, "rerolls_used": 3, "final_board": ["13221", "511*3", "5**2*", "35342", "56655"], "seconds": 0.017}
+{"direction": "D01_覆盖+连通", "seed": 15058, "score": 238, "turns": 45, "blasts": 0, "stranded_stars": 4, "rerolls_used": 3, "final_board": ["2*255", "15366", "445*1", "3*4*2", "65241"], "seconds": 0.022}
+{"direction": "D01_覆盖+连通", "seed": 15059, "score": 336, "turns": 57, "blasts": 0, "stranded_stars": 5, "rerolls_used": 3, "final_board": ["14*11", "*55*4", "54612", "11366", "*45*1"], "seconds": 0.027}
+{"direction": "D01_覆盖+连通", "seed": 15060, "score": 272, "turns": 41, "blasts": 0, "stranded_stars": 4, "rerolls_used": 3, "final_board": ["16*65", "26232", "43114", "24**1", "3*315"], "seconds": 0.015}

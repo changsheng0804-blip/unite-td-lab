@@ -1,0 +1,419 @@
+{
+ "seeds": [
+  12001,
+  12100
+ ],
+ "elapsed_sec": 653.2,
+ "summary": {
+  "C0_对照组": {
+   "games": 100,
+   "mean": 361.1,
+   "ci95": 37.6,
+   "p10": 182,
+   "p25": 225,
+   "median": 305,
+   "max": 945,
+   "min": 121,
+   "avg_turns": 58.5,
+   "blast_ge3_pct": 6.0,
+   "avg_blasts": 0.53,
+   "stranded_ge3_pct": 92.0,
+   "avg_stranded": 3.88,
+   "early_death_lt600_pct": 85.0,
+   "avg_rerolls": 3,
+   "cpu_seconds": 302.7
+  },
+  "D1_只罚死0.5": {
+   "games": 100,
+   "mean": 361.1,
+   "ci95": 37.6,
+   "p10": 182,
+   "p25": 225,
+   "median": 305,
+   "max": 945,
+   "min": 121,
+   "avg_turns": 58.5,
+   "blast_ge3_pct": 6.0,
+   "avg_blasts": 0.53,
+   "stranded_ge3_pct": 92.0,
+   "avg_stranded": 3.88,
+   "early_death_lt600_pct": 85.0,
+   "avg_rerolls": 3,
+   "cpu_seconds": 518.3
+  },
+  "D2_只罚死1.0": {
+   "games": 100,
+   "mean": 361.1,
+   "ci95": 37.6,
+   "p10": 182,
+   "p25": 225,
+   "median": 305,
+   "max": 945,
+   "min": 121,
+   "avg_turns": 58.5,
+   "blast_ge3_pct": 6.0,
+   "avg_blasts": 0.53,
+   "stranded_ge3_pct": 92.0,
+   "avg_stranded": 3.88,
+   "early_death_lt600_pct": 85.0,
+   "avg_rerolls": 3,
+   "cpu_seconds": 454.9
+  },
+  "D3_只罚死2.0": {
+   "games": 100,
+   "mean": 361.1,
+   "ci95": 37.6,
+   "p10": 182,
+   "p25": 225,
+   "median": 305,
+   "max": 945,
+   "min": 121,
+   "avg_turns": 58.5,
+   "blast_ge3_pct": 6.0,
+   "avg_blasts": 0.53,
+   "stranded_ge3_pct": 92.0,
+   "avg_stranded": 3.88,
+   "early_death_lt600_pct": 85.0,
+   "avg_rerolls": 3,
+   "cpu_seconds": 398.5
+  },
+  "R1c_连通0.5": {
+   "games": 100,
+   "mean": 340.5,
+   "ci95": 41.7,
+   "p10": 186,
+   "p25": 219,
+   "median": 291,
+   "max": 1485,
+   "min": 132,
+   "avg_turns": 55.2,
+   "blast_ge3_pct": 3.0,
+   "avg_blasts": 0.51,
+   "stranded_ge3_pct": 85.0,
+   "avg_stranded": 3.73,
+   "early_death_lt600_pct": 92.0,
+   "avg_rerolls": 3,
+   "cpu_seconds": 409.7
+  },
+  "R1d_连通1.0": {
+   "games": 100,
+   "mean": 309.5,
+   "ci95": 29.1,
+   "p10": 165,
+   "p25": 216,
+   "median": 293,
+   "max": 1035,
+   "min": 104,
+   "avg_turns": 51.3,
+   "blast_ge3_pct": 2.0,
+   "avg_blasts": 0.44,
+   "stranded_ge3_pct": 84.0,
+   "avg_stranded": 3.53,
+   "early_death_lt600_pct": 94.0,
+   "avg_rerolls": 3,
+   "cpu_seconds": 390.0
+  },
+  "R1e_连通1.5": {
+   "games": 100,
+   "mean": 273.3,
+   "ci95": 23.8,
+   "p10": 150,
+   "p25": 180,
+   "median": 255,
+   "max": 743,
+   "min": 102,
+   "avg_turns": 46.9,
+   "blast_ge3_pct": 0.0,
+   "avg_blasts": 0.31,
+   "stranded_ge3_pct": 80.0,
+   "avg_stranded": 3.37,
+   "early_death_lt600_pct": 97.0,
+   "avg_rerolls": 3,
+   "cpu_seconds": 427.0
+  },
+  "R1f_连通3.2": {
+   "games": 100,
+   "mean": 241.4,
+   "ci95": 23.2,
+   "p10": 129,
+   "p25": 168,
+   "median": 216,
+   "max": 871,
+   "min": 84,
+   "avg_turns": 42.9,
+   "blast_ge3_pct": 1.0,
+   "avg_blasts": 0.24,
+   "stranded_ge3_pct": 71.0,
+   "avg_stranded": 3.13,
+   "early_death_lt600_pct": 99.0,
+   "avg_rerolls": 3,
+   "cpu_seconds": 638.0
+  },
+  "R3v2_保送出圈": {
+   "games": 100,
+   "mean": 369.6,
+   "ci95": 37.7,
+   "p10": 186,
+   "p25": 232,
+   "median": 299,
+   "max": 1015,
+   "min": 134,
+   "avg_turns": 59.6,
+   "blast_ge3_pct": 4.0,
+   "avg_blasts": 0.54,
+   "stranded_ge3_pct": 95.0,
+   "avg_stranded": 4.01,
+   "early_death_lt600_pct": 85.0,
+   "avg_rerolls": 3,
+   "cpu_seconds": 318.8
+  },
+  "R4_重抽看生死": {
+   "games": 100,
+   "mean": 351.0,
+   "ci95": 40.2,
+   "p10": 168,
+   "p25": 214,
+   "median": 279,
+   "max": 1149,
+   "min": 93,
+   "avg_turns": 57.6,
+   "blast_ge3_pct": 2.0,
+   "avg_blasts": 0.51,
+   "stranded_ge3_pct": 88.0,
+   "avg_stranded": 3.69,
+   "early_death_lt600_pct": 87.0,
+   "avg_rerolls": 3,
+   "cpu_seconds": 350.7
+  },
+  "R4b_生死0.10": {
+   "games": 100,
+   "mean": 352.4,
+   "ci95": 39.9,
+   "p10": 175,
+   "p25": 215,
+   "median": 279,
+   "max": 1149,
+   "min": 115,
+   "avg_turns": 57.8,
+   "blast_ge3_pct": 2.0,
+   "avg_blasts": 0.51,
+   "stranded_ge3_pct": 89.0,
+   "avg_stranded": 3.71,
+   "early_death_lt600_pct": 87.0,
+   "avg_rerolls": 3,
+   "cpu_seconds": 347.4
+  },
+  "R4c_生死0.25": {
+   "games": 100,
+   "mean": 351.0,
+   "ci95": 40.2,
+   "p10": 168,
+   "p25": 214,
+   "median": 279,
+   "max": 1149,
+   "min": 93,
+   "avg_turns": 57.6,
+   "blast_ge3_pct": 2.0,
+   "avg_blasts": 0.51,
+   "stranded_ge3_pct": 88.0,
+   "avg_stranded": 3.69,
+   "early_death_lt600_pct": 87.0,
+   "avg_rerolls": 3,
+   "cpu_seconds": 410.7
+  },
+  "R6v2_强老师平方": {
+   "games": 100,
+   "mean": 259.6,
+   "ci95": 25.4,
+   "p10": 131,
+   "p25": 177,
+   "median": 238,
+   "max": 796,
+   "min": 41,
+   "avg_turns": 46.7,
+   "blast_ge3_pct": 1.0,
+   "avg_blasts": 0.27,
+   "stranded_ge3_pct": 62.0,
+   "avg_stranded": 2.86,
+   "early_death_lt600_pct": 99.0,
+   "avg_rerolls": 3,
+   "cpu_seconds": 4.7
+  }
+ },
+ "paired_vs_C0": {
+  "C0_对照组": {
+   "wins": 0,
+   "losses": 0,
+   "draws": 100,
+   "paired_mean_diff": 0
+  },
+  "D1_只罚死0.5": {
+   "wins": 0,
+   "losses": 0,
+   "draws": 100,
+   "paired_mean_diff": 0
+  },
+  "D2_只罚死1.0": {
+   "wins": 0,
+   "losses": 0,
+   "draws": 100,
+   "paired_mean_diff": 0
+  },
+  "D3_只罚死2.0": {
+   "wins": 0,
+   "losses": 0,
+   "draws": 100,
+   "paired_mean_diff": 0
+  },
+  "R1c_连通0.5": {
+   "wins": 51,
+   "losses": 49,
+   "draws": 0,
+   "paired_mean_diff": -20.6
+  },
+  "R1d_连通1.0": {
+   "wins": 42,
+   "losses": 58,
+   "draws": 0,
+   "paired_mean_diff": -51.5
+  },
+  "R1e_连通1.5": {
+   "wins": 38,
+   "losses": 61,
+   "draws": 1,
+   "paired_mean_diff": -87.8
+  },
+  "R1f_连通3.2": {
+   "wins": 29,
+   "losses": 71,
+   "draws": 0,
+   "paired_mean_diff": -119.6
+  },
+  "R3v2_保送出圈": {
+   "wins": 37,
+   "losses": 37,
+   "draws": 26,
+   "paired_mean_diff": 8.5
+  },
+  "R4_重抽看生死": {
+   "wins": 31,
+   "losses": 57,
+   "draws": 12,
+   "paired_mean_diff": -10.1
+  },
+  "R4b_生死0.10": {
+   "wins": 32,
+   "losses": 56,
+   "draws": 12,
+   "paired_mean_diff": -8.7
+  },
+  "R4c_生死0.25": {
+   "wins": 31,
+   "losses": 57,
+   "draws": 12,
+   "paired_mean_diff": -10.1
+  },
+  "R6v2_强老师平方": {
+   "wins": 32,
+   "losses": 67,
+   "draws": 1,
+   "paired_mean_diff": -101.5
+  }
+ },
+ "route_configs": {
+  "C0_对照组": {
+   "kind": "expectimax",
+   "leaf": "base",
+   "risk_lambda": 0.0,
+   "beam": "pure",
+   "reroll": "standard"
+  },
+  "R1c_连通0.5": {
+   "kind": "expectimax",
+   "leaf": "conn05",
+   "risk_lambda": 0.0,
+   "beam": "pure",
+   "reroll": "standard"
+  },
+  "R1d_连通1.0": {
+   "kind": "expectimax",
+   "leaf": "conn10",
+   "risk_lambda": 0.0,
+   "beam": "pure",
+   "reroll": "standard"
+  },
+  "R1e_连通1.5": {
+   "kind": "expectimax",
+   "leaf": "conn15",
+   "risk_lambda": 0.0,
+   "beam": "pure",
+   "reroll": "standard"
+  },
+  "R1f_连通3.2": {
+   "kind": "expectimax",
+   "leaf": "conn32",
+   "risk_lambda": 0.0,
+   "beam": "pure",
+   "reroll": "standard"
+  },
+  "D1_只罚死0.5": {
+   "kind": "expectimax",
+   "leaf": "base",
+   "risk_lambda": 0.0,
+   "beam": "pure",
+   "reroll": "standard",
+   "risk_mode": "death",
+   "death_lambda": 0.5
+  },
+  "D2_只罚死1.0": {
+   "kind": "expectimax",
+   "leaf": "base",
+   "risk_lambda": 0.0,
+   "beam": "pure",
+   "reroll": "standard",
+   "risk_mode": "death",
+   "death_lambda": 1.0
+  },
+  "D3_只罚死2.0": {
+   "kind": "expectimax",
+   "leaf": "base",
+   "risk_lambda": 0.0,
+   "beam": "pure",
+   "reroll": "standard",
+   "risk_mode": "death",
+   "death_lambda": 2.0
+  },
+  "R3v2_保送出圈": {
+   "kind": "expectimax",
+   "leaf": "base",
+   "risk_lambda": 0.0,
+   "beam": "diverse2",
+   "reroll": "standard"
+  },
+  "R4_重抽看生死": {
+   "kind": "expectimax",
+   "leaf": "base",
+   "risk_lambda": 0.0,
+   "beam": "pure",
+   "reroll": "survival0.15"
+  },
+  "R4b_生死0.10": {
+   "kind": "expectimax",
+   "leaf": "base",
+   "risk_lambda": 0.0,
+   "beam": "pure",
+   "reroll": "survival0.10"
+  },
+  "R4c_生死0.25": {
+   "kind": "expectimax",
+   "leaf": "base",
+   "risk_lambda": 0.0,
+   "beam": "pure",
+   "reroll": "survival0.25"
+  },
+  "R6v2_强老师平方": {
+   "kind": "learned",
+   "weights": "learned_weights_v2.json"
+  }
+ }
+}

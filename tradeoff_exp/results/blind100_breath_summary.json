@@ -1,0 +1,1856 @@
+{
+  "seeds": [
+    1001,
+    1100
+  ],
+  "summaries": {
+    "T2_Breath_10": {
+      "variant": "T2_Breath_10",
+      "mean": 2049.3,
+      "ci95": 332.7,
+      "p10": 463,
+      "p25": 796,
+      "p50": 1479,
+      "max": 8434,
+      "lt600": 19,
+      "ge3k": 24,
+      "stranded_ge3": 56,
+      "avg_blasts": 9.2,
+      "avg_turns": 253.3,
+      "vs_S03": "49W/48L/3D",
+      "diff_vs_S03": -101.4,
+      "boot_ci95_diff": [
+        -494.9,
+        285.5
+      ],
+      "t_stat": -0.51
+    },
+    "T2_Breath_06": {
+      "variant": "T2_Breath_06",
+      "mean": 1814.8,
+      "ci95": 267.0,
+      "p10": 426,
+      "p25": 809,
+      "p50": 1436,
+      "max": 7937,
+      "lt600": 17,
+      "ge3k": 17,
+      "stranded_ge3": 55,
+      "avg_blasts": 7.99,
+      "avg_turns": 226.8,
+      "vs_S03": "38W/54L/8D",
+      "diff_vs_S03": -335.9,
+      "boot_ci95_diff": [
+        -669.7,
+        -14.2
+      ],
+      "t_stat": -1.99
+    }
+  },
+  "rows": {
+    "T2_Breath_10": [
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1001,
+        "score": 5270,
+        "turns": 652,
+        "blasts": 24,
+        "stranded_stars": 4,
+        "sec": 96.011
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1002,
+        "score": 816,
+        "turns": 107,
+        "blasts": 4,
+        "stranded_stars": 2,
+        "sec": 13.475
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1003,
+        "score": 440,
+        "turns": 68,
+        "blasts": 1,
+        "stranded_stars": 3,
+        "sec": 11.969
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1004,
+        "score": 3068,
+        "turns": 376,
+        "blasts": 14,
+        "stranded_stars": 2,
+        "sec": 55.292
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1005,
+        "score": 3111,
+        "turns": 377,
+        "blasts": 15,
+        "stranded_stars": 2,
+        "sec": 52.177
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1006,
+        "score": 2631,
+        "turns": 333,
+        "blasts": 11,
+        "stranded_stars": 2,
+        "sec": 48.76
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1007,
+        "score": 1065,
+        "turns": 138,
+        "blasts": 4,
+        "stranded_stars": 2,
+        "sec": 21.505
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1008,
+        "score": 2737,
+        "turns": 332,
+        "blasts": 12,
+        "stranded_stars": 5,
+        "sec": 45.976
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1009,
+        "score": 2932,
+        "turns": 355,
+        "blasts": 13,
+        "stranded_stars": 3,
+        "sec": 52.958
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1010,
+        "score": 967,
+        "turns": 129,
+        "blasts": 4,
+        "stranded_stars": 3,
+        "sec": 18.23
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1011,
+        "score": 1993,
+        "turns": 254,
+        "blasts": 8,
+        "stranded_stars": 2,
+        "sec": 34.868
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1012,
+        "score": 4076,
+        "turns": 485,
+        "blasts": 19,
+        "stranded_stars": 2,
+        "sec": 69.227
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1013,
+        "score": 2768,
+        "turns": 343,
+        "blasts": 12,
+        "stranded_stars": 2,
+        "sec": 51.288
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1014,
+        "score": 982,
+        "turns": 132,
+        "blasts": 4,
+        "stranded_stars": 3,
+        "sec": 16.766
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1015,
+        "score": 583,
+        "turns": 85,
+        "blasts": 2,
+        "stranded_stars": 3,
+        "sec": 13.821
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1016,
+        "score": 338,
+        "turns": 53,
+        "blasts": 1,
+        "stranded_stars": 2,
+        "sec": 8.633
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1017,
+        "score": 1371,
+        "turns": 183,
+        "blasts": 6,
+        "stranded_stars": 2,
+        "sec": 30.768
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1018,
+        "score": 584,
+        "turns": 92,
+        "blasts": 2,
+        "stranded_stars": 3,
+        "sec": 12.348
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1019,
+        "score": 1990,
+        "turns": 257,
+        "blasts": 9,
+        "stranded_stars": 2,
+        "sec": 40.281
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1020,
+        "score": 2341,
+        "turns": 277,
+        "blasts": 11,
+        "stranded_stars": 3,
+        "sec": 37.774
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1021,
+        "score": 469,
+        "turns": 75,
+        "blasts": 1,
+        "stranded_stars": 4,
+        "sec": 8.405
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1022,
+        "score": 574,
+        "turns": 84,
+        "blasts": 2,
+        "stranded_stars": 4,
+        "sec": 9.618
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1023,
+        "score": 632,
+        "turns": 90,
+        "blasts": 2,
+        "stranded_stars": 2,
+        "sec": 13.64
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1024,
+        "score": 837,
+        "turns": 113,
+        "blasts": 3,
+        "stranded_stars": 1,
+        "sec": 16.423
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1025,
+        "score": 1460,
+        "turns": 180,
+        "blasts": 6,
+        "stranded_stars": 3,
+        "sec": 23.808
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1026,
+        "score": 429,
+        "turns": 66,
+        "blasts": 1,
+        "stranded_stars": 2,
+        "sec": 8.265
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1027,
+        "score": 6239,
+        "turns": 740,
+        "blasts": 32,
+        "stranded_stars": 4,
+        "sec": 106.571
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1028,
+        "score": 397,
+        "turns": 58,
+        "blasts": 1,
+        "stranded_stars": 3,
+        "sec": 8.132
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1029,
+        "score": 2014,
+        "turns": 252,
+        "blasts": 9,
+        "stranded_stars": 2,
+        "sec": 31.886
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1030,
+        "score": 1081,
+        "turns": 133,
+        "blasts": 5,
+        "stranded_stars": 3,
+        "sec": 20.901
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1031,
+        "score": 3259,
+        "turns": 410,
+        "blasts": 16,
+        "stranded_stars": 1,
+        "sec": 58.446
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1032,
+        "score": 3347,
+        "turns": 402,
+        "blasts": 14,
+        "stranded_stars": 3,
+        "sec": 54.672
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1033,
+        "score": 1938,
+        "turns": 243,
+        "blasts": 9,
+        "stranded_stars": 2,
+        "sec": 33.4
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1034,
+        "score": 1842,
+        "turns": 230,
+        "blasts": 8,
+        "stranded_stars": 4,
+        "sec": 36.277
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1035,
+        "score": 4418,
+        "turns": 529,
+        "blasts": 21,
+        "stranded_stars": 3,
+        "sec": 70.442
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1036,
+        "score": 8434,
+        "turns": 987,
+        "blasts": 42,
+        "stranded_stars": 4,
+        "sec": 139.342
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1037,
+        "score": 1070,
+        "turns": 139,
+        "blasts": 4,
+        "stranded_stars": 1,
+        "sec": 17.473
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1038,
+        "score": 1357,
+        "turns": 173,
+        "blasts": 6,
+        "stranded_stars": 3,
+        "sec": 22.88
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1039,
+        "score": 554,
+        "turns": 79,
+        "blasts": 2,
+        "stranded_stars": 2,
+        "sec": 10.605
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1040,
+        "score": 3750,
+        "turns": 446,
+        "blasts": 19,
+        "stranded_stars": 2,
+        "sec": 66.932
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1041,
+        "score": 2119,
+        "turns": 267,
+        "blasts": 9,
+        "stranded_stars": 2,
+        "sec": 39.986
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1042,
+        "score": 3834,
+        "turns": 443,
+        "blasts": 19,
+        "stranded_stars": 2,
+        "sec": 64.001
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1043,
+        "score": 370,
+        "turns": 62,
+        "blasts": 1,
+        "stranded_stars": 2,
+        "sec": 7.96
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1044,
+        "score": 2625,
+        "turns": 332,
+        "blasts": 12,
+        "stranded_stars": 3,
+        "sec": 46.379
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1045,
+        "score": 1742,
+        "turns": 217,
+        "blasts": 7,
+        "stranded_stars": 3,
+        "sec": 34.808
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1046,
+        "score": 796,
+        "turns": 103,
+        "blasts": 3,
+        "stranded_stars": 2,
+        "sec": 13.458
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1047,
+        "score": 5580,
+        "turns": 677,
+        "blasts": 26,
+        "stranded_stars": 3,
+        "sec": 88.902
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1048,
+        "score": 936,
+        "turns": 126,
+        "blasts": 4,
+        "stranded_stars": 3,
+        "sec": 15.809
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1049,
+        "score": 1499,
+        "turns": 183,
+        "blasts": 6,
+        "stranded_stars": 2,
+        "sec": 27.323
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1050,
+        "score": 1430,
+        "turns": 180,
+        "blasts": 5,
+        "stranded_stars": 4,
+        "sec": 22.714
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1051,
+        "score": 748,
+        "turns": 97,
+        "blasts": 2,
+        "stranded_stars": 4,
+        "sec": 10.488
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1052,
+        "score": 1736,
+        "turns": 218,
+        "blasts": 9,
+        "stranded_stars": 2,
+        "sec": 28.062
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1053,
+        "score": 989,
+        "turns": 134,
+        "blasts": 4,
+        "stranded_stars": 2,
+        "sec": 17.3
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1054,
+        "score": 477,
+        "turns": 74,
+        "blasts": 1,
+        "stranded_stars": 4,
+        "sec": 10.351
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1055,
+        "score": 1619,
+        "turns": 202,
+        "blasts": 8,
+        "stranded_stars": 0,
+        "sec": 29.114
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1056,
+        "score": 963,
+        "turns": 131,
+        "blasts": 4,
+        "stranded_stars": 3,
+        "sec": 16.63
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1057,
+        "score": 2565,
+        "turns": 312,
+        "blasts": 12,
+        "stranded_stars": 4,
+        "sec": 41.391
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1058,
+        "score": 4379,
+        "turns": 522,
+        "blasts": 20,
+        "stranded_stars": 1,
+        "sec": 71.631
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1059,
+        "score": 463,
+        "turns": 74,
+        "blasts": 1,
+        "stranded_stars": 4,
+        "sec": 7.384
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1060,
+        "score": 1389,
+        "turns": 172,
+        "blasts": 6,
+        "stranded_stars": 2,
+        "sec": 21.639
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1061,
+        "score": 1242,
+        "turns": 152,
+        "blasts": 5,
+        "stranded_stars": 4,
+        "sec": 22.926
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1062,
+        "score": 4095,
+        "turns": 485,
+        "blasts": 19,
+        "stranded_stars": 3,
+        "sec": 63.321
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1063,
+        "score": 749,
+        "turns": 95,
+        "blasts": 3,
+        "stranded_stars": 3,
+        "sec": 11.832
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1064,
+        "score": 2112,
+        "turns": 266,
+        "blasts": 10,
+        "stranded_stars": 2,
+        "sec": 37.024
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1065,
+        "score": 2224,
+        "turns": 279,
+        "blasts": 10,
+        "stranded_stars": 4,
+        "sec": 34.325
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1066,
+        "score": 4997,
+        "turns": 574,
+        "blasts": 24,
+        "stranded_stars": 3,
+        "sec": 74.259
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1067,
+        "score": 1269,
+        "turns": 186,
+        "blasts": 4,
+        "stranded_stars": 4,
+        "sec": 20.545
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1068,
+        "score": 1254,
+        "turns": 152,
+        "blasts": 5,
+        "stranded_stars": 3,
+        "sec": 20.904
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1069,
+        "score": 3715,
+        "turns": 433,
+        "blasts": 19,
+        "stranded_stars": 3,
+        "sec": 61.209
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1070,
+        "score": 3430,
+        "turns": 408,
+        "blasts": 16,
+        "stranded_stars": 2,
+        "sec": 59.892
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1071,
+        "score": 7298,
+        "turns": 849,
+        "blasts": 36,
+        "stranded_stars": 3,
+        "sec": 126.662
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1072,
+        "score": 165,
+        "turns": 33,
+        "blasts": 0,
+        "stranded_stars": 2,
+        "sec": 4.262
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1073,
+        "score": 515,
+        "turns": 77,
+        "blasts": 1,
+        "stranded_stars": 3,
+        "sec": 9.912
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1074,
+        "score": 864,
+        "turns": 121,
+        "blasts": 3,
+        "stranded_stars": 3,
+        "sec": 17.488
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1075,
+        "score": 3916,
+        "turns": 465,
+        "blasts": 19,
+        "stranded_stars": 3,
+        "sec": 60.464
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1076,
+        "score": 568,
+        "turns": 80,
+        "blasts": 2,
+        "stranded_stars": 3,
+        "sec": 10.015
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1077,
+        "score": 1685,
+        "turns": 200,
+        "blasts": 8,
+        "stranded_stars": 2,
+        "sec": 30.332
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1078,
+        "score": 1163,
+        "turns": 152,
+        "blasts": 5,
+        "stranded_stars": 1,
+        "sec": 18.834
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1079,
+        "score": 577,
+        "turns": 82,
+        "blasts": 2,
+        "stranded_stars": 2,
+        "sec": 10.937
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1080,
+        "score": 2430,
+        "turns": 297,
+        "blasts": 11,
+        "stranded_stars": 2,
+        "sec": 40.923
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1081,
+        "score": 1214,
+        "turns": 159,
+        "blasts": 5,
+        "stranded_stars": 4,
+        "sec": 20.667
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1082,
+        "score": 3755,
+        "turns": 461,
+        "blasts": 19,
+        "stranded_stars": 2,
+        "sec": 66.165
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1083,
+        "score": 2645,
+        "turns": 315,
+        "blasts": 12,
+        "stranded_stars": 3,
+        "sec": 42.48
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1084,
+        "score": 821,
+        "turns": 129,
+        "blasts": 3,
+        "stranded_stars": 2,
+        "sec": 19.229
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1085,
+        "score": 219,
+        "turns": 43,
+        "blasts": 0,
+        "stranded_stars": 3,
+        "sec": 8.219
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1086,
+        "score": 266,
+        "turns": 43,
+        "blasts": 0,
+        "stranded_stars": 2,
+        "sec": 6.202
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1087,
+        "score": 1604,
+        "turns": 201,
+        "blasts": 7,
+        "stranded_stars": 4,
+        "sec": 28.193
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1088,
+        "score": 189,
+        "turns": 39,
+        "blasts": 0,
+        "stranded_stars": 4,
+        "sec": 5.359
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1089,
+        "score": 3366,
+        "turns": 406,
+        "blasts": 15,
+        "stranded_stars": 3,
+        "sec": 54.889
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1090,
+        "score": 3273,
+        "turns": 394,
+        "blasts": 14,
+        "stranded_stars": 2,
+        "sec": 39.682
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1091,
+        "score": 636,
+        "turns": 92,
+        "blasts": 2,
+        "stranded_stars": 5,
+        "sec": 13.616
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1092,
+        "score": 781,
+        "turns": 104,
+        "blasts": 3,
+        "stranded_stars": 3,
+        "sec": 17.368
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1093,
+        "score": 1618,
+        "turns": 194,
+        "blasts": 7,
+        "stranded_stars": 3,
+        "sec": 27.221
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1094,
+        "score": 7426,
+        "turns": 859,
+        "blasts": 37,
+        "stranded_stars": 4,
+        "sec": 93.386
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1095,
+        "score": 2146,
+        "turns": 254,
+        "blasts": 10,
+        "stranded_stars": 2,
+        "sec": 31.575
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1096,
+        "score": 1157,
+        "turns": 148,
+        "blasts": 4,
+        "stranded_stars": 4,
+        "sec": 17.466
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1097,
+        "score": 1210,
+        "turns": 156,
+        "blasts": 5,
+        "stranded_stars": 4,
+        "sec": 20.959
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1098,
+        "score": 2040,
+        "turns": 255,
+        "blasts": 9,
+        "stranded_stars": 6,
+        "sec": 28.163
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1099,
+        "score": 1284,
+        "turns": 157,
+        "blasts": 6,
+        "stranded_stars": 2,
+        "sec": 18.956
+      },
+      {
+        "variant": "T2_Breath_10",
+        "seed": 1100,
+        "score": 4586,
+        "turns": 554,
+        "blasts": 22,
+        "stranded_stars": 2,
+        "sec": 54.353
+      }
+    ],
+    "T2_Breath_06": [
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1001,
+        "score": 3465,
+        "turns": 432,
+        "blasts": 16,
+        "stranded_stars": 2,
+        "sec": 59.906
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1002,
+        "score": 426,
+        "turns": 60,
+        "blasts": 1,
+        "stranded_stars": 4,
+        "sec": 7.533
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1003,
+        "score": 180,
+        "turns": 36,
+        "blasts": 0,
+        "stranded_stars": 3,
+        "sec": 4.738
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1004,
+        "score": 1636,
+        "turns": 213,
+        "blasts": 6,
+        "stranded_stars": 3,
+        "sec": 29.546
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1005,
+        "score": 4558,
+        "turns": 533,
+        "blasts": 23,
+        "stranded_stars": 2,
+        "sec": 75.847
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1006,
+        "score": 827,
+        "turns": 117,
+        "blasts": 3,
+        "stranded_stars": 1,
+        "sec": 14.491
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1007,
+        "score": 700,
+        "turns": 95,
+        "blasts": 2,
+        "stranded_stars": 3,
+        "sec": 12.067
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1008,
+        "score": 2180,
+        "turns": 271,
+        "blasts": 9,
+        "stranded_stars": 5,
+        "sec": 40.479
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1009,
+        "score": 1247,
+        "turns": 162,
+        "blasts": 5,
+        "stranded_stars": 3,
+        "sec": 20.793
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1010,
+        "score": 967,
+        "turns": 129,
+        "blasts": 4,
+        "stranded_stars": 3,
+        "sec": 17.676
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1011,
+        "score": 2145,
+        "turns": 268,
+        "blasts": 9,
+        "stranded_stars": 4,
+        "sec": 33.36
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1012,
+        "score": 1041,
+        "turns": 138,
+        "blasts": 4,
+        "stranded_stars": 3,
+        "sec": 21.599
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1013,
+        "score": 921,
+        "turns": 124,
+        "blasts": 3,
+        "stranded_stars": 4,
+        "sec": 17.399
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1014,
+        "score": 623,
+        "turns": 88,
+        "blasts": 3,
+        "stranded_stars": 1,
+        "sec": 12.305
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1015,
+        "score": 3192,
+        "turns": 387,
+        "blasts": 14,
+        "stranded_stars": 2,
+        "sec": 54.283
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1016,
+        "score": 1249,
+        "turns": 156,
+        "blasts": 5,
+        "stranded_stars": 3,
+        "sec": 18.649
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1017,
+        "score": 809,
+        "turns": 112,
+        "blasts": 3,
+        "stranded_stars": 2,
+        "sec": 18.893
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1018,
+        "score": 628,
+        "turns": 94,
+        "blasts": 2,
+        "stranded_stars": 4,
+        "sec": 12.568
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1019,
+        "score": 3646,
+        "turns": 442,
+        "blasts": 17,
+        "stranded_stars": 2,
+        "sec": 58.889
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1020,
+        "score": 339,
+        "turns": 52,
+        "blasts": 0,
+        "stranded_stars": 4,
+        "sec": 6.757
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1021,
+        "score": 1838,
+        "turns": 252,
+        "blasts": 8,
+        "stranded_stars": 2,
+        "sec": 29.121
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1022,
+        "score": 1160,
+        "turns": 149,
+        "blasts": 5,
+        "stranded_stars": 2,
+        "sec": 21.932
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1023,
+        "score": 668,
+        "turns": 97,
+        "blasts": 2,
+        "stranded_stars": 3,
+        "sec": 12.497
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1024,
+        "score": 577,
+        "turns": 80,
+        "blasts": 2,
+        "stranded_stars": 2,
+        "sec": 10.764
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1025,
+        "score": 1882,
+        "turns": 237,
+        "blasts": 8,
+        "stranded_stars": 4,
+        "sec": 28.294
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1026,
+        "score": 1890,
+        "turns": 234,
+        "blasts": 8,
+        "stranded_stars": 2,
+        "sec": 33.642
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1027,
+        "score": 2386,
+        "turns": 294,
+        "blasts": 12,
+        "stranded_stars": 4,
+        "sec": 37.698
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1028,
+        "score": 397,
+        "turns": 58,
+        "blasts": 1,
+        "stranded_stars": 3,
+        "sec": 7.122
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1029,
+        "score": 522,
+        "turns": 79,
+        "blasts": 2,
+        "stranded_stars": 2,
+        "sec": 9.624
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1030,
+        "score": 2711,
+        "turns": 317,
+        "blasts": 13,
+        "stranded_stars": 3,
+        "sec": 47.72
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1031,
+        "score": 3564,
+        "turns": 438,
+        "blasts": 17,
+        "stranded_stars": 3,
+        "sec": 58.307
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1032,
+        "score": 3311,
+        "turns": 406,
+        "blasts": 14,
+        "stranded_stars": 3,
+        "sec": 56.337
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1033,
+        "score": 1921,
+        "turns": 242,
+        "blasts": 9,
+        "stranded_stars": 2,
+        "sec": 29.277
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1034,
+        "score": 3283,
+        "turns": 401,
+        "blasts": 16,
+        "stranded_stars": 3,
+        "sec": 51.832
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1035,
+        "score": 857,
+        "turns": 122,
+        "blasts": 3,
+        "stranded_stars": 3,
+        "sec": 14.925
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1036,
+        "score": 1728,
+        "turns": 216,
+        "blasts": 7,
+        "stranded_stars": 2,
+        "sec": 28.288
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1037,
+        "score": 1324,
+        "turns": 175,
+        "blasts": 5,
+        "stranded_stars": 2,
+        "sec": 25.463
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1038,
+        "score": 2411,
+        "turns": 290,
+        "blasts": 11,
+        "stranded_stars": 3,
+        "sec": 38.36
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1039,
+        "score": 2079,
+        "turns": 262,
+        "blasts": 10,
+        "stranded_stars": 1,
+        "sec": 33.136
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1040,
+        "score": 5064,
+        "turns": 589,
+        "blasts": 26,
+        "stranded_stars": 2,
+        "sec": 88.253
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1041,
+        "score": 395,
+        "turns": 64,
+        "blasts": 1,
+        "stranded_stars": 3,
+        "sec": 11.766
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1042,
+        "score": 1437,
+        "turns": 174,
+        "blasts": 6,
+        "stranded_stars": 4,
+        "sec": 24.253
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1043,
+        "score": 370,
+        "turns": 62,
+        "blasts": 1,
+        "stranded_stars": 2,
+        "sec": 7.789
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1044,
+        "score": 2210,
+        "turns": 284,
+        "blasts": 10,
+        "stranded_stars": 2,
+        "sec": 36.195
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1045,
+        "score": 2321,
+        "turns": 284,
+        "blasts": 10,
+        "stranded_stars": 4,
+        "sec": 40.605
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1046,
+        "score": 767,
+        "turns": 101,
+        "blasts": 3,
+        "stranded_stars": 2,
+        "sec": 11.841
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1047,
+        "score": 2249,
+        "turns": 286,
+        "blasts": 10,
+        "stranded_stars": 3,
+        "sec": 33.209
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1048,
+        "score": 1286,
+        "turns": 159,
+        "blasts": 6,
+        "stranded_stars": 2,
+        "sec": 24.115
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1049,
+        "score": 2130,
+        "turns": 255,
+        "blasts": 9,
+        "stranded_stars": 4,
+        "sec": 36.551
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1050,
+        "score": 1436,
+        "turns": 184,
+        "blasts": 5,
+        "stranded_stars": 4,
+        "sec": 25.315
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1051,
+        "score": 794,
+        "turns": 103,
+        "blasts": 3,
+        "stranded_stars": 1,
+        "sec": 12.623
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1052,
+        "score": 2478,
+        "turns": 307,
+        "blasts": 12,
+        "stranded_stars": 3,
+        "sec": 39.823
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1053,
+        "score": 989,
+        "turns": 134,
+        "blasts": 4,
+        "stranded_stars": 2,
+        "sec": 17.478
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1054,
+        "score": 477,
+        "turns": 74,
+        "blasts": 1,
+        "stranded_stars": 4,
+        "sec": 10.079
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1055,
+        "score": 2749,
+        "turns": 340,
+        "blasts": 12,
+        "stranded_stars": 3,
+        "sec": 47.044
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1056,
+        "score": 945,
+        "turns": 128,
+        "blasts": 4,
+        "stranded_stars": 3,
+        "sec": 18.134
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1057,
+        "score": 1869,
+        "turns": 231,
+        "blasts": 9,
+        "stranded_stars": 2,
+        "sec": 32.147
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1058,
+        "score": 1307,
+        "turns": 164,
+        "blasts": 6,
+        "stranded_stars": 3,
+        "sec": 24.976
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1059,
+        "score": 460,
+        "turns": 72,
+        "blasts": 1,
+        "stranded_stars": 4,
+        "sec": 7.559
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1060,
+        "score": 1576,
+        "turns": 190,
+        "blasts": 7,
+        "stranded_stars": 4,
+        "sec": 21.363
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1061,
+        "score": 1286,
+        "turns": 159,
+        "blasts": 6,
+        "stranded_stars": 2,
+        "sec": 21.662
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1062,
+        "score": 5784,
+        "turns": 688,
+        "blasts": 27,
+        "stranded_stars": 3,
+        "sec": 85.515
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1063,
+        "score": 2439,
+        "turns": 292,
+        "blasts": 11,
+        "stranded_stars": 5,
+        "sec": 36.682
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1064,
+        "score": 4640,
+        "turns": 559,
+        "blasts": 22,
+        "stranded_stars": 3,
+        "sec": 76.516
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1065,
+        "score": 3259,
+        "turns": 396,
+        "blasts": 15,
+        "stranded_stars": 3,
+        "sec": 54.391
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1066,
+        "score": 1048,
+        "turns": 138,
+        "blasts": 4,
+        "stranded_stars": 4,
+        "sec": 18.761
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1067,
+        "score": 974,
+        "turns": 136,
+        "blasts": 3,
+        "stranded_stars": 3,
+        "sec": 17.674
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1068,
+        "score": 3171,
+        "turns": 387,
+        "blasts": 14,
+        "stranded_stars": 2,
+        "sec": 53.062
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1069,
+        "score": 1398,
+        "turns": 173,
+        "blasts": 6,
+        "stranded_stars": 3,
+        "sec": 23.15
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1070,
+        "score": 2963,
+        "turns": 360,
+        "blasts": 13,
+        "stranded_stars": 3,
+        "sec": 52.359
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1071,
+        "score": 2010,
+        "turns": 248,
+        "blasts": 9,
+        "stranded_stars": 2,
+        "sec": 38.597
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1072,
+        "score": 165,
+        "turns": 33,
+        "blasts": 0,
+        "stranded_stars": 2,
+        "sec": 4.794
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1073,
+        "score": 558,
+        "turns": 76,
+        "blasts": 1,
+        "stranded_stars": 4,
+        "sec": 11.455
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1074,
+        "score": 906,
+        "turns": 129,
+        "blasts": 3,
+        "stranded_stars": 3,
+        "sec": 19.658
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1075,
+        "score": 1043,
+        "turns": 146,
+        "blasts": 4,
+        "stranded_stars": 2,
+        "sec": 17.104
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1076,
+        "score": 2986,
+        "turns": 361,
+        "blasts": 14,
+        "stranded_stars": 3,
+        "sec": 49.39
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1077,
+        "score": 1050,
+        "turns": 135,
+        "blasts": 4,
+        "stranded_stars": 3,
+        "sec": 19.723
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1078,
+        "score": 2698,
+        "turns": 324,
+        "blasts": 12,
+        "stranded_stars": 2,
+        "sec": 38.719
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1079,
+        "score": 577,
+        "turns": 82,
+        "blasts": 2,
+        "stranded_stars": 2,
+        "sec": 11.096
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1080,
+        "score": 1918,
+        "turns": 232,
+        "blasts": 9,
+        "stranded_stars": 2,
+        "sec": 30.395
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1081,
+        "score": 3895,
+        "turns": 473,
+        "blasts": 17,
+        "stranded_stars": 2,
+        "sec": 58.147
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1082,
+        "score": 3013,
+        "turns": 370,
+        "blasts": 16,
+        "stranded_stars": 0,
+        "sec": 41.72
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1083,
+        "score": 1929,
+        "turns": 228,
+        "blasts": 9,
+        "stranded_stars": 2,
+        "sec": 32.089
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1084,
+        "score": 530,
+        "turns": 85,
+        "blasts": 2,
+        "stranded_stars": 2,
+        "sec": 12.155
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1085,
+        "score": 219,
+        "turns": 43,
+        "blasts": 0,
+        "stranded_stars": 3,
+        "sec": 7.268
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1086,
+        "score": 266,
+        "turns": 43,
+        "blasts": 0,
+        "stranded_stars": 2,
+        "sec": 5.811
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1087,
+        "score": 676,
+        "turns": 92,
+        "blasts": 2,
+        "stranded_stars": 5,
+        "sec": 13.764
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1088,
+        "score": 189,
+        "turns": 39,
+        "blasts": 0,
+        "stranded_stars": 4,
+        "sec": 5.121
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1089,
+        "score": 1281,
+        "turns": 165,
+        "blasts": 6,
+        "stranded_stars": 2,
+        "sec": 26.034
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1090,
+        "score": 1682,
+        "turns": 207,
+        "blasts": 7,
+        "stranded_stars": 2,
+        "sec": 25.916
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1091,
+        "score": 1625,
+        "turns": 209,
+        "blasts": 8,
+        "stranded_stars": 2,
+        "sec": 29.59
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1092,
+        "score": 1155,
+        "turns": 155,
+        "blasts": 5,
+        "stranded_stars": 2,
+        "sec": 18.781
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1093,
+        "score": 1693,
+        "turns": 200,
+        "blasts": 7,
+        "stranded_stars": 3,
+        "sec": 27.284
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1094,
+        "score": 7937,
+        "turns": 914,
+        "blasts": 40,
+        "stranded_stars": 4,
+        "sec": 101.29
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1095,
+        "score": 1031,
+        "turns": 129,
+        "blasts": 4,
+        "stranded_stars": 4,
+        "sec": 16.958
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1096,
+        "score": 4959,
+        "turns": 600,
+        "blasts": 23,
+        "stranded_stars": 2,
+        "sec": 68.707
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1097,
+        "score": 1278,
+        "turns": 164,
+        "blasts": 5,
+        "stranded_stars": 3,
+        "sec": 23.193
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1098,
+        "score": 2991,
+        "turns": 372,
+        "blasts": 14,
+        "stranded_stars": 2,
+        "sec": 42.311
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1099,
+        "score": 2375,
+        "turns": 288,
+        "blasts": 12,
+        "stranded_stars": 2,
+        "sec": 35.786
+      },
+      {
+        "variant": "T2_Breath_06",
+        "seed": 1100,
+        "score": 3284,
+        "turns": 405,
+        "blasts": 15,
+        "stranded_stars": 2,
+        "sec": 40.414
+      }
+    ]
+  }
+}
