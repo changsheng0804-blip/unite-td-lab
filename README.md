@@ -51,32 +51,26 @@ For tool-using agents there is also an MCP server
 (`python3 -m engine.mcp_server --tier 2 --seeds 1001-1020`); see `MCP.md`.
 A built-in audit can statistically catch agents that peek at future deals.
 
-## Part 2 — What this game means for AI
+## Part 2 — Teaching AI to plan: what this game reveals
 
 [`research/README.md`](research/README.md) · [中文版](research/README.zh-CN.md)
 
-The game is small, but it stresses something AI systems are bad at:
-**planning ahead without painting yourself into a corner.** The board is
-tiny, so every committed plan consumes space you may need later. We study
-that tension three ways — an AI playing bare (pure reasoning), an AI with a
-scratchpad tool (reasoning + checking), and an AI that writes a program
-before the game starts (strategy design). Headline findings:
+This game can only be played well with **global planning**: no local greed,
+different guiding principles per stage (opening flexibility, midgame
+convergence on stars, endgame survival), and constant trade-off judgment
+about when to follow the plan and when to abandon it. Today's AI, left to
+itself, does the opposite — greedy per step, no global view, drifting away
+from its own plan over long games — and dies quickly.
 
-- A program that **learned its judgment from millions of self-played games**
-  beats the best hand-written rules by a wide margin at equal search depth
-  (3309.6 vs 2150.7 on untouched deals; 4194.4 with deeper search).
-  Learning from real outcomes beats hand-crafting scoring rules.
-- Ideas that look good in shallow play routinely **reverse** at deeper
-  search — the "right balance" moves with how much thinking you can afford.
-  Several folk beliefs (e.g. "keep empty space connected") were tested in
-  three independent frameworks and falsified.
-- Evaluating AI honestly needs the exam itself to be cheat-proof:
-  hidden deals, sealed previews, and result-based audits are part of the repo.
-
-Why it matters beyond this game: the core difficulty — committing to a
-plan vs keeping options open — is the same judgment needed in software
-architecture and most real planning. This repo is a small, fully
-reproducible laboratory for that trade-off.
+Part 2 studies whether that can be fixed from outside: externalize the
+state, write stage guidelines into the scorer, externalize lookahead into
+search, split architect from executor, keep an error atlas — and, most
+effectively, **learn judgment from millions of real game outcomes**
+instead of hand-written rules (3309.6 vs the hand-written champion's
+2150.7 at equal search depth; 4194.4 with deeper search). The same
+trade-off — commitment vs keeping options open — is the core difficulty of
+software architecture and long-horizon agent work, which is why this tiny
+board makes a useful laboratory for it.
 
 ## Build & test
 
