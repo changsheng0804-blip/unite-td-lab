@@ -51,26 +51,27 @@ For tool-using agents there is also an MCP server
 (`python3 -m engine.mcp_server --tier 2 --seeds 1001-1020`); see `MCP.md`.
 A built-in audit can statistically catch agents that peek at future deals.
 
-## Part 2 — Teaching AI to plan: what this game reveals
+## Part 2 — Execution and judgment: what this game can (and cannot) teach AI
 
 [`research/README.md`](research/README.md) · [中文版](research/README.zh-CN.md)
 
-This game can only be played well with **global planning**: no local greed,
-different guiding principles per stage (opening flexibility, midgame
-convergence on stars, endgame survival), and constant trade-off judgment
-about when to follow the plan and when to abandon it. Today's AI, left to
-itself, does the opposite — greedy per step, no global view, drifting away
-from its own plan over long games — and dies quickly.
+Scope first: using AI fails in three ways — not knowing what is wanted,
+knowing the goal but executing it badly over a long horizon, and being
+unable to verify the result. Part 2 studies the **middle layer** (plus
+verification), not intent understanding.
 
-Part 2 studies whether that can be fixed from outside: externalize the
-state, write stage guidelines into the scorer, externalize lookahead into
-search, split architect from executor, keep an error atlas — and, most
-effectively, **learn judgment from millions of real game outcomes**
-instead of hand-written rules (3309.6 vs the hand-written champion's
-2150.7 at equal search depth; 4194.4 with deeper search). The same
-trade-off — commitment vs keeping options open — is the core difficulty of
-software architecture and long-horizon agent work, which is why this tiny
-board makes a useful laboratory for it.
+This game trains exactly that layer: it can only be played well with
+global planning — no local greed, different guiding principles per stage,
+constant trade-offs between following the plan and abandoning it to
+survive. Today's AI left to itself does the opposite (greedy per step, no
+global view, drifting from its own plan) and dies quickly. Part 2 tests
+five ways to lend it those abilities from outside — externalize the state,
+write stage guidelines into the scorer, externalize lookahead into search,
+split architect from executor with an error atlas, and learn judgment from
+millions of real outcomes (**3309.6 vs 2150.7** for the hand-written
+champion at equal depth). The transferable payload is the method, not the
+tuned numbers — and the boundary matters: intent, values and changing
+rules are outside what this laboratory can teach.
 
 ## Build & test
 
