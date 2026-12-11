@@ -1,5 +1,12 @@
 # UNITE! — Game Reconstruction, Agent Benchmark & Self-Play TD Learning
 
+[中文版](README.zh-CN.md) · This repository is organized in two parts:
+**Part 1 — the game** ([`game/`](game/README.md): rules, simulator, benchmark)
+and **Part 2 — research experiments** ([`research/`](research/README.md):
+evolution, reconnaissance funnel, C-depth confirmations, TD learned leaf).
+Code stays at the top level for stable imports; the two parts are entry
+documents + indexes, not moved code.
+
 A reverse-engineered reconstruction of the mobile puzzle game **UNITE!**
 (5×5 board, merge 1→6→★, 3×3 star explosions, 3 rerolls per game),
 turned into (1) a deterministic simulator + anti-leak agent benchmark,
@@ -29,11 +36,13 @@ Full protocol and raw per-game files: `learned_leaf_exp/overnight_td/MORNING_REP
 `learned_leaf_exp/v3_multistage/` — **its weights were still training at
 archive time and are not in this snapshot** (code and runner are).
 
-## Repository map
+## Repository map (two parts)
 
 | Path | What it is |
 |---|---|
-| `CORE_MECHANICS.md`, `AI_ROADMAP.md`, `GEMINI.md` | Rules spec, benchmark design, evidence rules |
+| `game/README*`, `game/MECHANICS*` | **Part 1:** standalone game introduction + full rules (bilingual); root `CORE_MECHANICS.md` is a redirect stub to `game/MECHANICS.zh-CN.md` |
+| `research/README*` | **Part 2:** research index (bilingual) — funnel, confirmations, TD headline pointers |
+| `AI_ROADMAP.md`, `GEMINI.md` | Benchmark design / tier roadmap, evidence rules |
 | `engine/` | Deterministic simulator (`core.py`), fast flat simulator (`fast_sim.py`), C expectimax (`_fast_sim_c.c`, `c_search.py`), policies/search baselines, env/MCP server for agents, anti-cheat foresight audit |
 | `benchmark.py`, `play_cli.py`, `endgame_extractor.py` | Held-out benchmark runner (95% CI + paired diffs), human CLI, endgame puzzle extractor |
 | `evolution/` | Policy-genome evolution lab (26 hand/evolved scorers, archive, fork-point attribution) |
@@ -80,6 +89,9 @@ python3 -m muse_ember_test.r4_experiment --stage stage1           # R4 C-port ex
   with `scripts/build.sh`. TD model weights (`*.bin`) for the finished
   overnight champion **are** committed so the headline result can be checked
   without retraining (retraining takes ~3 hours on 8 cores).
+  Intermediate per-shard raw files from screening rounds were pruned in the
+  cleanup commit; aggregate tables + paired statistics remain in the
+  summary CSV/JSON files, and every runner can regenerate its raw files.
 - Some historical result files contain absolute paths from the original
   machine (`/Users/...`); they are cosmetic. Code derives paths from `__file__`.
 - Seed protocol (see `GEMINI.md`): 1–99 tuning, 1001+ held-out reporting,
