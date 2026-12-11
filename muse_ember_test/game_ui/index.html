@@ -11,19 +11,22 @@
          background: radial-gradient(1100px 700px at 30% 16%, #1a1f2b, #12151c);
          display: flex; flex-direction: column; }
   body.animating button, body.animating select, body.animating td.cell { pointer-events: none; }
-  header { height: 46px; flex: none; display: flex; align-items: center; gap: 14px; padding: 0 16px;
+  header { height: 46px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 16px;
            background: rgba(13,16,23,.92); border-bottom: 1px solid #262c3b; }
   header h1 { font-size: 16px; margin: 0; }
   header .hint { font-size: 12px; color: #9aa3b5; }
+  .mode-btn.active { background: #2f6feb; color: #fff; }
   main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(350px, 480px) 1fr;
          gap: 12px; padding: 12px; }
+  body.manual main { grid-template-columns: 1fr; }
+  body.manual .right { display: none; }
+  body.manual #leftPanel { max-width: 640px; width: 100%; margin: 0 auto; }
   .panel { background: rgba(24,28,38,.94); border: 1px solid #262c3b; border-radius: 14px; padding: 12px 14px;
            min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
-  .right { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+  .right { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
   .right .panel { flex: none; }
   #leftPanel { position: relative; align-items: center; }
 
-  /* 参考原版：分数居中大字 */
   .score-hero { text-align: center; position: relative; margin-top: 2px; }
   .score-num-wrap { position: relative; display: inline-block; }
   .score-num { font-size: 38px; font-weight: 800; color: #fff; line-height: 1.05; font-variant-numeric: tabular-nums;
@@ -34,10 +37,9 @@
                  animation: floatUp 1.1s ease-out forwards; pointer-events: none; white-space: nowrap; }
   @keyframes floatUp { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-26px); } }
 
-  /* 棋盘：糖果色方块，浮在深色底上，统一外框 */
   .board-wrap { position: relative; margin: 10px auto 0; padding: 10px 12px 12px; border-radius: 14px;
                 background: linear-gradient(180deg, #11141c, #0d1016);
-                border: 1px solid #2c3345; box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 10px 26px rgba(0,0,0,.35); }
+                border: 1px solid #39415a; box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 10px 26px rgba(0,0,0,.35); }
   table.board { border-collapse: separate; border-spacing: 5px; margin: 0 auto; }
   table.board.shake { animation: shake .5s ease; }
   @keyframes shake { 0%,100% {transform:none} 20% {transform:translate(-4px,2px) rotate(-.4deg)}
@@ -53,7 +55,9 @@
   td.cell.legal.empty { border-color: rgba(96,165,250,.8); border-style: dashed; }
   td.cell.legal.empty:hover { background: #273046; }
   td.cell.compat { outline: 3px dashed #ffd34d; outline-offset: -5px; }
-  td.cell.selected { outline: 3px solid #ffd34d; outline-offset: -5px; }
+  td.cell.selected { outline: 3px solid #ffd34d; outline-offset: -5px; animation: selPulse 1s ease-in-out infinite alternate; }
+  @keyframes selPulse { from { box-shadow: inset 0 0 0 3px rgba(255,211,77,.45); }
+                        to { box-shadow: inset 0 0 0 3px rgba(255,211,77,.95); } }
   td.cell.v1, .pt .tile.v1 { background: linear-gradient(180deg, #5489c4, #3f74b8); }
   td.cell.v2, .pt .tile.v2 { background: linear-gradient(180deg, #6fc7b6, #4bb39d); }
   td.cell.v3, .pt .tile.v3 { background: linear-gradient(180deg, #9bd45f, #77bd3e); }
@@ -64,35 +68,39 @@
   td.cell.pop { animation: popIn .4s ease; }
   @keyframes popIn { 0% { transform: scale(.3); opacity: .3; } 60% { transform: scale(1.18); } 100% { transform: scale(1); opacity: 1; } }
   td.cell.merge { animation: mergePulse .6s ease; }
-  @keyframes mergePulse { 0% { transform: scale(1); box-shadow: inset 0 2px 0 rgba(255,255,255,.28), inset 0 -4px 0 rgba(0,0,0,.18), 0 0 0 0 rgba(255,211,77,0); }
-                          40% { transform: scale(1.28); box-shadow: inset 0 2px 0 rgba(255,255,255,.28), inset 0 -4px 0 rgba(0,0,0,.18), 0 0 0 8px rgba(255,211,77,.45); }
-                          100% { transform: scale(1); box-shadow: inset 0 2px 0 rgba(255,255,255,.28), inset 0 -4px 0 rgba(0,0,0,.18), 0 0 0 0 rgba(255,211,77,0); } }
+  @keyframes mergePulse { 0% { transform: scale(1); } 40% { transform: scale(1.28); box-shadow: inset 0 2px 0 rgba(255,255,255,.28), inset 0 -4px 0 rgba(0,0,0,.18), 0 0 0 8px rgba(255,211,77,.45); }
+                          100% { transform: scale(1); } }
   td.cell.ghost { border: 2px solid rgba(255,211,77,.95); animation: ghostFade .65s ease forwards; }
   @keyframes ghostFade { 0% { opacity: 1; transform: scale(1.08); }
                          45% { opacity: 1; transform: scale(1); }
                          100% { opacity: .38; transform: scale(.9); } }
   td.cell.burst { animation: burstPulse .8s ease forwards; }
-  /* 星爆范围预览：亮红色脉冲边框 */
+  @keyframes burstPulse { 0% { transform: scale(1); }
+                          35% { transform: scale(1.5); box-shadow: inset 0 2px 0 rgba(255,255,255,.28), 0 0 0 12px rgba(255,170,40,.5); }
+                          100% { transform: scale(.85); opacity: .3; box-shadow: inset 0 2px 0 rgba(255,255,255,.28), 0 0 0 20px rgba(255,170,40,0); } }
+  td.cell.boom { animation: boomFlash .9s ease forwards; }
+  @keyframes boomFlash { 0% { filter: brightness(2.1); } 100% { filter: brightness(.7); } }
   td.cell.danger { box-shadow: inset 0 0 0 3px rgba(255,84,60,.95), 0 0 12px rgba(255,84,60,.5);
                    animation: dangerPulse .4s ease infinite alternate; }
   @keyframes dangerPulse { from { filter: brightness(1); } to { filter: brightness(1.4); } }
-  /* 双块落子预览：半透明投影 + 金色粗边 */
   td.cell.preview { outline: 3px solid #ffd34d; outline-offset: -3px; opacity: .92; }
   td.cell { position: relative; }
-  td.cell.selected { animation: selPulse 1s ease-in-out infinite alternate; }
-  @keyframes selPulse { from { box-shadow: inset 0 0 0 3px rgba(255,211,77,.45); }
-                        to { box-shadow: inset 0 0 0 3px rgba(255,211,77,.95); } }
   .confirm-bar { display: none; align-items: center; gap: 8px; background: #2a3145; border: 1px solid #ffd34d;
                  border-radius: 8px; padding: 6px 10px; font-size: 12.5px;
                  position: absolute; left: 12px; right: 96px; bottom: 52px; z-index: 6;
                  box-shadow: 0 6px 18px rgba(0,0,0,.45); }
   .confirm-bar button { padding: 5px 12px; font-size: 12px; white-space: nowrap; flex: none; }
   #confirmText { flex: 1; min-width: 0; }
-  @keyframes burstPulse { 0% { transform: scale(1); }
-                          35% { transform: scale(1.5); box-shadow: inset 0 2px 0 rgba(255,255,255,.28), 0 0 0 12px rgba(255,170,40,.5); }
-                          100% { transform: scale(.85); opacity: .3; box-shadow: inset 0 2px 0 rgba(255,255,255,.28), 0 0 0 20px rgba(255,170,40,0); } }
 
-  /* 当前手牌：底部居中大牌（参考原版） */
+  #phaseLabel { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); z-index: 5;
+                background: rgba(8,10,16,.72); color: #ffd34d; font-size: 12px; font-weight: 700;
+                padding: 3px 12px; border-radius: 999px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  #blastZone { position: absolute; display: none; z-index: 4; pointer-events: none;
+               border: 3px solid rgba(255,84,60,.95); border-radius: 10px;
+               background: rgba(255,60,40,.14);
+               box-shadow: 0 0 18px rgba(255,80,60,.5), inset 0 0 18px rgba(255,80,60,.28);
+               animation: dangerPulse .35s ease infinite alternate; }
+
   .piece-dock { margin-top: 12px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
   .piece { display: flex; gap: 2px; align-items: flex-start; }
   .pt { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 52px; }
@@ -104,11 +112,9 @@
   .piece-new .tile { animation: dropIn .38s ease; }
   @keyframes dropIn { from { opacity: 0; transform: translateY(-12px) scale(.8); } to { opacity: 1; transform: none; } }
   .piece-hint { font-size: 11.5px; color: #8b93a5; text-align: center; }
-
   .detail-line { font-size: 12px; color: #8b93a5; margin-top: 8px; text-align: center; }
-  .actions-row { display: flex; gap: 8px; align-items: center; margin-top: 6px; min-height: 20px; }
+  .actions-row { display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
 
-  /* 重抽：右下角圆形按钮（参考原版垃圾桶钮） */
   .reroll-round { position: absolute; right: 16px; bottom: 16px; width: 68px; height: 68px; border-radius: 50%;
                   background: #333a4a; border: 1px solid #454f66; display: flex; flex-direction: column;
                   align-items: center; justify-content: center; gap: 1px; padding: 0;
@@ -117,19 +123,6 @@
   .reroll-round svg { width: 22px; height: 22px; }
   .reroll-round .rcount { font-size: 10.5px; color: #cfd6e4; }
 
-  /* 阶段标签（合并/星爆预告/星爆） */
-  #phaseLabel { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); z-index: 5;
-                background: rgba(8,10,16,.72); color: #ffd34d; font-size: 12px; font-weight: 700;
-                padding: 3px 12px; border-radius: 999px; opacity: 0; transition: opacity .2s; pointer-events: none; }
-  /* 星爆范围框：覆盖 3x3 的红色警戒区（与合并的金色脉冲明确区分） */
-  #blastZone { position: absolute; display: none; z-index: 4; pointer-events: none;
-               border: 3px solid rgba(255,84,60,.95); border-radius: 10px;
-               background: rgba(255,60,40,.14);
-               box-shadow: 0 0 18px rgba(255,80,60,.5), inset 0 0 18px rgba(255,80,60,.28);
-               animation: dangerPulse .35s ease infinite alternate; }
-  td.cell.boom { animation: boomFlash .9s ease forwards; }
-  @keyframes boomFlash { 0% { filter: brightness(2.1); } 100% { filter: brightness(.7); } }
-  /* 结束结算遮罩 */
   .go-overlay { position: absolute; inset: 0; z-index: 20; display: none; flex-direction: column;
                 align-items: center; justify-content: center; gap: 8px; text-align: center;
                 background: rgba(9,11,17,.88); border-radius: 12px; }
@@ -138,6 +131,7 @@
   .go-overlay .final-score { font-size: 52px; font-weight: 800; color: #ffd34d; line-height: 1; }
   .go-overlay .final-stats { font-size: 13px; color: #cfd6e4; }
   .go-overlay .final-btns { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; justify-content: center; }
+
   .sec-title { font-size: 12px; font-weight: 700; color: #9aa3b5; letter-spacing: .08em; margin: 0 0 8px; }
   button { background: #2f6feb; color: white; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 13px; }
   button.secondary { background: #39415a; }
@@ -146,38 +140,89 @@
   label { font-size: 12px; color: #9aa3b5; white-space: nowrap; }
   .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   canvas { width: 100%; background: #12151d; border: 1px solid #262c3b; border-radius: 8px; }
-  #trace { white-space: pre-wrap; font-size: 12.5px; line-height: 1.5; overflow: hidden; height: 74px; flex: none; }
+  #trace { white-space: pre-wrap; font-size: 12.5px; line-height: 1.5; overflow: hidden; height: 52px; flex: none; }
   .hint { font-size: 12px; color: #9aa3b5; }
   .msg { font-size: 12px; color: #ff9d9d; min-height: 16px; }
   #policy { flex: 1; min-width: 0; }
   #batchPolicy { flex: 0 1 84px; min-width: 0; }
   #batchBtn { white-space: nowrap; flex: none; }
+  .cand { display: flex; justify-content: space-between; font-size: 12.5px; padding: 3px 8px;
+          border-radius: 6px; background: #12151d; margin-bottom: 4px; }
+  .cand.chosen { background: #2b2a1c; color: #ffd34d; font-weight: 700; }
+  .prob-row { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 4px 0; color: #cfd6e4; }
+  .prob-row span { width: 74px; flex: none; }
+  .prob-row b { width: 44px; flex: none; text-align: right; font-variant-numeric: tabular-nums; }
+  .bar { flex: 1; height: 10px; background: #262c3b; border-radius: 5px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: #4da3ff; transition: width .45s ease; }
+  #barBlast { background: #ff5470; }
+  #barDeath { background: #9aa3b5; }
+  .tab-btn.active { background: #2f6feb; color: #fff; }
+  #outlookLine { margin-top: 6px; font-size: 12.5px; color: #cfd6e4; }
+  #outlookLine b { color: #ffd34d; }
+  #batchStats { font-size: 13px; }
+  #batchStats b { color: #ffd34d; }
+  .health-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; margin-right: 6px; vertical-align: -1px; background: #8b93a5; }
+  .hrow { display: flex; justify-content: space-between; font-size: 12.5px; padding: 2px 0; color: #cfd6e4; }
+  .hrow b { color: #fff; font-weight: 600; }
+  details.panel summary { cursor: pointer; list-style: none; }
+  details.panel summary::-webkit-details-marker { display: none; }
+  #candStrip { display: none; margin-top: 8px; background: #141922; border: 1px solid #2c3345;
+               border-radius: 10px; padding: 8px 10px; width: 100%; }
+  body.has-strip #candStrip { display: block; }
+  #candStrip .cand-title { font-size: 11px; color: #9aa3b5; margin-bottom: 5px; }
+  .chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .cand-chip { background: #262c3b; border: 1px solid #39415a; color: #e8eaf0; border-radius: 999px;
+               padding: 5px 11px; font-size: 12px; cursor: pointer; }
+  .cand-chip:hover { border-color: #ffd34d; color: #ffd34d; }
+  #hoverInfo { font-size: 12px; color: #cfd6e4; margin-top: 5px; min-height: 16px; }
+  #hoverInfo b { color: #ffd34d; }
+  td.cell.impact-clear { border: 2px dashed rgba(255,90,70,.95) !important; filter: saturate(.45) brightness(.8); }
+  td.cell.impact-up { animation: mergePulse .7s ease-in-out infinite alternate; box-shadow: inset 0 2px 0 rgba(255,255,255,.28), inset 0 -4px 0 rgba(0,0,0,.18), 0 0 0 4px rgba(255,211,77,.55) !important; }
+  td.cell.impact-blast { box-shadow: inset 0 0 0 3px rgba(255,84,60,.95), 0 0 14px rgba(255,80,60,.55) !important; filter: brightness(1.25); }
   @media (max-height: 640px) {
+    body.has-strip td.cell { width: clamp(24px, 5vh, 38px); height: clamp(24px, 5vh, 38px); }
+    body.has-strip #candStrip { padding: 5px 8px; }
+    body.has-strip .cand-chip { padding: 3px 7px; font-size: 10.5px; }
+    body.has-strip #candStrip .cand-title { margin-bottom: 2px; }
+    body.has-strip .actions-row { display: none; }
+    body.has-strip .score-num { font-size: 24px; }
+    body.has-strip .pt .tile { width: 26px; height: 26px; font-size: 15px; }
+    body.has-strip .piece-dock { margin-top: 4px; }
+    body.has-strip .actions-row { display: none; }
+    body.has-strip #candStrip { padding: 6px 8px; }
+    body.has-strip #hoverInfo { min-height: 0; }
+    body.has-strip .detail-line { display: none; }
+    body.has-strip .pt .tile { width: 32px; height: 32px; font-size: 17px; }
+    header { height: 38px; }
     header { height: 38px; }
     main { gap: 8px; padding: 8px; }
     .right { gap: 8px; }
     .panel { padding: 8px 10px; }
     .sec-title { margin: 0 0 4px; }
-    .score-num { font-size: 30px; }
-    td.cell { width: clamp(32px, 7.4vh, 50px); height: clamp(32px, 7.4vh, 50px); font-size: 18px; }
-    .pt { min-width: 38px; }
-    .board-wrap { padding: 6px 10px 8px; margin-top: 6px; }
     .score-num { font-size: 28px; }
+    td.cell { width: clamp(32px, 7.4vh, 50px); height: clamp(32px, 7.4vh, 50px); font-size: 18px; }
+    .board-wrap { padding: 6px 10px 8px; margin-top: 6px; }
     .piece-dock { margin-top: 8px; }
     .pt .tile { width: 38px; height: 38px; font-size: 19px; }
+    .pt { min-width: 38px; }
     .reroll-round { width: 58px; height: 58px; right: 10px; bottom: 10px; }
     button { padding: 6px 10px; font-size: 12px; }
-    #trace { height: 52px; }
+    #trace { height: 40px; }
     #chart { height: 44px !important; }
     #batchChart { height: 38px !important; }
     .detail-line { margin-top: 4px; }
+    .cand { padding: 2px 8px; margin-bottom: 2px; font-size: 11.5px; }
+    .prob-row { margin: 2px 0; }
   }
 </style>
 </head>
 <body>
 <header>
   <h1>UNITE! 可视化测试台</h1>
-  <span class="hint">手动点格落子，或让策略自动下；批量跑分看效果</span>
+  <span style="display:flex;gap:6px">
+    <button id="modeManual" class="secondary mode-btn">手动下棋</button>
+    <button id="modeDemo" class="secondary mode-btn">自动演示</button>
+  </span>
   <span style="flex:1"></span>
   <label>种子</label><input id="seed" type="number" value="1001" style="width:84px">
   <button id="newBtn">开新局</button>
@@ -187,7 +232,7 @@
 
 <main>
   <section class="panel" id="leftPanel">
-    <div class="score-hero">
+    <div class="score-hero" id="scoreHero">
       <span class="score-num-wrap"><span class="score-num" id="scoreNum">0</span></span>
       <div class="score-sub">第 <b id="turnNum">0</b> 回合 · 空格 <b id="emptyNum">25</b></div>
     </div>
@@ -196,13 +241,22 @@
       <div id="blastZone"></div>
       <div id="phaseLabel"></div>
     </div>
+    <div id="candStrip">
+      <div class="cand-title" style="display:flex;justify-content:space-between;align-items:center">
+        <span>参考候选（点任意一个直接下）</span>
+        <button id="deepBtn" class="secondary" style="padding:4px 10px;font-size:11.5px">深度比较</button>
+        <label style="display:flex;align-items:center;gap:4px;color:#cfd6e4"><input type="checkbox" id="confirmToggle"> 落子前确认</label>
+      </div>
+      <div class="chip-row" id="candChips"></div>
+      <div class="chip-row" id="deepResults" style="margin-top:6px"></div>
+      <div id="hoverInfo"></div>
+    </div>
     <div class="piece-dock">
       <div class="piece" id="piece"></div>
       <div class="piece-hint" id="pieceHint"></div>
     </div>
     <div class="detail-line" id="detailLine"></div>
     <div class="actions-row">
-      <label style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="confirmToggle"> 落子前确认</label>
       <span class="confirm-bar" id="confirmBar">
         <span id="confirmText"></span>
         <button id="confirmBtn">确认放下</button>
@@ -236,25 +290,35 @@
         <button id="autoBtn" class="secondary">连续走</button>
         <label>速度</label><input id="speed" type="number" value="3" min="1" max="30" style="width:54px"><label>步/秒</label>
       </div>
+      <div class="row" style="margin-top:6px">
+        <label style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="pauseOnEvent"> 遇大事件暂停</label>
+        <button id="nextEventBtn" class="secondary">跳到下一个大事件</button>
+      </div>
       <canvas id="chart" width="640" height="150" style="height:60px;margin-top:8px"></canvas>
     </section>
 
     <section class="panel">
-      <p class="sec-title">刚才发生了什么</p>
-      <div id="trace">开局后这里显示每一步的合并与爆炸。</div>
+      <div class="row" style="justify-content:space-between;flex-wrap:nowrap">
+        <span style="font-size:13px"><i class="health-dot" id="healthDot"></i><b id="healthLevel">—</b></span>
+        <span class="hint" id="lastEventText"></span>
+      </div>
+      <div class="hrow"><span>能立刻合并的牌</span><b id="hCoverage">-</b></div>
+      <div class="hrow"><span>星星</span><b id="hStars">-</b></div>
+      <div class="hrow"><span>最大空地</span><b id="hSpace">-</b></div>
+      <div id="outlookLine" class="hint" style="margin-top:4px">走一步后这里显示下一步展望。</div>
     </section>
 
-    <section class="panel">
-      <p class="sec-title">批量跑分</p>
-      <div class="row" style="flex-wrap:nowrap">
+    <details class="panel" id="batchDetails">
+      <summary class="sec-title" style="margin:0">批量测试（点开跑批量）</summary>
+      <div class="row" style="flex-wrap:nowrap;margin-top:8px">
         <select id="batchPolicy"></select>
         <label>局数</label><input id="batchGames" type="number" value="20" min="1" max="200" style="width:52px">
         <label>起始种子</label><input id="batchSeed" type="number" value="30001" style="width:68px">
-        <button id="batchBtn" class="secondary">批量运行</button>
+        <button id="batchBtn" class="secondary">跑批量</button>
       </div>
       <canvas id="batchChart" width="640" height="170" style="height:52px;margin-top:6px;display:none"></canvas>
       <div class="hint" id="batchStats">选快速策略一次跑几十到一百局，这里看平均分与分布。</div>
-    </section>
+    </details>
   </div>
 </main>
 
@@ -263,6 +327,8 @@ let S = null, selected = null, autoTimer = null, animating = false;
 let dispGrid = null, dispGhosts = {}, dispHL = {}, dispScore = null, dispShake = false;
 let dispDanger = new Set(), pendingPair = null, hoverPair = null;
 let lastPieceKey = null, lastScore = 0;
+let candToken = 0, hoverTimer = null; const previewCache = {};
+let mode = localStorage.getItem("uiMode") || "demo";
 const $ = id => document.getElementById(id);
 const COLS = "ABCDE";
 const lab2xy = lab => [COLS.indexOf(lab[0]), Number(lab[1]) - 1];
@@ -358,6 +424,7 @@ function render(keepTrace) {
   const pkey = piece ? `${st.turn}:${piece.kind}:${piece.num1}-${piece.num2}` : "over";
   const pieceNew = !isStage && pkey !== lastPieceKey;
   if (!isStage) lastPieceKey = pkey;
+  if (pieceNew) { const hi = $("hoverInfo"); if (hi) hi.textContent = ""; }
   if (!piece) { $("piece").innerHTML = ""; $("pieceHint").textContent = "游戏结束 — 点「开新局」再来"; }
   else {
     const tile = (n, cap) => `<span class="pt"><span class="tile ${n===7 ? "star" : "v"+n}">${n===7 ? "★" : n}</span><i>${cap}</i></span>`;
@@ -370,15 +437,15 @@ function render(keepTrace) {
       : selected ? "已选好第一个 · 点金框格放第二个" : "点一个空格选第一个数字的位置";
   }
   const legal = legalCells(), compat = compatCells();
+  const pvSrc = pendingPair || hoverPair;
   let html = "<tr><th></th>" + COLS.split("").map(c => `<th>${c}</th>`).join("") + "</tr>";
   for (let y = 0; y < 5; y++) {
     html += `<tr><th>${y+1}</th>`;
     for (let x = 0; x < 5; x++) {
       const lab = xy2lab(x,y);
       const ghost = dispGhosts[lab];
-      const pvSrc = pendingPair || hoverPair;
-      const pv = pvSrc && lab === pvSrc[0] ? piece.num1
-               : pvSrc && lab === pvSrc[1] ? piece.num2 : null;
+      const pv = pvSrc && piece && lab === pvSrc[0] ? piece.num1
+               : pvSrc && piece && lab === pvSrc[1] ? piece.num2 : null;
       const v = ghost !== undefined ? ghost : (pv !== null ? pv : grid[y][x]);
       let cls = "cell";
       if (ghost !== undefined) cls += " " + (ghost === 7 ? "star" : "v" + ghost) + " ghost" + (dispShake ? " boom" : "");
@@ -386,7 +453,7 @@ function render(keepTrace) {
       if (dispHL[lab]) cls += " " + dispHL[lab];
       if (pv !== null) cls += " preview";
       if (dispDanger.has(lab)) cls += " danger";
-      if (ghost === undefined && legal.has(lab)) cls += " legal";
+      if (ghost === undefined && pv === null && legal.has(lab)) cls += " legal";
       if (compat.has(lab)) cls += " compat";
       if (selected === lab) cls += " selected";
       html += `<td class="${cls}" data-cell="${lab}">${v === 0 ? "" : (v === 7 ? "★" : v)}</td>`;
@@ -399,7 +466,17 @@ function render(keepTrace) {
   document.querySelectorAll("td.cell").forEach(td => {
     td.onclick = () => cellClick(td.dataset.cell);
     td.onmouseenter = () => {
-      if (!selected || pendingPair || animating || !S.state.current_piece || S.state.current_piece.kind !== "double") return;
+      if (pendingPair || animating || !S.state.current_piece) return;
+      if (S.state.current_piece.kind === "single") {
+        const lab0 = td.dataset.cell, [lx0, ly0] = lab2xy(lab0);
+        if (S.state.grid[ly0][lx0] !== 0) return;
+        hoverPair = [lab0];
+        td.classList.add("preview", "v" + S.state.current_piece.num1);
+        td.textContent = S.state.current_piece.num1;
+        fetchHoverInfo(lab0);
+        return;
+      }
+      if (!selected || S.state.current_piece.kind !== "double") return;
       const lab = td.dataset.cell, [lx, ly] = lab2xy(lab), [sx, sy] = lab2xy(selected);
       if (S.state.grid[ly][lx] !== 0 || Math.abs(lx - sx) + Math.abs(ly - sy) !== 1) return;
       const pc = S.state.current_piece;
@@ -407,8 +484,10 @@ function render(keepTrace) {
       const c1 = document.querySelector(`[data-cell="${selected}"]`);
       if (c1) { c1.classList.add("preview", "v" + pc.num1); c1.textContent = pc.num1; }
       td.classList.add("preview", "v" + pc.num2); td.textContent = pc.num2;
+      fetchHoverInfo(`${selected} ${lab}`);
     };
     td.onmouseleave = () => {
+      clearImpact();
       if (!hoverPair || !S.state.current_piece) return;
       const [a, b] = hoverPair; hoverPair = null;
       const pc = S.state.current_piece;
@@ -416,6 +495,7 @@ function render(keepTrace) {
         const el = document.querySelector(`[data-cell="${lab}"]`);
         if (el) { el.classList.remove("preview", "v" + n); el.textContent = ""; }
       });
+      const hi = $("hoverInfo"); if (hi) hi.textContent = "";
     };
   });
   $("rerollBtn").disabled = !piece || st.rerolls_left <= 0;
@@ -428,12 +508,84 @@ function render(keepTrace) {
   } else if (!isStage) {
     go.classList.remove("show");
   }
-  if (keepTrace && S.trace) {
-    const old = $("trace").textContent.startsWith("开局后") ? "" : $("trace").textContent;
-    const lines = (S.trace + "\n" + old).split("\n").filter(s => s.trim()).slice(0, 6);
-    $("trace").textContent = lines.join("\n");
-  }
+  renderHealth();
   drawChart();
+}
+
+function renderHealth() {
+  if (dispGrid) return;
+  const an = S.analysis, oc = an && an.outlook;
+  const el = $("outlookLine");
+  if (el) {
+    if (!oc) el.textContent = (an && an.reroll) ? "刚才重抽了一次。" : "走一步后这里显示下一步展望。";
+    else {
+      let t = `下回合 <b>${Math.round(oc.merge_pct)}%</b> 的牌能立刻合并（平均最好 +${oc.avg_best_delta} 分）`;
+      if (oc.blast_pct > 0) t += ` · <b style="color:#ff8f7d">⚠ ${Math.round(oc.blast_pct)}% 有机会炸星</b>`;
+      if (oc.death_pct > 0) t += ` · <b style="color:#ff8f7d">⚠ ${Math.round(oc.death_pct)}% 会走投无路</b>`;
+      el.innerHTML = t;
+    }
+  }
+  // 上一步大事件一句话
+  const le = $("lastEventText");
+  if (le) {
+    let cap = "";
+    for (const ev of (S.events || [])) {
+      if (ev.type === "explosion") cap = `星爆 +${ev.score_delta} 分`;
+      else if (ev.type === "merge") cap = `合并 ${ev.source_num}→${ev.new_num} +${ev.score_delta} 分`;
+      else if (ev.type === "reroll") cap = "重抽了一次";
+    }
+    le.textContent = cap;
+  }
+  // 局势三项：听牌种类 / 星星状态 / 空地连通
+  const g = S.state.grid;
+  const cells = [];
+  for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) if (g[y][x] === 0) cells.push([x, y]);
+  const seen = new Set();
+  let largest = 0, singles = 0;
+  for (const [sx, sy] of cells) {
+    const k0 = sx + "," + sy;
+    if (seen.has(k0)) continue;
+    let size = 0; const stack = [[sx, sy]]; seen.add(k0);
+    while (stack.length) {
+      const [x, y] = stack.pop(); size++;
+      [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy]) => {
+        const nx = x+dx, ny = y+dy, kk = nx+","+ny;
+        if (nx>=0 && nx<5 && ny>=0 && ny<5 && g[ny][nx] === 0 && !seen.has(kk)) { seen.add(kk); stack.push([nx, ny]); }
+      });
+    }
+    largest = Math.max(largest, size);
+    if (size === 1) singles++;
+  }
+  const cov = new Set();
+  const hasEmptyNb = (x, y) => [[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy]) => {
+    const nx = x+dx, ny = y+dy;
+    return nx>=0 && nx<5 && ny>=0 && ny<5 && g[ny][nx] === 0;
+  });
+  for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) {
+    const v = g[y][x];
+    if (!v) continue;
+    for (const [dx, dy] of [[1,0],[0,1]]) {
+      const nx = x+dx, ny = y+dy;
+      if (nx < 5 && ny < 5 && g[ny][nx] === v && (hasEmptyNb(x, y) || hasEmptyNb(nx, ny))) cov.add(v);
+    }
+  }
+  const stars = [];
+  for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) if (g[y][x] === 7) stars.push([x, y]);
+  let starText = stars.length === 0 ? "暂无" : stars.length + " 颗";
+  if (stars.length >= 2) {
+    let dmin = 99;
+    for (let i = 0; i < stars.length; i++) for (let j = i+1; j < stars.length; j++)
+      dmin = Math.min(dmin, Math.abs(stars[i][0]-stars[j][0]) + Math.abs(stars[i][1]-stars[j][1]));
+    starText += dmin === 1 ? "，已贴成团" : dmin === 2 ? "，隔着一格" : "，散开";
+  }
+  const empty = cells.length;
+  const level = (empty <= 4 || largest <= 1) ? ["危险", "#ff5470"]
+              : (empty <= 7 || largest <= 2 || singles >= 3) ? ["吃紧", "#ffb84d"] : ["宽松", "#7fc93f"];
+  $("healthDot").style.background = level[1];
+  $("healthLevel").textContent = level[0] + "（空格 " + empty + "）";
+  $("hCoverage").textContent = cov.size + " 种牌";
+  $("hStars").textContent = starText;
+  $("hSpace").textContent = largest + " 格" + (singles ? " · 孤岛 " + singles + " 个" : "");
 }
 
 function scoreFloat(delta) {
@@ -463,8 +615,7 @@ function showZone(centerLab) {
 
 async function animateSteps(prevGrid, prevScore, events) {
   const stages = [];
-  let chainIdx = 0;
-  let grid = cloneGrid(prevGrid), score = prevScore;
+  let grid = cloneGrid(prevGrid), score = prevScore, chainIdx = 0;
   for (const ev of events) {
     if (ev.type === "placed") {
       const hl = {};
@@ -481,7 +632,6 @@ async function animateSteps(prevGrid, prevScore, events) {
       score += ev.score_delta || 0;
       stages.push({grid: cloneGrid(grid), ghosts, hl, score, delay: 720, phase: "合并升级", sfx: () => sfxMerge(chainIdx++)});
     } else if (ev.type === "explosion") {
-      // 先亮范围（预览阶段，合并已完成、爆炸未发生）
       const [cx, cy] = lab2xy(ev.center);
       const danger = new Set();
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
@@ -498,7 +648,7 @@ async function animateSteps(prevGrid, prevScore, events) {
       score += ev.score_delta || 0;
       stages.push({grid: cloneGrid(grid), ghosts, hl, score, delay: 950, shake: true, phase: "星爆！", sfx: () => sfxBoom()});
     } else if (ev.type === "reroll") {
-      stages.push({grid: cloneGrid(grid), ghosts: {}, hl: {}, score, delay: 60, sfx: () => sfxReroll()});
+      stages.push({grid: cloneGrid(grid), ghosts: {}, hl: {}, score, delay: 60, phase: "", sfx: () => sfxReroll()});
     }
   }
   if (!stages.length) { render(true); return; }
@@ -514,6 +664,7 @@ async function animateSteps(prevGrid, prevScore, events) {
     if (stg.zoneCenter) showZone(stg.zoneCenter); else $("blastZone").style.display = "none";
     if (stg.sfx) stg.sfx();
     render(false);
+    if (stg.zoneCenter) showZone(stg.zoneCenter);
     await wait(stg.delay * scale);
   }
   dispGrid = null; dispGhosts = {}; dispHL = {}; dispScore = null; dispShake = false; dispDanger = new Set();
@@ -526,6 +677,7 @@ async function animateSteps(prevGrid, prevScore, events) {
 
 async function doRequest(promiseFn) {
   if (animating) return;
+  clearImpact();
   const prevGrid = S && S.state ? cloneGrid(S.state.grid) : null;
   const prevScore = S && S.state ? S.state.score : 0;
   S = await promiseFn();
@@ -537,10 +689,12 @@ async function doRequest(promiseFn) {
     if (S.state && S.state.score > before) scoreFloat(S.state.score - before);
   }
   if (S.state) lastScore = S.state.score;
+  refreshCandidates();
 }
 
 async function cellClick(lab) {
   if (!S || !S.state.current_piece || animating) return;
+  if (mode !== "manual") setMode("manual");
   const piece = S.state.current_piece;
   $("status").textContent = "";
   const [lx, ly] = lab2xy(lab);
@@ -552,24 +706,22 @@ async function cellClick(lab) {
   try {
     if (piece.kind === "single") {
       if (!isEmpty) { $("status").textContent = "这个格子已有数字，点空格"; sfxError(); return; }
-      selected = null; pendingPair = null;
+      selected = null; pendingPair = null; hoverPair = null;
       await doRequest(() => api("/api/action", {action: lab}));
       return;
     }
-    // 双块：预览待确认状态下点格
     if (pendingPair) {
-      if (lab === pendingPair[1]) { pendingPair = null; render(false); return; }        // 再点已选格：取消预览
-      if (lab === selected) { pendingPair = null; selected = null; render(false); return; } // 点回第一格：全取消
+      if (lab === pendingPair[1]) { pendingPair = null; render(false); return; }
+      if (lab === selected) { pendingPair = null; selected = null; hoverPair = null; $("confirmBar").style.display = "none"; render(false); return; }
       if (isEmpty && adjacent(selected, lab)) { pendingPair = [selected, lab]; render(false); await refreshPreview(); return; }
-      if (isEmpty) { selected = lab; pendingPair = null; render(false); return; }        // 换第一个位置
+      if (isEmpty) { selected = lab; pendingPair = null; hoverPair = null; $("confirmBar").style.display = "none"; render(false); return; }
       $("status").textContent = "这个格子已有数字，换空格"; sfxError(); return;
     }
-    // 双块：常规选格
     if (!selected) {
       if (!isEmpty) { $("status").textContent = "这个格子已有数字，点空格"; sfxError(); return; }
       selected = lab; render(false); return;
     }
-    if (lab === selected) { selected = null; render(false); return; }                    // 再点已选格：取消
+    if (lab === selected) { selected = null; hoverPair = null; render(false); return; }
     if (isEmpty && adjacent(selected, lab)) {
       if ($("confirmToggle").checked) {
         pendingPair = [selected, lab];
@@ -582,12 +734,11 @@ async function cellClick(lab) {
       }
       return;
     }
-    if (isEmpty) { selected = lab; render(false); return; }                               // 不相邻：改选第一个位置
+    if (isEmpty) { selected = lab; hoverPair = null; render(false); return; }
     $("status").textContent = "这个格子已有数字，换空格"; sfxError();
-  } catch(e) { $("status").textContent = e.message; sfxError(); }
+  } catch(e) { $("status").textContent = e.message; { const hi = $("hoverInfo"); if (hi) hi.textContent = e.message; } sfxError(); }
 }
 
-// 拉后端单步预览，把预计结果写进确认条
 async function refreshPreview() {
   const bar = $("confirmBar"), txt = $("confirmText");
   if (!pendingPair) { bar.style.display = "none"; return; }
@@ -599,6 +750,7 @@ async function refreshPreview() {
     const pv = await api("/api/preview", {action: `${a} ${b}`});
     if (!pendingPair) return;
     if (!pv.action_ok) { txt.textContent = `放不下：${pv.error_message || "不合法"}`; return; }
+    applyImpact(pv);
     const merges = (pv.events || []).filter(e => e.type === "merge").length;
     const booms = (pv.events || []).filter(e => e.type === "explosion").length;
     let tail = pv.score_delta > 0 ? `预计 +${pv.score_delta} 分` : "预计不加分";
@@ -614,20 +766,217 @@ $("confirmBtn").onclick = async () => {
   pendingPair = null;
   $("confirmBar").style.display = "none";
   try { await doRequest(() => api("/api/action", {action: `${a} ${b}`})); selected = null; }
-  catch(e) { $("status").textContent = e.message; sfxError(); }
+  catch(e) { $("status").textContent = e.message; { const hi = $("hoverInfo"); if (hi) hi.textContent = e.message; } sfxError(); }
 };
 $("confirmCancel").onclick = () => {
   pendingPair = null;
+  clearImpact();
   $("confirmBar").style.display = "none";
   render(false);
 };
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") { pendingPair = null; hoverPair = null; selected = null; $("confirmBar").style.display = "none"; render(false); return; }
-  const typing = ["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName);
+  const tag = e.target && e.target.tagName;
+  const typing = ["INPUT", "SELECT", "TEXTAREA"].includes(tag);
   if (!typing && ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" || e.key === "u" || e.key === "U")) {
     e.preventDefault(); $("undoBtn").click();
   }
 });
+
+$("modeManual").onclick = () => setMode("manual");
+$("modeDemo").onclick = () => setMode("demo");
+
+function fmtAct2(a) {
+  const m = a.match(/place_pair\(([A-E][1-5]), ([A-E][1-5])\)/);
+  if (m) return `${m[1]} → ${m[2]}`;
+  const s2 = a.match(/place\(([A-E][1-5])\)/);
+  return s2 ? s2[1] : a;
+}
+
+async function refreshCandidates() {
+  if (!S || !S.state || !S.state.current_piece) { document.body.classList.remove("has-strip"); return; }
+  const tk = ++candToken;
+  try {
+    const d = await api("/api/candidates", {});
+    if (tk !== candToken || !d.candidates || !d.candidates.length) { document.body.classList.remove("has-strip"); return; }
+    const chips = $("candChips");
+    chips.innerHTML = "";
+    d.candidates.slice(0, 3).forEach(c => {
+      const btn = document.createElement("button");
+      btn.className = "cand-chip";
+      const oc = c.outlook;
+      btn.textContent = `${c.delta>0 ? "+"+c.delta+"分" : "不加分"}${oc && oc.merge_pct>=15 ? " · "+Math.round(oc.merge_pct)+"%能合并" : ""}`;
+      btn.title = fmtAct2(c.action);
+      const cells = c.action.match(/[A-E][1-5]/g) || [];
+      const pcNow = S.state.current_piece;
+      const nums = cells.length === 2 ? [pcNow.num1, pcNow.num2] : [pcNow.num1];
+      btn.onmouseenter = () => {
+        cells.forEach((lab, i) => {
+          const el = document.querySelector(`[data-cell="${lab}"]`);
+          if (el) { el.classList.add("preview", "v" + nums[i]); el.textContent = nums[i]; }
+        });
+        const hi = $("hoverInfo");
+        if (hi) {
+          let t = `预计 ${c.delta>0 ? "+"+c.delta+" 分" : "不加分"}`;
+          if (c.blasts) t += " · 星爆";
+          if (oc) t += ` · 下回合 <b>${Math.round(oc.merge_pct)}%</b> 能合并`;
+          if (oc && oc.blast_pct > 0) t += ` · <b style="color:#ff8f7d">⚠ ${Math.round(oc.blast_pct)}% 炸星</b>`;
+          if (oc && oc.death_pct > 0) t += ` · <b style="color:#ff8f7d">⚠ ${Math.round(oc.death_pct)}% 走投无路</b>`;
+          hi.innerHTML = t;
+        }
+        fetchHoverInfo(c.action);
+      };
+      btn.onmouseleave = () => {
+        clearImpact();
+        cells.forEach((lab, i) => {
+          const el = document.querySelector(`[data-cell="${lab}"]`);
+          if (el) { el.classList.remove("preview", "v" + nums[i]); el.textContent = ""; }
+        });
+        const hi = $("hoverInfo"); if (hi) hi.textContent = "";
+      };
+      btn.onclick = () => chipPlace(c.action);
+      chips.appendChild(btn);
+    });
+    document.body.classList.add("has-strip");
+  } catch(e) { document.body.classList.remove("has-strip"); }
+}
+
+async function chipPlace(actionStr) {
+  const cells = actionStr.match(/[A-E][1-5]/g) || [];
+  if ($("confirmToggle").checked && cells.length === 2) {
+    selected = cells[0]; pendingPair = cells; render(false); await refreshPreview(); return;
+  }
+  selected = null; pendingPair = null; hoverPair = null;
+  if (mode !== "manual") setMode("manual");
+  try { await doRequest(() => api("/api/action", {action: actionStr})); }
+  catch(e) { $("status").textContent = e.message; { const hi = $("hoverInfo"); if (hi) hi.textContent = e.message; } sfxError(); }
+}
+
+let impactTouched = [];
+function clearImpact() {
+  for (const rec of impactTouched) {
+    rec.el.classList.remove(...rec.added);
+    rec.removed.forEach(c => rec.el.classList.add(c));
+    rec.el.textContent = rec.text;
+  }
+  impactTouched = [];
+  const z = $("blastZone"); if (z) z.style.display = "none";
+}
+function applyImpact(pv) {
+  clearImpact();
+  if (!pv || !pv.action_ok || !S.state) return;
+  const touch = (el, addCls, newText, swapCls) => {
+    if (!el) return;
+    const rec = {el, added: addCls.slice(), removed: [], text: el.textContent};
+    addCls.forEach(c => el.classList.add(c));
+    if (swapCls) { el.classList.remove(swapCls[0]); el.classList.add(swapCls[1]); rec.removed.push(swapCls[0]); }
+    if (newText !== null && newText !== undefined) el.textContent = newText;
+    impactTouched.push(rec);
+  };
+  for (const ev of (pv.events || [])) {
+    if (ev.type === "merge") {
+      for (const lab of ev.cells) if (lab !== ev.target) {
+        const el = document.querySelector(`[data-cell="${lab}"]`);
+        if (el) touch(el, ["impact-clear"], null, null);
+      }
+      const tel = document.querySelector(`[data-cell="${ev.target}"]`);
+      if (tel) {
+        const [tx, ty] = lab2xy(ev.target);
+        const oldV = S.state.grid[ty][tx];
+        const swap = oldV && oldV !== ev.new_num ? ["v" + oldV, "v" + ev.new_num] : null;
+        touch(tel, ["impact-up"], ev.new_num === 7 ? "★" : ev.new_num, swap);
+      }
+    } else if (ev.type === "explosion") {
+      const labs = new Set([...(ev.star_cells || []), ...(ev.blast_cleared || []).map(b => b.cell)]);
+      labs.forEach(lab => {
+        const el = document.querySelector(`[data-cell="${lab}"]`);
+        if (el) touch(el, ["impact-blast"], null, null);
+      });
+      const [cx, cy] = lab2xy(ev.center);
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const x = cx+dx, y = cy+dy;
+        if (x>=0 && x<5 && y>=0 && y<5 && S.state.grid[y][x] !== 0) {
+          const lab = xy2lab(x, y);
+          if (!labs.has(lab)) {
+            const el = document.querySelector(`[data-cell="${lab}"]`);
+            if (el) touch(el, ["danger"], null, null);
+          }
+        }
+      }
+      showZone(ev.center);
+    }
+  }
+}
+
+function fetchHoverInfo(actionStr) {
+  const el = $("hoverInfo");
+  if (!el || !S.state) return;
+  document.body.classList.add("has-strip");
+  const key = actionStr + "@" + S.state.turn + ":" + S.state.score;
+  const show = pv => {
+    if (!pv.action_ok) { el.textContent = `放不下：${pv.error_message || "不合法"}`; return; }
+    applyImpact(pv);
+    const evs = pv.events || [];
+    const merges = evs.filter(e => e.type === "merge");
+    const booms = evs.filter(e => e.type === "explosion");
+    let t = `${fmtAct2(actionStr)}：${pv.score_delta>0 ? "+"+pv.score_delta+" 分" : "不加分"}`;
+    merges.forEach(m => { t += ` · 合并 ${m.source_num}→${m.new_num}`; });
+    booms.forEach(x => {
+      const hiN = (x.blast_cleared || []).filter(b => b.num >= 5).length;
+      t += ` · 星爆@${x.center} 清${x.blast_cleared_count}格（高价值5/6有${hiN}块）`;
+    });
+    // 局势变化：空格 / 听牌种类 / 星星最近距离 / 最大空地（前→后）
+    const met = g => {
+      let empty = 0; const cells = [];
+      for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) if (g[y][x] === 0) { empty++; cells.push([x,y]); }
+      const seen = new Set(); let largest = 0;
+      for (const [sx, sy] of cells) {
+        const k0 = sx+","+sy; if (seen.has(k0)) continue;
+        let sz = 0; const st2 = [[sx, sy]]; seen.add(k0);
+        while (st2.length) { const [x,y] = st2.pop(); sz++;
+          [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy]) => { const nx=x+dx, ny=y+dy, kk=nx+","+ny;
+            if (nx>=0&&nx<5&&ny>=0&&ny<5&&g[ny][nx]===0&&!seen.has(kk)) { seen.add(kk); st2.push([nx,ny]); } }); }
+        largest = Math.max(largest, sz);
+      }
+      const cov = new Set();
+      const hasE = (x,y) => [[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy]) => { const nx=x+dx, ny=y+dy; return nx>=0&&nx<5&&ny>=0&&ny<5&&g[ny][nx]===0; });
+      for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) {
+        const v = g[y][x]; if (!v) continue;
+        for (const [dx,dy] of [[1,0],[0,1]]) {
+          const nx=x+dx, ny=y+dy;
+          if (nx<5&&ny<5&&g[ny][nx]===v&&(hasE(x,y)||hasE(nx,ny))) cov.add(v);
+        }
+      }
+      const stars = [];
+      for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) if (g[y][x] === 7) stars.push([x,y]);
+      let sd = null;
+      for (let i = 0; i < stars.length; i++) for (let j = i+1; j < stars.length; j++)
+        sd = sd === null ? Math.abs(stars[i][0]-stars[j][0])+Math.abs(stars[i][1]-stars[j][1])
+                         : Math.min(sd, Math.abs(stars[i][0]-stars[j][0])+Math.abs(stars[i][1]-stars[j][1]));
+      return {empty, cov: cov.size, sd, largest};
+    };
+    const m0 = met(S.state.grid), m1 = met(pv.grid);
+    const dParts = [];
+    if (m1.empty !== m0.empty) dParts.push(`空格 ${m0.empty}→${m1.empty}`);
+    if (m1.cov !== m0.cov) dParts.push(`听牌 ${m0.cov}→${m1.cov}种`);
+    if (m0.sd !== null && m1.sd !== null && m0.sd !== m1.sd) dParts.push(`星距 ${m0.sd}→${m1.sd}`);
+    else if (m0.sd === null && m1.sd !== null) dParts.push(`星距 -→${m1.sd}`);
+    if (m1.largest !== m0.largest) dParts.push(`最大空地 ${m0.largest}→${m1.largest}`);
+    if (dParts.length) t += ` · ` + dParts.join(" · ");
+    const oc = pv.outlook;
+    if (oc) {
+      t += ` · 下回合 <b>${Math.round(oc.merge_pct)}%</b> 能合并`;
+      if (oc.blast_pct > 0) t += ` · <b style="color:#ff8f7d">⚠ ${Math.round(oc.blast_pct)}% 炸星</b>`;
+      if (oc.death_pct > 0) t += ` · <b style="color:#ff8f7d">⚠ ${Math.round(oc.death_pct)}% 走投无路</b>`;
+    }
+    el.innerHTML = t;
+  };
+  if (previewCache[key]) { show(previewCache[key]); return; }
+  clearTimeout(hoverTimer);
+  hoverTimer = setTimeout(async () => {
+    try { const pv = await api("/api/preview", {action: actionStr}); previewCache[key] = pv; show(pv); } catch(e) {}
+  }, 120);
+}
 
 function drawChart() {
   const cv = $("chart"), ctx = cv.getContext("2d");
@@ -635,16 +984,20 @@ function drawChart() {
   ctx.clearRect(0,0,W,H);
   const pts = S.points || [];
   ctx.fillStyle = "#6b7488"; ctx.font = "20px sans-serif";
-  if (pts.length < 2) { ctx.fillText("走几步后，这里会画出得分曲线", 12, H/2 + 7); return; }
-  const maxT = Math.max(...pts.map(p=>p[0])), maxS = Math.max(...pts.map(p=>p[1]), 1);
-  ctx.strokeStyle = "#ffd34d"; ctx.lineWidth = 3; ctx.beginPath();
-  pts.forEach(([t,s],i) => {
-    const x = 12 + (W-24) * t / maxT, y = H-14 - (H-34) * s / maxS;
-    i ? ctx.lineTo(x,y) : ctx.moveTo(x,y);
+  if (pts.length < 2) { ctx.fillText("走几步后，这里会画出每回合得分", 12, H/2 + 7); return; }
+  const deltas = pts.map((p,i) => i === 0 ? 0 : p[1] - pts[i-1][1]);
+  const maxD = Math.max(...deltas, 1), maxT = Math.max(...pts.map(p=>p[0]), 1);
+  const bw = Math.max(2, (W-24) / maxT);
+  pts.forEach(([t, sc, k], i) => {
+    const d = deltas[i];
+    if (d <= 0) return;
+    const x = 12 + (W-24) * t / maxT;
+    const h = (H-30) * d / maxD;
+    ctx.fillStyle = (k && k.includes("B")) ? "#ff5470" : (k && k.includes("M")) ? "#ffd34d" : "#4da3ff";
+    ctx.fillRect(x - bw/2, H-14-h, Math.max(2, bw-1), h);
   });
-  ctx.stroke();
   ctx.fillStyle = "#9aa3b5";
-  ctx.fillText(`最高 ${maxS} 分`, 12, 24);
+  ctx.fillText(`单回合最高 +${maxD} 分 · 金=合并 红=星爆`, 12, 22);
 }
 
 function fillPolicies() {
@@ -654,17 +1007,25 @@ function fillPolicies() {
   $("policy").value = "td";
 }
 
+function setMode(m) {
+  mode = m;
+  localStorage.setItem("uiMode", m);
+  document.body.classList.toggle("manual", m === "manual");
+  $("modeManual").classList.toggle("active", m === "manual");
+  $("modeDemo").classList.toggle("active", m === "demo");
+}
 $("soundBtn").onclick = () => {
   muted = !muted;
   $("soundBtn").textContent = muted ? "🔇" : "🔊";
   if (!muted) sfxPlace();
 };
+
 async function startNew(seedVal) {
   stopAuto(); selected = null; pendingPair = null; hoverPair = null; lastPieceKey = null; lastScore = 0;
   $("confirmBar").style.display = "none";
   S = await api("/api/new", {seed: seedVal});
-  $("trace").textContent = "新局开始。";
   render(false);
+  refreshCandidates();
 }
 $("newBtn").onclick = async () => {
   const seed = $("seed").value === "" ? null : Number($("seed").value);
@@ -680,9 +1041,9 @@ $("againNewBtn").onclick = async () => {
   $("seed").value = seed;
   await startNew(seed);
 };
-$("undoBtn").onclick = async () => { selected = null; S = await api("/api/undo", {}); lastPieceKey = null; render(false); };
-$("rerollBtn").onclick = async () => { selected = null; try { await doRequest(() => api("/api/action", {action: "reroll"})); } catch(e) { $("status").textContent = e.message; } };
-$("stepBtn").onclick = async () => { try { await doRequest(() => api("/api/step", {policy: $("policy").value})); } catch(e) { $("status").textContent = e.message; } };
+$("undoBtn").onclick = async () => { selected = null; pendingPair = null; hoverPair = null; S = await api("/api/undo", {}); lastPieceKey = null; render(false); refreshCandidates(); };
+$("rerollBtn").onclick = async () => { selected = null; pendingPair = null; try { await doRequest(() => api("/api/action", {action: "reroll"})); } catch(e) { $("status").textContent = e.message; { const hi = $("hoverInfo"); if (hi) hi.textContent = e.message; } sfxError(); } };
+$("stepBtn").onclick = async () => { try { await doRequest(() => api("/api/step", {policy: $("policy").value})); } catch(e) { $("status").textContent = e.message; { const hi = $("hoverInfo"); if (hi) hi.textContent = e.message; } sfxError(); } };
 
 function stopAuto() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; $("autoBtn").textContent = "连续走"; } }
 $("autoBtn").onclick = () => {
@@ -696,34 +1057,79 @@ $("autoBtn").onclick = () => {
         if (ev.type === "merge") sfxMerge(0);
         else if (ev.type === "explosion") sfxBoom();
       });
+      const bigEv = (S.events || []).some(ev => ev.type === "explosion")
+        || (S.events || []).filter(ev => ev.type === "merge").length >= 2;
       render(true);
       lastScore = S.state.score;
+      if (bigEv && $("pauseOnEvent").checked) { stopAuto(); $("status").textContent = "已暂停（大事件）— 点「连续走」继续"; }
       if (!S.state || S.state.game_over) stopAuto();
-    } catch(e) { stopAuto(); $("status").textContent = e.message; }
+    } catch(e) { stopAuto(); $("status").textContent = e.message; { const hi = $("hoverInfo"); if (hi) hi.textContent = e.message; } }
   };
   autoTimer = setInterval(tick, Math.max(80, 1000 / Number($("speed").value || 3)));
 };
 
+$("nextEventBtn").onclick = async () => {
+  if (animating || autoTimer) return;
+  $("nextEventBtn").disabled = true;
+  try {
+    for (let i = 0; i < 80; i++) {
+      if (animating) { await wait(150); continue; }
+      S = await api("/api/step", {policy: $("policy").value});
+      render(true);
+      lastScore = S.state.score;
+      const big = (S.events || []).some(ev => ev.type === "explosion" || ev.type === "merge");
+      if (big || !S.state || S.state.game_over) break;
+    }
+  } catch(e) { $("status").textContent = e.message; { const hi = $("hoverInfo"); if (hi) hi.textContent = e.message; } }
+  $("nextEventBtn").disabled = false;
+};
+$("deepBtn").onclick = async () => {
+  const box = $("deepResults");
+  box.innerHTML = `<span class="hint">深度比较计算中（2步搜索，约1-2秒）…</span>`;
+  document.body.classList.add("has-strip");
+  try {
+    const d = await api("/api/deep-compare", {leaf: "learned2"});
+    box.innerHTML = "";
+    (d.candidates || []).forEach((c, i) => {
+      const b = document.createElement("button");
+      b.className = "cand-chip";
+      b.textContent = `#${i+1} ${fmtAct2(c.action)} · 期望${Math.round(c.q)}${c.delta>0 ? " · +"+c.delta+"分" : ""}${c.blast_pct>0 ? " · ⚠"+Math.round(c.blast_pct)+"%炸星" : ""}${c.death_pct>0 ? " · ⚠"+Math.round(c.death_pct)+"%走投无路" : ""}`;
+      b.title = fmtAct2(c.action);
+      b.onclick = () => chipPlace(c.action);
+      box.appendChild(b);
+    });
+    if (!(d.candidates || []).length) box.innerHTML = `<span class="hint">没有候选（对局已结束？）</span>`;
+  } catch(e) { box.innerHTML = `<span class="hint">深度比较失败：${e.message}</span>`; }
+};
 $("batchBtn").onclick = async () => {
   $("batchBtn").disabled = true;
   $("batchStats").textContent = "批量运行中，请稍候…";
   try {
     const d = await api("/api/batch", {policy: $("batchPolicy").value,
       games: Number($("batchGames").value), seed_start: Number($("batchSeed").value)});
-    $("batchStats").textContent =
-      `${d.policy}：${d.games} 局（种子 ${d.seed_start} 起）｜平均 ${d.mean}｜中位 ${d.median}｜最高 ${d.max}｜平均回合 ${d.avg_turns}｜平均星爆 ${d.avg_blasts}`;
+    $("batchStats").innerHTML =
+      `${d.policy}：${d.games} 局（种子 ${d.seed_start} 起）｜平均 <b>${d.mean}</b>｜中位 <b>${d.median}</b>｜最高 ${d.max}｜平均回合 ${d.avg_turns}｜平均星爆 ${d.avg_blasts}`;
     const cv = $("batchChart");
     cv.style.display = "block";
     const ctx = cv.getContext("2d");
     ctx.clearRect(0,0,cv.width,cv.height);
-    const max = Math.max(...d.scores, 1), bw = (cv.width-16) / d.scores.length;
-    d.scores.forEach((s,i) => {
-      const h = (cv.height-30) * s / max;
+    const lo = Math.min(...d.scores), hi = Math.max(...d.scores, 1), BINS = 10;
+    const bins = new Array(BINS).fill(0);
+    d.scores.forEach(sc => { const idx = Math.min(BINS-1, Math.floor((sc-lo)/Math.max(hi-lo,1)*BINS)); bins[idx]++; });
+    const bmax = Math.max(...bins, 1), bw = (cv.width-16) / BINS;
+    bins.forEach((c,i) => {
+      const h = (cv.height-30) * c / bmax;
       ctx.fillStyle = "#4da3ff";
-      ctx.fillRect(8 + i*bw, cv.height-14-h, Math.max(1,bw-1), h);
+      ctx.fillRect(8 + i*bw, cv.height-14-h, Math.max(1,bw-2), h);
     });
+    const xMean = 8 + (cv.width-16) * (d.mean-lo)/Math.max(hi-lo,1);
+    const xMed = 8 + (cv.width-16) * (d.median-lo)/Math.max(hi-lo,1);
+    ctx.strokeStyle = "#ffd34d"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(xMean, 12); ctx.lineTo(xMean, cv.height-14); ctx.stroke();
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(xMed, 12); ctx.lineTo(xMed, cv.height-14); ctx.stroke();
     ctx.fillStyle = "#9aa3b5"; ctx.font = "18px sans-serif";
-    ctx.fillText("每根柱子是一局的得分", 8, 20);
+    ctx.fillText("每根柱子是一个分数区间 · 金线=平均 白线=中位", 8, 20);
   } catch(e) { $("batchStats").textContent = "批量失败: " + e.message; }
   $("batchBtn").disabled = false;
 };
@@ -732,8 +1138,10 @@ $("batchBtn").onclick = async () => {
   try { S = await api("/api/state"); if (!S.ok) S = await api("/api/new", {seed: 1001}); }
   catch(e) { S = await api("/api/new", {seed: 1001}); }
   fillPolicies();
+  setMode(mode);
   lastScore = S.state ? S.state.score : 0;
   render(false);
+  refreshCandidates();
 })();
 </script>
 </body>
