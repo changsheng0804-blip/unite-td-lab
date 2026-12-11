@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNITE! 可视化测试台</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; overflow: hidden; }
+  body { font-family: -apple-system, "PingFang SC", sans-serif; color: #e8eaf0;
+         background: radial-gradient(1100px 700px at 30% 16%, #1a1f2b, #12151c);
+         display: flex; flex-direction: column; }
+  body.animating button, body.animating select, body.animating td.cell { pointer-events: none; }
+  header { height: 46px; flex: none; display: flex; align-items: center; gap: 14px; padding: 0 16px;
+           background: rgba(13,16,23,.92); border-bottom: 1px solid #262c3b; }
+  header h1 { font-size: 16px; margin: 0; }
+  header .hint { font-size: 12px; color: #9aa3b5; }
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(350px, 480px) 1fr;
+         gap: 12px; padding: 12px; }
+  .panel { background: rgba(24,28,38,.94); border: 1px solid #262c3b; border-radius: 14px; padding: 12px 14px;
+           min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .right { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+  .right .panel { flex: none; }
+  #leftPanel { position: relative; align-items: center; }
+
+  /* 参考原版：分数居中大字 */
+  .score-hero { text-align: center; position: relative; margin-top: 2px; }
+  .score-num-wrap { position: relative; display: inline-block; }
+  .score-num { font-size: 38px; font-weight: 800; color: #fff; line-height: 1.05; font-variant-numeric: tabular-nums;
+               text-shadow: 0 2px 8px rgba(0,0,0,.4); }
+  .score-sub { font-size: 12.5px; color: #9aa3b5; margin-top: 2px; }
+  .score-sub b { color: #e8eaf0; }
+  .score-float { position: absolute; right: -52px; top: 4px; color: #ffd34d; font-weight: 800; font-size: 18px;
+                 animation: floatUp 1.1s ease-out forwards; pointer-events: none; white-space: nowrap; }
+  @keyframes floatUp { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-26px); } }
+
+  /* 棋盘：糖果色方块，浮在深色底上，统一外框 */
+  .board-wrap { position: relative; margin: 10px auto 0; padding: 10px 12px 12px; border-radius: 14px;
+                background: linear-gradient(180deg, #11141c, #0d1016);
+                border: 1px solid #2c3345; box-shadow: inset 0 1px 0 rgba(255,255,255,.04), 0 10px 26px rgba(0,0,0,.35); }
+  table.board { border-collapse: separate; border-spacing: 5px; margin: 0 auto; }
+  table.board.shake { animation: shake .5s ease; }
+  @keyframes shake { 0%,100% {transform:none} 20% {transform:translate(-4px,2px) rotate(-.4deg)}
+                     40% {transform:translate(4px,-2px) rotate(.4deg)} 60% {transform:translate(-3px,-1px)}
+                     80% {transform:translate(3px,1px)} }
+  table.board th { color: #8b93a5; font-size: 12px; font-weight: 600; }
+  td.cell { width: clamp(40px, 8vh, 62px); height: clamp(40px, 8vh, 62px); text-align: center; vertical-align: middle;
+            font-size: clamp(20px, 3.4vh, 28px); font-weight: 800; color: #fff; border-radius: 11px;
+            border: 2px solid transparent; text-shadow: 0 2px 3px rgba(0,0,0,.35);
+            box-shadow: inset 0 2px 0 rgba(255,255,255,.28), inset 0 -4px 0 rgba(0,0,0,.18), 0 2px 5px rgba(0,0,0,.3);
+            cursor: pointer; user-select: none; transition: filter .15s; }
+  td.cell.empty { background: #252c3d; border: 2px solid #46506a; box-shadow: none; text-shadow: none; }
+  td.cell.legal.empty { border-color: rgba(96,165,250,.8); border-style: dashed; }
+  td.cell.legal.empty:hover { background: #273046; }
+  td.cell.compat { outline: 3px dashed #ffd34d; outline-offset: -5px; }
+  td.cell.selected { outline: 3px solid #ffd34d; outline-offset: -5px; }
+  td.cell.v1, .pt .tile.v1 { background: linear-gradient(180deg, #5489c4, #3f74b8); }
+  td.cell.v2, .pt .tile.v2 { background: linear-gradient(180deg, #6fc7b6, #4bb39d); }
+  td.cell.v3, .pt .tile.v3 { background: linear-gradient(180deg, #9bd45f, #77bd3e); }
+  td.cell.v4, .pt .tile.v4 { background: linear-gradient(180deg, #ef9a52, #dd722e); }
+  td.cell.v5, .pt .tile.v5 { background: linear-gradient(180deg, #b56fd6, #9340bd); }
+  td.cell.v6, .pt .tile.v6 { background: linear-gradient(180deg, #e87a9b, #d65174); }
+  td.cell.star, .pt .tile.star { background: linear-gradient(180deg, #ffe066, #f5b81e); color: #fff; }
+  td.cell.pop { animation: popIn .4s ease; }
+  @keyframes popIn { 0% { transform: scale(.3); opacity: .3; } 60% { transform: scale(1.18); } 100% { transform: scale(1); opacity: 1; } }
+  td.cell.merge { animation: mergePulse .6s ease; }
+  @keyframes mergePulse { 0% { transform: scale(1); box-shadow: inset 0 2px 0 rgba(255,255,255,.28), inset 0 -4px 0 rgba(0,0,0,.18), 0 0 0 0 rgba(255,211,77,0); }
+                          40% { transform: scale(1.28); box-shadow: inset 0 2px 0 rgba(255,255,255,.28), inset 0 -4px 0 rgba(0,0,0,.18), 0 0 0 8px rgba(255,211,77,.45); }
+                          100% { transform: scale(1); box-shadow: inset 0 2px 0 rgba(255,255,255,.28), inset 0 -4px 0 rgba(0,0,0,.18), 0 0 0 0 rgba(255,211,77,0); } }
+  td.cell.ghost { border: 2px solid rgba(255,211,77,.95); animation: ghostFade .65s ease forwards; }
+  @keyframes ghostFade { 0% { opacity: 1; transform: scale(1.08); }
+                         45% { opacity: 1; transform: scale(1); }
+                         100% { opacity: .38; transform: scale(.9); } }
+  td.cell.burst { animation: burstPulse .8s ease forwards; }
+  /* 星爆范围预览：亮红色脉冲边框 */
+  td.cell.danger { box-shadow: inset 0 0 0 3px rgba(255,84,60,.95), 0 0 12px rgba(255,84,60,.5);
+                   animation: dangerPulse .4s ease infinite alternate; }
+  @keyframes dangerPulse { from { filter: brightness(1); } to { filter: brightness(1.4); } }
+  /* 双块落子预览：半透明投影 + 金色粗边 */
+  td.cell.preview { outline: 3px solid #ffd34d; outline-offset: -3px; opacity: .92; }
+  td.cell { position: relative; }
+  td.cell.selected { animation: selPulse 1s ease-in-out infinite alternate; }
+  @keyframes selPulse { from { box-shadow: inset 0 0 0 3px rgba(255,211,77,.45); }
+                        to { box-shadow: inset 0 0 0 3px rgba(255,211,77,.95); } }
+  .confirm-bar { display: none; align-items: center; gap: 8px; background: #2a3145; border: 1px solid #ffd34d;
+                 border-radius: 8px; padding: 6px 10px; font-size: 12.5px;
+                 position: absolute; left: 12px; right: 96px; bottom: 52px; z-index: 6;
+                 box-shadow: 0 6px 18px rgba(0,0,0,.45); }
+  .confirm-bar button { padding: 5px 12px; font-size: 12px; white-space: nowrap; flex: none; }
+  #confirmText { flex: 1; min-width: 0; }
+  @keyframes burstPulse { 0% { transform: scale(1); }
+                          35% { transform: scale(1.5); box-shadow: inset 0 2px 0 rgba(255,255,255,.28), 0 0 0 12px rgba(255,170,40,.5); }
+                          100% { transform: scale(.85); opacity: .3; box-shadow: inset 0 2px 0 rgba(255,255,255,.28), 0 0 0 20px rgba(255,170,40,0); } }
+
+  /* 当前手牌：底部居中大牌（参考原版） */
+  .piece-dock { margin-top: 12px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .piece { display: flex; gap: 2px; align-items: flex-start; }
+  .pt { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 52px; }
+  .pt .tile { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+              font-size: 27px; font-weight: 800; color: #fff; text-shadow: 0 2px 3px rgba(0,0,0,.35);
+              border: 2px solid rgba(255,255,255,.14);
+              box-shadow: inset 0 2px 0 rgba(255,255,255,.28), inset 0 -4px 0 rgba(0,0,0,.18), 0 4px 10px rgba(0,0,0,.35); }
+  .pt i { font-style: normal; font-size: 10px; color: #9aa3b5; width: 100%; text-align: center; }
+  .piece-new .tile { animation: dropIn .38s ease; }
+  @keyframes dropIn { from { opacity: 0; transform: translateY(-12px) scale(.8); } to { opacity: 1; transform: none; } }
+  .piece-hint { font-size: 11.5px; color: #8b93a5; text-align: center; }
+
+  .detail-line { font-size: 12px; color: #8b93a5; margin-top: 8px; text-align: center; }
+  .actions-row { display: flex; gap: 8px; align-items: center; margin-top: 6px; min-height: 20px; }
+
+  /* 重抽：右下角圆形按钮（参考原版垃圾桶钮） */
+  .reroll-round { position: absolute; right: 16px; bottom: 16px; width: 68px; height: 68px; border-radius: 50%;
+                  background: #333a4a; border: 1px solid #454f66; display: flex; flex-direction: column;
+                  align-items: center; justify-content: center; gap: 1px; padding: 0;
+                  box-shadow: inset 0 2px 0 rgba(255,255,255,.12), 0 4px 12px rgba(0,0,0,.35); }
+  .reroll-round:hover:not(:disabled) { background: #3d4659; }
+  .reroll-round svg { width: 22px; height: 22px; }
+  .reroll-round .rcount { font-size: 10.5px; color: #cfd6e4; }
+
+  /* 阶段标签（合并/星爆预告/星爆） */
+  #phaseLabel { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); z-index: 5;
+                background: rgba(8,10,16,.72); color: #ffd34d; font-size: 12px; font-weight: 700;
+                padding: 3px 12px; border-radius: 999px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  /* 星爆范围框：覆盖 3x3 的红色警戒区（与合并的金色脉冲明确区分） */
+  #blastZone { position: absolute; display: none; z-index: 4; pointer-events: none;
+               border: 3px solid rgba(255,84,60,.95); border-radius: 10px;
+               background: rgba(255,60,40,.14);
+               box-shadow: 0 0 18px rgba(255,80,60,.5), inset 0 0 18px rgba(255,80,60,.28);
+               animation: dangerPulse .35s ease infinite alternate; }
+  td.cell.boom { animation: boomFlash .9s ease forwards; }
+  @keyframes boomFlash { 0% { filter: brightness(2.1); } 100% { filter: brightness(.7); } }
+  /* 结束结算遮罩 */
+  .go-overlay { position: absolute; inset: 0; z-index: 20; display: none; flex-direction: column;
+                align-items: center; justify-content: center; gap: 8px; text-align: center;
+                background: rgba(9,11,17,.88); border-radius: 12px; }
+  .go-overlay.show { display: flex; }
+  .go-overlay h2 { margin: 0; font-size: 22px; }
+  .go-overlay .final-score { font-size: 52px; font-weight: 800; color: #ffd34d; line-height: 1; }
+  .go-overlay .final-stats { font-size: 13px; color: #cfd6e4; }
+  .go-overlay .final-btns { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; justify-content: center; }
+  .sec-title { font-size: 12px; font-weight: 700; color: #9aa3b5; letter-spacing: .08em; margin: 0 0 8px; }
+  button { background: #2f6feb; color: white; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 13px; }
+  button.secondary { background: #39415a; }
+  button:disabled { opacity: .45; cursor: default; }
+  select, input[type=number] { background: #262c3b; color: #e8eaf0; border: 1px solid #39415a; border-radius: 8px; padding: 7px; font-size: 13px; }
+  label { font-size: 12px; color: #9aa3b5; white-space: nowrap; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  canvas { width: 100%; background: #12151d; border: 1px solid #262c3b; border-radius: 8px; }
+  #trace { white-space: pre-wrap; font-size: 12.5px; line-height: 1.5; overflow: hidden; height: 74px; flex: none; }
+  .hint { font-size: 12px; color: #9aa3b5; }
+  .msg { font-size: 12px; color: #ff9d9d; min-height: 16px; }
+  #policy { flex: 1; min-width: 0; }
+  #batchPolicy { flex: 0 1 84px; min-width: 0; }
+  #batchBtn { white-space: nowrap; flex: none; }
+  @media (max-height: 640px) {
+    header { height: 38px; }
+    main { gap: 8px; padding: 8px; }
+    .right { gap: 8px; }
+    .panel { padding: 8px 10px; }
+    .sec-title { margin: 0 0 4px; }
+    .score-num { font-size: 30px; }
+    td.cell { width: clamp(32px, 7.4vh, 50px); height: clamp(32px, 7.4vh, 50px); font-size: 18px; }
+    .pt { min-width: 38px; }
+    .board-wrap { padding: 6px 10px 8px; margin-top: 6px; }
+    .score-num { font-size: 28px; }
+    .piece-dock { margin-top: 8px; }
+    .pt .tile { width: 38px; height: 38px; font-size: 19px; }
+    .reroll-round { width: 58px; height: 58px; right: 10px; bottom: 10px; }
+    button { padding: 6px 10px; font-size: 12px; }
+    #trace { height: 52px; }
+    #chart { height: 44px !important; }
+    #batchChart { height: 38px !important; }
+    .detail-line { margin-top: 4px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>UNITE! 可视化测试台</h1>
+  <span class="hint">手动点格落子，或让策略自动下；批量跑分看效果</span>
+  <span style="flex:1"></span>
+  <label>种子</label><input id="seed" type="number" value="1001" style="width:84px">
+  <button id="newBtn">开新局</button>
+  <button id="undoBtn" class="secondary">撤销</button>
+  <button id="soundBtn" class="secondary" title="开关音效">🔊</button>
+</header>
+
+<main>
+  <section class="panel" id="leftPanel">
+    <div class="score-hero">
+      <span class="score-num-wrap"><span class="score-num" id="scoreNum">0</span></span>
+      <div class="score-sub">第 <b id="turnNum">0</b> 回合 · 空格 <b id="emptyNum">25</b></div>
+    </div>
+    <div class="board-wrap" id="boardWrap">
+      <table class="board" id="board"></table>
+      <div id="blastZone"></div>
+      <div id="phaseLabel"></div>
+    </div>
+    <div class="piece-dock">
+      <div class="piece" id="piece"></div>
+      <div class="piece-hint" id="pieceHint"></div>
+    </div>
+    <div class="detail-line" id="detailLine"></div>
+    <div class="actions-row">
+      <label style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="confirmToggle"> 落子前确认</label>
+      <span class="confirm-bar" id="confirmBar">
+        <span id="confirmText"></span>
+        <button id="confirmBtn">确认放下</button>
+        <button id="confirmCancel" class="secondary">取消</button>
+      </span>
+      <span class="msg" id="status"></span>
+    </div>
+    <div class="go-overlay" id="gameOver">
+      <h2>本局结束</h2>
+      <div class="final-score" id="finalScore">0</div>
+      <div class="final-stats" id="finalStats"></div>
+      <div class="final-btns">
+        <button id="againSameBtn">用同一副牌再来一局</button>
+        <button id="againNewBtn" class="secondary">换一局新牌</button>
+      </div>
+    </div>
+    <button id="rerollBtn" class="reroll-round" title="重抽一次">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#cfd6e4" stroke-width="1.8" stroke-linecap="round">
+        <path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13h10l1-13M10 11v6M14 11v6"/>
+      </svg>
+      <span class="rcount" id="rerollCount">剩余 3</span>
+    </button>
+  </section>
+
+  <div class="right">
+    <section class="panel">
+      <p class="sec-title">自动演示</p>
+      <div class="row" style="flex-wrap:nowrap">
+        <select id="policy"></select>
+        <button id="stepBtn">走一步</button>
+        <button id="autoBtn" class="secondary">连续走</button>
+        <label>速度</label><input id="speed" type="number" value="3" min="1" max="30" style="width:54px"><label>步/秒</label>
+      </div>
+      <canvas id="chart" width="640" height="150" style="height:60px;margin-top:8px"></canvas>
+    </section>
+
+    <section class="panel">
+      <p class="sec-title">刚才发生了什么</p>
+      <div id="trace">开局后这里显示每一步的合并与爆炸。</div>
+    </section>
+
+    <section class="panel">
+      <p class="sec-title">批量跑分</p>
+      <div class="row" style="flex-wrap:nowrap">
+        <select id="batchPolicy"></select>
+        <label>局数</label><input id="batchGames" type="number" value="20" min="1" max="200" style="width:52px">
+        <label>起始种子</label><input id="batchSeed" type="number" value="30001" style="width:68px">
+        <button id="batchBtn" class="secondary">批量运行</button>
+      </div>
+      <canvas id="batchChart" width="640" height="170" style="height:52px;margin-top:6px;display:none"></canvas>
+      <div class="hint" id="batchStats">选快速策略一次跑几十到一百局，这里看平均分与分布。</div>
+    </section>
+  </div>
+</main>
+
+<script>
+let S = null, selected = null, autoTimer = null, animating = false;
+let dispGrid = null, dispGhosts = {}, dispHL = {}, dispScore = null, dispShake = false;
+let dispDanger = new Set(), pendingPair = null, hoverPair = null;
+let lastPieceKey = null, lastScore = 0;
+const $ = id => document.getElementById(id);
+const COLS = "ABCDE";
+const lab2xy = lab => [COLS.indexOf(lab[0]), Number(lab[1]) - 1];
+const xy2lab = (x,y) => COLS[x] + (y+1);
+const cloneGrid = g => g.map(r => r.slice());
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+// ---------- 音效（WebAudio 合成，首次点击时创建） ----------
+let AC = null, muted = false;
+function audioCtx() {
+  if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+  if (AC.state === "suspended") AC.resume();
+  return AC;
+}
+function tone(freq, dur, type = "sine", vol = .15, slideTo = null, delay = 0) {
+  if (muted) return;
+  try {
+    const ac = audioCtx(), t = ac.currentTime + delay;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(slideTo,1), t + dur);
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(g).connect(ac.destination);
+    o.start(t); o.stop(t + dur + .02);
+  } catch(e) {}
+}
+function noiseBurst(dur, vol, freqFrom, freqTo, delay = 0) {
+  if (muted) return;
+  try {
+    const ac = audioCtx(), t = ac.currentTime + delay;
+    const len = Math.floor(ac.sampleRate * dur);
+    const buf = ac.createBuffer(1, len, ac.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    const src = ac.createBufferSource(); src.buffer = buf;
+    const f = ac.createBiquadFilter(); f.type = "lowpass";
+    f.frequency.setValueAtTime(freqFrom, t);
+    f.frequency.exponentialRampToValueAtTime(Math.max(freqTo,1), t + dur);
+    const g = ac.createGain();
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    src.connect(f).connect(g).connect(ac.destination);
+    src.start(t); src.stop(t + dur);
+  } catch(e) {}
+}
+const sfxPlace = () => tone(540, .09, "triangle", .12, 300);
+const sfxMerge = (chain = 0) => { const b = 620 * Math.pow(1.12, chain); tone(b, .13, "sine", .16); tone(b * 1.5, .2, "sine", .13, null, .07); };
+const sfxBoom = () => { noiseBurst(.5, .3, 3000, 120); tone(130, .5, "sine", .28, 38); tone(880, .25, "sine", .1, null, .05); };
+const sfxReroll = () => noiseBurst(.18, .12, 600, 2400);
+const sfxWarn = () => { tone(180, .32, "sawtooth", .08, 340); };
+const sfxError = () => tone(140, .16, "square", .08);
+
+async function api(path, body) {
+  const r = await fetch(path, {method: body ? "POST" : "GET",
+    headers: {"Content-Type": "application/json"},
+    body: body ? JSON.stringify(body) : undefined});
+  const d = await r.json();
+  if (!d.ok) throw new Error(d.error || "出错");
+  return d;
+}
+
+function legalCells() {
+  const set = new Set();
+  (S.legal || []).forEach(a => { const m = a.match(/[A-E][1-5]/g); if (m) m.forEach(c => set.add(c)); });
+  return set;
+}
+
+function compatCells() {
+  const set = new Set();
+  if (!selected) return set;
+  const [sx, sy] = lab2xy(selected);
+  [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy]) => {
+    const x = sx+dx, y = sy+dy;
+    if (x>=0 && x<5 && y>=0 && y<5 && S.state.grid[y][x] === 0) set.add(xy2lab(x,y));
+  });
+  return set;
+}
+
+function render(keepTrace) {
+  if (!S || !S.ok) return;
+  const st = S.state, piece = st.current_piece;
+  const grid = dispGrid || st.grid;
+  const isStage = !!dispGrid;
+  if (!isStage) hoverPair = null;
+  $("scoreNum").textContent = dispScore !== null ? dispScore : st.score;
+  $("turnNum").textContent = st.turn;
+  $("emptyNum").textContent = st.empty_count;
+  $("rerollCount").textContent = `剩余 ${st.rerolls_left}`;
+  const stats = st.stats || {};
+  $("detailLine").textContent =
+    `相邻空格对 ${st.adjacent_empty_pairs} · 星爆 ${stats.star_merges || 0} 次 · 最高块 ${stats.max_tile_reached || 0}`;
+  const pkey = piece ? `${st.turn}:${piece.kind}:${piece.num1}-${piece.num2}` : "over";
+  const pieceNew = !isStage && pkey !== lastPieceKey;
+  if (!isStage) lastPieceKey = pkey;
+  if (!piece) { $("piece").innerHTML = ""; $("pieceHint").textContent = "游戏结束 — 点「开新局」再来"; }
+  else {
+    const tile = (n, cap) => `<span class="pt"><span class="tile ${n===7 ? "star" : "v"+n}">${n===7 ? "★" : n}</span><i>${cap}</i></span>`;
+    $("piece").innerHTML = piece.kind === "single"
+      ? tile(piece.num1, "这一个")
+      : tile(piece.num1, "第一个") + tile(piece.num2, "第二个");
+    $("piece").classList.toggle("piece-new", pieceNew);
+    $("pieceHint").textContent = piece.kind === "single" ? "点一个空格放下"
+      : pendingPair ? "确认后才会放下"
+      : selected ? "已选好第一个 · 点金框格放第二个" : "点一个空格选第一个数字的位置";
+  }
+  const legal = legalCells(), compat = compatCells();
+  let html = "<tr><th></th>" + COLS.split("").map(c => `<th>${c}</th>`).join("") + "</tr>";
+  for (let y = 0; y < 5; y++) {
+    html += `<tr><th>${y+1}</th>`;
+    for (let x = 0; x < 5; x++) {
+      const lab = xy2lab(x,y);
+      const ghost = dispGhosts[lab];
+      const pvSrc = pendingPair || hoverPair;
+      const pv = pvSrc && lab === pvSrc[0] ? piece.num1
+               : pvSrc && lab === pvSrc[1] ? piece.num2 : null;
+      const v = ghost !== undefined ? ghost : (pv !== null ? pv : grid[y][x]);
+      let cls = "cell";
+      if (ghost !== undefined) cls += " " + (ghost === 7 ? "star" : "v" + ghost) + " ghost" + (dispShake ? " boom" : "");
+      else if (v === 0) cls += " empty"; else if (v === 7) cls += " star"; else cls += " v" + v;
+      if (dispHL[lab]) cls += " " + dispHL[lab];
+      if (pv !== null) cls += " preview";
+      if (dispDanger.has(lab)) cls += " danger";
+      if (ghost === undefined && legal.has(lab)) cls += " legal";
+      if (compat.has(lab)) cls += " compat";
+      if (selected === lab) cls += " selected";
+      html += `<td class="${cls}" data-cell="${lab}">${v === 0 ? "" : (v === 7 ? "★" : v)}</td>`;
+    }
+    html += "</tr>";
+  }
+  const boardEl = $("board");
+  boardEl.innerHTML = html;
+  boardEl.classList.toggle("shake", !!dispShake);
+  document.querySelectorAll("td.cell").forEach(td => {
+    td.onclick = () => cellClick(td.dataset.cell);
+    td.onmouseenter = () => {
+      if (!selected || pendingPair || animating || !S.state.current_piece || S.state.current_piece.kind !== "double") return;
+      const lab = td.dataset.cell, [lx, ly] = lab2xy(lab), [sx, sy] = lab2xy(selected);
+      if (S.state.grid[ly][lx] !== 0 || Math.abs(lx - sx) + Math.abs(ly - sy) !== 1) return;
+      const pc = S.state.current_piece;
+      hoverPair = [selected, lab];
+      const c1 = document.querySelector(`[data-cell="${selected}"]`);
+      if (c1) { c1.classList.add("preview", "v" + pc.num1); c1.textContent = pc.num1; }
+      td.classList.add("preview", "v" + pc.num2); td.textContent = pc.num2;
+    };
+    td.onmouseleave = () => {
+      if (!hoverPair || !S.state.current_piece) return;
+      const [a, b] = hoverPair; hoverPair = null;
+      const pc = S.state.current_piece;
+      [[a, pc.num1], [b, pc.num2]].forEach(([lab, n]) => {
+        const el = document.querySelector(`[data-cell="${lab}"]`);
+        if (el) { el.classList.remove("preview", "v" + n); el.textContent = ""; }
+      });
+    };
+  });
+  $("rerollBtn").disabled = !piece || st.rerolls_left <= 0;
+  const go = $("gameOver");
+  if (!isStage && st.game_over) {
+    $("finalScore").textContent = st.score;
+    $("finalStats").textContent =
+      `第 ${st.turn} 回合 · 星爆 ${stats.star_merges || 0} 次 · 最高块 ${stats.max_tile_reached || 0} · 合并 ${stats.total_merges || 0} 次`;
+    go.classList.add("show");
+  } else if (!isStage) {
+    go.classList.remove("show");
+  }
+  if (keepTrace && S.trace) {
+    const old = $("trace").textContent.startsWith("开局后") ? "" : $("trace").textContent;
+    const lines = (S.trace + "\n" + old).split("\n").filter(s => s.trim()).slice(0, 6);
+    $("trace").textContent = lines.join("\n");
+  }
+  drawChart();
+}
+
+function scoreFloat(delta) {
+  if (delta <= 0) return;
+  const el = document.createElement("span");
+  el.className = "score-float";
+  el.textContent = "+" + delta;
+  document.querySelector(".score-num-wrap").appendChild(el);
+  setTimeout(() => el.remove(), 1150);
+}
+
+function showZone(centerLab) {
+  const [cx, cy] = lab2xy(centerLab);
+  const x0 = Math.max(cx - 1, 0), x1 = Math.min(cx + 1, 4);
+  const y0 = Math.max(cy - 1, 0), y1 = Math.min(cy + 1, 4);
+  const tl = document.querySelector(`[data-cell="${xy2lab(x0, y0)}"]`);
+  const br = document.querySelector(`[data-cell="${xy2lab(x1, y1)}"]`);
+  const zone = $("blastZone"), wrap = $("boardWrap");
+  if (!tl || !br || !zone || !wrap) return;
+  const wr = wrap.getBoundingClientRect(), tr = tl.getBoundingClientRect(), brk = br.getBoundingClientRect();
+  zone.style.left = (tr.left - wr.left - 3) + "px";
+  zone.style.top = (tr.top - wr.top - 3) + "px";
+  zone.style.width = (brk.right - tr.left + 6) + "px";
+  zone.style.height = (brk.bottom - tr.top + 6) + "px";
+  zone.style.display = "block";
+}
+
+async function animateSteps(prevGrid, prevScore, events) {
+  const stages = [];
+  let chainIdx = 0;
+  let grid = cloneGrid(prevGrid), score = prevScore;
+  for (const ev of events) {
+    if (ev.type === "placed") {
+      const hl = {};
+      for (const c of ev.cells) { const [x,y] = lab2xy(c.cell); grid[y][x] = c.num; hl[c.cell] = "pop"; }
+      stages.push({grid: cloneGrid(grid), ghosts: {}, hl, score, delay: 430, phase: "", sfx: () => sfxPlace()});
+    } else if (ev.type === "merge") {
+      const ghosts = {}, hl = {};
+      for (const lab of ev.cells) {
+        const [x,y] = lab2xy(lab);
+        if (lab !== ev.target) { ghosts[lab] = ev.source_num; grid[y][x] = 0; }
+      }
+      const [tx,ty] = lab2xy(ev.target);
+      grid[ty][tx] = ev.new_num; hl[ev.target] = "merge";
+      score += ev.score_delta || 0;
+      stages.push({grid: cloneGrid(grid), ghosts, hl, score, delay: 720, phase: "合并升级", sfx: () => sfxMerge(chainIdx++)});
+    } else if (ev.type === "explosion") {
+      // 先亮范围（预览阶段，合并已完成、爆炸未发生）
+      const [cx, cy] = lab2xy(ev.center);
+      const danger = new Set();
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const x = cx + dx, y = cy + dy;
+        if (x >= 0 && x < 5 && y >= 0 && y < 5 && grid[y][x] !== 0) danger.add(xy2lab(x, y));
+      }
+      (ev.star_cells || []).forEach(l => danger.add(l));
+      (ev.blast_cleared || []).forEach(b => danger.add(b.cell));
+      stages.push({grid: cloneGrid(grid), ghosts: {}, hl: {}, score, delay: 780, danger, zoneCenter: ev.center, phase: "⚠ 星爆范围", sfx: () => sfxWarn()});
+      const ghosts = {}, hl = {};
+      for (const lab of ev.star_cells) { const [x,y] = lab2xy(lab); ghosts[lab] = 7; grid[y][x] = 0; }
+      for (const b of (ev.blast_cleared || [])) { const [x,y] = lab2xy(b.cell); ghosts[b.cell] = b.num; grid[y][x] = 0; }
+      hl[ev.center] = "burst";
+      score += ev.score_delta || 0;
+      stages.push({grid: cloneGrid(grid), ghosts, hl, score, delay: 950, shake: true, phase: "星爆！", sfx: () => sfxBoom()});
+    } else if (ev.type === "reroll") {
+      stages.push({grid: cloneGrid(grid), ghosts: {}, hl: {}, score, delay: 60, sfx: () => sfxReroll()});
+    }
+  }
+  if (!stages.length) { render(true); return; }
+  const total = stages.reduce((a,s) => a + s.delay, 0);
+  const scale = total > 4200 ? 4200 / total : 1;
+  animating = true;
+  document.body.classList.add("animating");
+  for (const stg of stages) {
+    dispGrid = stg.grid; dispGhosts = stg.ghosts; dispHL = stg.hl;
+    dispScore = stg.score; dispShake = !!stg.shake; dispDanger = stg.danger || new Set();
+    const pl = $("phaseLabel");
+    pl.textContent = stg.phase || ""; pl.style.opacity = stg.phase ? 1 : 0;
+    if (stg.zoneCenter) showZone(stg.zoneCenter); else $("blastZone").style.display = "none";
+    if (stg.sfx) stg.sfx();
+    render(false);
+    await wait(stg.delay * scale);
+  }
+  dispGrid = null; dispGhosts = {}; dispHL = {}; dispScore = null; dispShake = false; dispDanger = new Set();
+  $("blastZone").style.display = "none"; $("phaseLabel").style.opacity = 0;
+  animating = false;
+  document.body.classList.remove("animating");
+  render(true);
+  if (S.state.score > prevScore) scoreFloat(S.state.score - prevScore);
+}
+
+async function doRequest(promiseFn) {
+  if (animating) return;
+  const prevGrid = S && S.state ? cloneGrid(S.state.grid) : null;
+  const prevScore = S && S.state ? S.state.score : 0;
+  S = await promiseFn();
+  if (!autoTimer && prevGrid && S.events && S.events.length) {
+    await animateSteps(prevGrid, prevScore, S.events);
+  } else {
+    const before = lastScore;
+    render(true);
+    if (S.state && S.state.score > before) scoreFloat(S.state.score - before);
+  }
+  if (S.state) lastScore = S.state.score;
+}
+
+async function cellClick(lab) {
+  if (!S || !S.state.current_piece || animating) return;
+  const piece = S.state.current_piece;
+  $("status").textContent = "";
+  const [lx, ly] = lab2xy(lab);
+  const isEmpty = S.state.grid[ly][lx] === 0;
+  const adjacent = (a, b) => {
+    const [ax, ay] = lab2xy(a), [bx, by] = lab2xy(b);
+    return Math.abs(ax - bx) + Math.abs(ay - by) === 1;
+  };
+  try {
+    if (piece.kind === "single") {
+      if (!isEmpty) { $("status").textContent = "这个格子已有数字，点空格"; sfxError(); return; }
+      selected = null; pendingPair = null;
+      await doRequest(() => api("/api/action", {action: lab}));
+      return;
+    }
+    // 双块：预览待确认状态下点格
+    if (pendingPair) {
+      if (lab === pendingPair[1]) { pendingPair = null; render(false); return; }        // 再点已选格：取消预览
+      if (lab === selected) { pendingPair = null; selected = null; render(false); return; } // 点回第一格：全取消
+      if (isEmpty && adjacent(selected, lab)) { pendingPair = [selected, lab]; render(false); await refreshPreview(); return; }
+      if (isEmpty) { selected = lab; pendingPair = null; render(false); return; }        // 换第一个位置
+      $("status").textContent = "这个格子已有数字，换空格"; sfxError(); return;
+    }
+    // 双块：常规选格
+    if (!selected) {
+      if (!isEmpty) { $("status").textContent = "这个格子已有数字，点空格"; sfxError(); return; }
+      selected = lab; render(false); return;
+    }
+    if (lab === selected) { selected = null; render(false); return; }                    // 再点已选格：取消
+    if (isEmpty && adjacent(selected, lab)) {
+      if ($("confirmToggle").checked) {
+        pendingPair = [selected, lab];
+        render(false);
+        await refreshPreview();
+      } else {
+        const a = `${selected} ${lab}`;
+        selected = null; hoverPair = null;
+        await doRequest(() => api("/api/action", {action: a}));
+      }
+      return;
+    }
+    if (isEmpty) { selected = lab; render(false); return; }                               // 不相邻：改选第一个位置
+    $("status").textContent = "这个格子已有数字，换空格"; sfxError();
+  } catch(e) { $("status").textContent = e.message; sfxError(); }
+}
+
+// 拉后端单步预览，把预计结果写进确认条
+async function refreshPreview() {
+  const bar = $("confirmBar"), txt = $("confirmText");
+  if (!pendingPair) { bar.style.display = "none"; return; }
+  const [a, b] = pendingPair;
+  const n1 = S.state.current_piece.num1, n2 = S.state.current_piece.num2;
+  txt.textContent = `第一个 ${n1} → ${a}，第二个 ${n2} → ${b}，确认放下？`;
+  bar.style.display = "flex";
+  try {
+    const pv = await api("/api/preview", {action: `${a} ${b}`});
+    if (!pendingPair) return;
+    if (!pv.action_ok) { txt.textContent = `放不下：${pv.error_message || "不合法"}`; return; }
+    const merges = (pv.events || []).filter(e => e.type === "merge").length;
+    const booms = (pv.events || []).filter(e => e.type === "explosion").length;
+    let tail = pv.score_delta > 0 ? `预计 +${pv.score_delta} 分` : "预计不加分";
+    if (merges) tail += `，合并 ${merges} 次`;
+    if (booms) tail += `，星爆 ${booms} 次`;
+    txt.textContent = `第一个 ${n1} → ${a}，第二个 ${n2} → ${b}｜${tail}｜确认放下？`;
+  } catch(e) { /* 预览失败不阻塞确认，仍可放下 */ }
+}
+
+$("confirmBtn").onclick = async () => {
+  if (!pendingPair) return;
+  const a = pendingPair[0], b = pendingPair[1];
+  pendingPair = null;
+  $("confirmBar").style.display = "none";
+  try { await doRequest(() => api("/api/action", {action: `${a} ${b}`})); selected = null; }
+  catch(e) { $("status").textContent = e.message; sfxError(); }
+};
+$("confirmCancel").onclick = () => {
+  pendingPair = null;
+  $("confirmBar").style.display = "none";
+  render(false);
+};
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { pendingPair = null; hoverPair = null; selected = null; $("confirmBar").style.display = "none"; render(false); return; }
+  const typing = ["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName);
+  if (!typing && ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" || e.key === "u" || e.key === "U")) {
+    e.preventDefault(); $("undoBtn").click();
+  }
+});
+
+function drawChart() {
+  const cv = $("chart"), ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0,0,W,H);
+  const pts = S.points || [];
+  ctx.fillStyle = "#6b7488"; ctx.font = "20px sans-serif";
+  if (pts.length < 2) { ctx.fillText("走几步后，这里会画出得分曲线", 12, H/2 + 7); return; }
+  const maxT = Math.max(...pts.map(p=>p[0])), maxS = Math.max(...pts.map(p=>p[1]), 1);
+  ctx.strokeStyle = "#ffd34d"; ctx.lineWidth = 3; ctx.beginPath();
+  pts.forEach(([t,s],i) => {
+    const x = 12 + (W-24) * t / maxT, y = H-14 - (H-34) * s / maxS;
+    i ? ctx.lineTo(x,y) : ctx.moveTo(x,y);
+  });
+  ctx.stroke();
+  ctx.fillStyle = "#9aa3b5";
+  ctx.fillText(`最高 ${maxS} 分`, 12, 24);
+}
+
+function fillPolicies() {
+  const names = S.policies || {};
+  $("policy").innerHTML = Object.entries(names).map(([k,v]) => `<option value="${k}">${v}</option>`).join("");
+  $("batchPolicy").innerHTML = (S.batch_policies || []).map(k => `<option value="${k}">${names[k] || k}</option>`).join("");
+  $("policy").value = "td";
+}
+
+$("soundBtn").onclick = () => {
+  muted = !muted;
+  $("soundBtn").textContent = muted ? "🔇" : "🔊";
+  if (!muted) sfxPlace();
+};
+async function startNew(seedVal) {
+  stopAuto(); selected = null; pendingPair = null; hoverPair = null; lastPieceKey = null; lastScore = 0;
+  $("confirmBar").style.display = "none";
+  S = await api("/api/new", {seed: seedVal});
+  $("trace").textContent = "新局开始。";
+  render(false);
+}
+$("newBtn").onclick = async () => {
+  const seed = $("seed").value === "" ? null : Number($("seed").value);
+  await startNew(seed);
+};
+$("againSameBtn").onclick = async () => {
+  const seed = (S && S.state && S.state.seed != null) ? S.state.seed : (Number($("seed").value) || 1001);
+  $("seed").value = seed;
+  await startNew(seed);
+};
+$("againNewBtn").onclick = async () => {
+  const seed = 10000 + Math.floor(Math.random() * 89999);
+  $("seed").value = seed;
+  await startNew(seed);
+};
+$("undoBtn").onclick = async () => { selected = null; S = await api("/api/undo", {}); lastPieceKey = null; render(false); };
+$("rerollBtn").onclick = async () => { selected = null; try { await doRequest(() => api("/api/action", {action: "reroll"})); } catch(e) { $("status").textContent = e.message; } };
+$("stepBtn").onclick = async () => { try { await doRequest(() => api("/api/step", {policy: $("policy").value})); } catch(e) { $("status").textContent = e.message; } };
+
+function stopAuto() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; $("autoBtn").textContent = "连续走"; } }
+$("autoBtn").onclick = () => {
+  if (autoTimer) { stopAuto(); return; }
+  $("autoBtn").textContent = "暂停";
+  const tick = async () => {
+    if (animating) return;
+    try {
+      S = await api("/api/step", {policy: $("policy").value});
+      (S.events || []).forEach(ev => {
+        if (ev.type === "merge") sfxMerge(0);
+        else if (ev.type === "explosion") sfxBoom();
+      });
+      render(true);
+      lastScore = S.state.score;
+      if (!S.state || S.state.game_over) stopAuto();
+    } catch(e) { stopAuto(); $("status").textContent = e.message; }
+  };
+  autoTimer = setInterval(tick, Math.max(80, 1000 / Number($("speed").value || 3)));
+};
+
+$("batchBtn").onclick = async () => {
+  $("batchBtn").disabled = true;
+  $("batchStats").textContent = "批量运行中，请稍候…";
+  try {
+    const d = await api("/api/batch", {policy: $("batchPolicy").value,
+      games: Number($("batchGames").value), seed_start: Number($("batchSeed").value)});
+    $("batchStats").textContent =
+      `${d.policy}：${d.games} 局（种子 ${d.seed_start} 起）｜平均 ${d.mean}｜中位 ${d.median}｜最高 ${d.max}｜平均回合 ${d.avg_turns}｜平均星爆 ${d.avg_blasts}`;
+    const cv = $("batchChart");
+    cv.style.display = "block";
+    const ctx = cv.getContext("2d");
+    ctx.clearRect(0,0,cv.width,cv.height);
+    const max = Math.max(...d.scores, 1), bw = (cv.width-16) / d.scores.length;
+    d.scores.forEach((s,i) => {
+      const h = (cv.height-30) * s / max;
+      ctx.fillStyle = "#4da3ff";
+      ctx.fillRect(8 + i*bw, cv.height-14-h, Math.max(1,bw-1), h);
+    });
+    ctx.fillStyle = "#9aa3b5"; ctx.font = "18px sans-serif";
+    ctx.fillText("每根柱子是一局的得分", 8, 20);
+  } catch(e) { $("batchStats").textContent = "批量失败: " + e.message; }
+  $("batchBtn").disabled = false;
+};
+
+(async () => {
+  try { S = await api("/api/state"); if (!S.ok) S = await api("/api/new", {seed: 1001}); }
+  catch(e) { S = await api("/api/new", {seed: 1001}); }
+  fillPolicies();
+  lastScore = S.state ? S.state.score : 0;
+  render(false);
+})();
+</script>
+</body>
+</html>

@@ -48,6 +48,10 @@ python3 -m muse_ember_test.run_gen2                 # 第二轮（约5秒）
 结论与新流程已固化：见 `routes/README.md`、`routes/ANALYSIS_ROUTES_DEEP.md`、
 `COLLABORATION.md` 第八节（侦察阶段标准流程 v2）。
 
+## 可视化测试台（game_ui/）
+
+网页棋盘 + 手动落子 + 策略自动播放 + 批量跑分，启动见 `game_ui/README.md`。
+
 ## 侦察层大筛（explore/）
 
 35 个方向并发初筛 + 前名换新牌复测，排除明显错误方向并建错题集：
