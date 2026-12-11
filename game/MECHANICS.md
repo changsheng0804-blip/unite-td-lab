@@ -6,13 +6,24 @@
 > All monetization (coins, ads, IAP, sharing) has been stripped; only core
 > gameplay remains. Chinese original: [MECHANICS.zh-CN.md](MECHANICS.zh-CN.md).
 >
-> **Verification status (added 2026-12 review):** these rules come from
-> binary reverse engineering. Unit tests only prove "the code matches this
-> document", **not** that this document matches a real device. Still
-> unverified against real-device play: whether forced-single also applies on
-> rerolls in island boards, exact game-over timing, tag continuation in chain
-> merges, whether a star explosion clears the center cell, and the "no hidden
-> difficulty adjustment" conclusion about `arc4random`. To verify: record
+> **Verification status (added 2026-12 review; player-confirmed update
+> 2026-12-10):** these rules come from binary reverse engineering. Unit
+> tests only prove "the code matches this document", **not** that this
+> document matches a real device. Confirmed by an experienced player
+> (several years of play, 2026-12-10) and matching the current engine:
+> **star explosions clear the center cell**, **forced-single also applies
+> to rerolls on island boards**, **game over is judged only after
+> settlement when empty cells == 0 (a final placement that merges and
+> frees cells continues the game)**, and **chain merges land on the most
+> recently placed/generated cell (max-tag continuation)**. Still
+> unverified: (a) the deal distribution (reverse-engineered from code:
+> no hidden difficulty adjustment, 2/3 doubles, mutual exclusion — no
+> large-sample statistical check yet); (b) the complex case where both
+> tiles of a double each trigger a separate merge whose results then
+> combine into a further merge — on device this looks almost random and
+> may be incompletely handled in the original code, while this engine
+> settles it deterministically (column-major scan, one group at a time,
+> max-tag landing). To verify: record
 > 3–5 real-device games, write deals/placements as traces, replay them step
 > by step through the engine (template: `../datasets/golden_traces/README.md`).
 >
