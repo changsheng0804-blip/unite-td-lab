@@ -16,14 +16,30 @@
 > settlement when empty cells == 0 (a final placement that merges and
 > frees cells continues the game)**, and **chain merges land on the most
 > recently placed/generated cell (max-tag continuation)**. Still
-> unverified: (a) the deal distribution (reverse-engineered from code:
-> no hidden difficulty adjustment, 2/3 doubles, mutual exclusion — no
-> large-sample statistical check yet); (b) the complex case where both
-> tiles of a double each trigger a separate merge whose results then
-> combine into a further merge — on device this looks almost random and
-> may be incompletely handled in the original code, while this engine
-> settles it deterministically (column-major scan, one group at a time,
-> max-tag landing). To verify: record
+> not runtime-verified on device; both remaining items were closed by
+> direct code inspection on 2026-12-10 (Ghidra decompilation of the
+> settlement chain `0x10000ab30`/`0x10000cddc`/`0x10000d31c`/`0x10000e23c`
+> and the dealing chain `0x10000b8e8`/`0x10000cce0`; pseudocode kept
+> local, not committed): (a) **deal distribution** — the spawn function's
+> only board input is whether an adjacent empty pair exists (none ⇒
+> single; otherwise `arc4random` with `r % 3 != 0` ⇒ double, p=2/3),
+> `num1 = arc4random % 6 + 1`, `num2` uniform over the remaining five
+> values, direction = lowest random bit; score/turn are never read, so
+> there is no hidden difficulty adjustment (modulo bias ~2⁻³²,
+> negligible). (b) **the complex case** where both tiles of a double each
+> trigger a merge whose results then combine — the code is fully
+> deterministic: the driver scans the board map in key order
+> (`"%d-%d"` string keys, i.e. column-major), resolves only the first
+> group of ≥3, erases its other cells immediately, applies the upgrade
+> after an animation-delay callback (fresh tag from the incremented
+> global counter, score += old num × group size, reinserted into the
+> map), then rescans from the beginning. The second group is therefore
+> settled against the modified board — possibly including the just-upgraded
+> tile with its fresh maximum tag, which then becomes that group's landing
+> cell (max-tag getter, first maximum wins ties). The "random" feel on
+> device comes from invisible tags, staggered animation delays, and an
+> `_rand()` used only for explosion particle jitter (visual only); the
+> settlement path itself contains no randomness. To verify at runtime: record
 > 3–5 real-device games, write deals/placements as traces, replay them step
 > by step through the engine (template: `../datasets/golden_traces/README.md`).
 >
