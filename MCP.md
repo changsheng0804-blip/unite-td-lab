@@ -25,7 +25,7 @@ Tier 1（裸模型）不接 MCP：只把盘面文字发给模型，让它回复�
     "unite": {
       "command": "python3",
       "args": ["-m", "engine.mcp_server", "--tier", "2", "--seeds", "1001-1020", "--log", "runs/agentX.jsonl"],
-      "cwd": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game",
+      "cwd": ".",
       "env": {"UNITE_SECRET_SALT": "裁判自己保管的一串字符"}
     }
   }

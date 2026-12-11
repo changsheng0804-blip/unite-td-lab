@@ -11,4 +11,11 @@ learned_leaf_exp/overnight_td/td_train
 learned_leaf_exp/v3_multistage/td_train_v3
 
 # V3 campaign was still training at archive time; its weights/logs are not in this snapshot
+# (the four champion weights that the public baseline needs live in
+#  learned_leaf_exp/v3_multistage/champion_weights/ instead)
 learned_leaf_exp/v3_multistage/models/
+
+# V4 evaluation: per-turn traces are working material, not archive artifacts;
+# the sealed final-report seed range stays local until the final report runs
+*.trace.jsonl
+learned_leaf_exp/v4_eval/sealed_seeds.json

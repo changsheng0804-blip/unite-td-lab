@@ -47,7 +47,7 @@
       "rerolls_used": 0.0,
       "wall_sec": 5.9
     },
-    "pick_model": "/Users/changsheng/AI\u5de5\u4f5c\u533a/\u53cd\u91cd\u529b\u5de5\u4f5c\u533a/\u9006\u5411\u6d4b\u8bd5\u533a/unite_game/learned_leaf_exp/v3_multistage/models/V3_A2_g99_l70_best.bin",
+    "pick_model": "learned_leaf_exp/v3_multistage/models/V3_A2_g99_l70_best.bin",
     "pick_score": 2092.0
   },
   {
@@ -98,7 +98,7 @@
       "rerolls_used": 0.0,
       "wall_sec": 5.5
     },
-    "pick_model": "/Users/changsheng/AI\u5de5\u4f5c\u533a/\u53cd\u91cd\u529b\u5de5\u4f5c\u533a/\u9006\u5411\u6d4b\u8bd5\u533a/unite_game/learned_leaf_exp/v3_multistage/models/V3_B2_g995_l70_best.bin",
+    "pick_model": "learned_leaf_exp/v3_multistage/models/V3_B2_g995_l70_best.bin",
     "pick_score": 1976.1
   },
   {
@@ -149,7 +149,7 @@
       "rerolls_used": 0.0,
       "wall_sec": 6.4
     },
-    "pick_model": "/Users/changsheng/AI\u5de5\u4f5c\u533a/\u53cd\u91cd\u529b\u5de5\u4f5c\u533a/\u9006\u5411\u6d4b\u8bd5\u533a/unite_game/learned_leaf_exp/v3_multistage/models/V3_C1_g99_l75_best.bin",
+    "pick_model": "learned_leaf_exp/v3_multistage/models/V3_C1_g99_l75_best.bin",
     "pick_score": 1959.1
   },
   {
@@ -200,7 +200,7 @@
       "rerolls_used": 0.0,
       "wall_sec": 4.6
     },
-    "pick_model": "/Users/changsheng/AI\u5de5\u4f5c\u533a/\u53cd\u91cd\u529b\u5de5\u4f5c\u533a/\u9006\u5411\u6d4b\u8bd5\u533a/unite_game/learned_leaf_exp/v3_multistage/models/V3_C2_g99_l75_best.bin",
+    "pick_model": "learned_leaf_exp/v3_multistage/models/V3_C2_g99_l75_best.bin",
     "pick_score": 1822.5
   },
   {
@@ -251,7 +251,7 @@
       "rerolls_used": 0.0,
       "wall_sec": 5.6
     },
-    "pick_model": "/Users/changsheng/AI\u5de5\u4f5c\u533a/\u53cd\u91cd\u529b\u5de5\u4f5c\u533a/\u9006\u5411\u6d4b\u8bd5\u533a/unite_game/learned_leaf_exp/v3_multistage/models/V3_B1_g995_l70_best.bin",
+    "pick_model": "learned_leaf_exp/v3_multistage/models/V3_B1_g995_l70_best.bin",
     "pick_score": 1756.2
   },
   {
@@ -302,7 +302,7 @@
       "rerolls_used": 0.0,
       "wall_sec": 5.4
     },
-    "pick_model": "/Users/changsheng/AI\u5de5\u4f5c\u533a/\u53cd\u91cd\u529b\u5de5\u4f5c\u533a/\u9006\u5411\u6d4b\u8bd5\u533a/unite_game/learned_leaf_exp/v3_multistage/models/V3_D2_g995_l80_best.bin",
+    "pick_model": "learned_leaf_exp/v3_multistage/models/V3_D2_g995_l80_best.bin",
     "pick_score": 1731.0
   },
   {
@@ -353,7 +353,7 @@
       "rerolls_used": 0.0,
       "wall_sec": 4.7
     },
-    "pick_model": "/Users/changsheng/AI\u5de5\u4f5c\u533a/\u53cd\u91cd\u529b\u5de5\u4f5c\u533a/\u9006\u5411\u6d4b\u8bd5\u533a/unite_game/learned_leaf_exp/v3_multistage/models/V3_D1_g995_l80_best.bin",
+    "pick_model": "learned_leaf_exp/v3_multistage/models/V3_D1_g995_l80_best.bin",
     "pick_score": 1729.2
   },
   {
@@ -404,7 +404,7 @@
       "rerolls_used": 0.0,
       "wall_sec": 6.7
     },
-    "pick_model": "/Users/changsheng/AI\u5de5\u4f5c\u533a/\u53cd\u91cd\u529b\u5de5\u4f5c\u533a/\u9006\u5411\u6d4b\u8bd5\u533a/unite_game/learned_leaf_exp/v3_multistage/models/V3_A1_g99_l70_best.bin",
+    "pick_model": "learned_leaf_exp/v3_multistage/models/V3_A1_g99_l70_best.bin",
     "pick_score": 1672.1
   }
 ]

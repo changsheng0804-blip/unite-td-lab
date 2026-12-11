@@ -12,7 +12,7 @@
       "tc": 0,
       "seed": 107
     },
-    "model": "/Users/changsheng/AI\u5de5\u4f5c\u533a/\u53cd\u91cd\u529b\u5de5\u4f5c\u533a/\u9006\u5411\u6d4b\u8bd5\u533a/unite_game/learned_leaf_exp/overnight_td/models/C7_lam07_g99_notc.bin",
+    "model": "learned_leaf_exp/overnight_td/models/C7_lam07_g99_notc.bin",
     "eval_m0": {
       "n": 100,
       "mean": 967.3,
@@ -57,7 +57,7 @@
       "tc": 1,
       "seed": 104
     },
-    "model": "/Users/changsheng/AI\u5de5\u4f5c\u533a/\u53cd\u91cd\u529b\u5de5\u4f5c\u533a/\u9006\u5411\u6d4b\u8bd5\u533a/unite_game/learned_leaf_exp/overnight_td/models/C4_lam07_g995_tc.bin",
+    "model": "learned_leaf_exp/overnight_td/models/C4_lam07_g995_tc.bin",
     "eval_m0": {
       "n": 100,
       "mean": 979.7,
@@ -102,7 +102,7 @@
       "tc": 1,
       "seed": 103
     },
-    "model": "/Users/changsheng/AI\u5de5\u4f5c\u533a/\u53cd\u91cd\u529b\u5de5\u4f5c\u533a/\u9006\u5411\u6d4b\u8bd5\u533a/unite_game/learned_leaf_exp/overnight_td/models/C3_lam085_g99_tc.bin",
+    "model": "learned_leaf_exp/overnight_td/models/C3_lam085_g99_tc.bin",
     "eval_m0": {
       "n": 100,
       "mean": 911.7,
@@ -147,7 +147,7 @@
       "tc": 1,
       "seed": 102
     },
-    "model": "/Users/changsheng/AI\u5de5\u4f5c\u533a/\u53cd\u91cd\u529b\u5de5\u4f5c\u533a/\u9006\u5411\u6d4b\u8bd5\u533a/unite_game/learned_leaf_exp/overnight_td/models/C2_lam07_g99_tc.bin",
+    "model": "learned_leaf_exp/overnight_td/models/C2_lam07_g99_tc.bin",
     "eval_m0": {
       "n": 100,
       "mean": 849.6,
@@ -192,7 +192,7 @@
       "tc": 1,
       "seed": 105
     },
-    "model": "/Users/changsheng/AI\u5de5\u4f5c\u533a/\u53cd\u91cd\u529b\u5de5\u4f5c\u533a/\u9006\u5411\u6d4b\u8bd5\u533a/unite_game/learned_leaf_exp/overnight_td/models/C5_lam085_g995_tc.bin",
+    "model": "learned_leaf_exp/overnight_td/models/C5_lam085_g995_tc.bin",
     "eval_m0": {
       "n": 100,
       "mean": 827.0,
@@ -237,7 +237,7 @@
       "tc": 1,
       "seed": 106
     },
-    "model": "/Users/changsheng/AI\u5de5\u4f5c\u533a/\u53cd\u91cd\u529b\u5de5\u4f5c\u533a/\u9006\u5411\u6d4b\u8bd5\u533a/unite_game/learned_leaf_exp/overnight_td/models/C6_lam07_g98_tc.bin",
+    "model": "learned_leaf_exp/overnight_td/models/C6_lam07_g98_tc.bin",
     "eval_m0": {
       "n": 100,
       "mean": 1041.2,
@@ -282,7 +282,7 @@
       "tc": 1,
       "seed": 101
     },
-    "model": "/Users/changsheng/AI\u5de5\u4f5c\u533a/\u53cd\u91cd\u529b\u5de5\u4f5c\u533a/\u9006\u5411\u6d4b\u8bd5\u533a/unite_game/learned_leaf_exp/overnight_td/models/C1_lam05_g99_tc.bin",
+    "model": "learned_leaf_exp/overnight_td/models/C1_lam05_g99_tc.bin",
     "eval_m0": {
       "n": 100,
       "mean": 962.7,
@@ -327,7 +327,7 @@
       "tc": 1,
       "seed": 108
     },
-    "model": "/Users/changsheng/AI\u5de5\u4f5c\u533a/\u53cd\u91cd\u529b\u5de5\u4f5c\u533a/\u9006\u5411\u6d4b\u8bd5\u533a/unite_game/learned_leaf_exp/overnight_td/models/C8_lam07_g99_hilr.bin",
+    "model": "learned_leaf_exp/overnight_td/models/C8_lam07_g99_hilr.bin",
     "eval_m0": {
       "n": 100,
       "mean": 908.0,

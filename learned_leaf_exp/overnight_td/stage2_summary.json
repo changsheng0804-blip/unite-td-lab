@@ -1,7 +1,7 @@
 [
   {
     "name": "M3_C7_lam07_g99_notc_2plySP",
-    "model": "/Users/changsheng/AI\u5de5\u4f5c\u533a/\u53cd\u91cd\u529b\u5de5\u4f5c\u533a/\u9006\u5411\u6d4b\u8bd5\u533a/unite_game/learned_leaf_exp/overnight_td/models/M3_C7_lam07_g99_notc_2plySP.bin",
+    "model": "learned_leaf_exp/overnight_td/models/M3_C7_lam07_g99_notc_2plySP.bin",
     "gamma": 0.99,
     "m0": {
       "n": 100,
@@ -66,7 +66,7 @@
   },
   {
     "name": "M1_C7_lam07_g99_notc_5M",
-    "model": "/Users/changsheng/AI\u5de5\u4f5c\u533a/\u53cd\u91cd\u529b\u5de5\u4f5c\u533a/\u9006\u5411\u6d4b\u8bd5\u533a/unite_game/learned_leaf_exp/overnight_td/models/M1_C7_lam07_g99_notc_5M.bin",
+    "model": "learned_leaf_exp/overnight_td/models/M1_C7_lam07_g99_notc_5M.bin",
     "gamma": 0.99,
     "m0": {
       "n": 100,
@@ -131,7 +131,7 @@
   },
   {
     "name": "M4_C4_lam07_g995_tc_2plySP",
-    "model": "/Users/changsheng/AI\u5de5\u4f5c\u533a/\u53cd\u91cd\u529b\u5de5\u4f5c\u533a/\u9006\u5411\u6d4b\u8bd5\u533a/unite_game/learned_leaf_exp/overnight_td/models/M4_C4_lam07_g995_tc_2plySP.bin",
+    "model": "learned_leaf_exp/overnight_td/models/M4_C4_lam07_g995_tc_2plySP.bin",
     "gamma": 0.995,
     "m0": {
       "n": 100,
@@ -196,7 +196,7 @@
   },
   {
     "name": "M2_C4_lam07_g995_tc_5M",
-    "model": "/Users/changsheng/AI\u5de5\u4f5c\u533a/\u53cd\u91cd\u529b\u5de5\u4f5c\u533a/\u9006\u5411\u6d4b\u8bd5\u533a/unite_game/learned_leaf_exp/overnight_td/models/M2_C4_lam07_g995_tc_5M.bin",
+    "model": "learned_leaf_exp/overnight_td/models/M2_C4_lam07_g995_tc_5M.bin",
     "gamma": 0.995,
     "m0": {
       "n": 100,

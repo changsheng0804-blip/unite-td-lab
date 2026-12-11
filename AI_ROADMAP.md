@@ -1,6 +1,6 @@
 # UNITE! AI 评测与智能结合规划路线图
 
-> **文档定位**：本文档记录了 **UNITE!** 项目的阶段设计原则、LLM 空间具象化与闭环反馈架构、Tier 0–3 分层评测体系，以及超越纯评测的“AI + 游戏”最优结合形态规划。核心玩法规则基准见 [CORE_MECHANICS.md](file:///Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/CORE_MECHANICS.md)。
+> **文档定位**：本文档记录了 **UNITE!** 项目的阶段设计原则、LLM 空间具象化与闭环反馈架构、Tier 0–3 分层评测体系，以及超越纯评测的“AI + 游戏”最优结合形态规划。核心玩法规则基准见 [CORE_MECHANICS.md](file://CORE_MECHANICS.md)。
 
 ---
 

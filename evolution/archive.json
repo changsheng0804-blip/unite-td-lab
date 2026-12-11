@@ -2,7 +2,7 @@
   "entries": [
     {
       "id": "gen1_structural",
-      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen1_structural.py",
+      "path": "evolution/genomes/gen1_structural.py",
       "meta": {
         "id": "gen1_structural",
         "generation": 1,
@@ -61,7 +61,7 @@
     },
     {
       "id": "gen1_reroll",
-      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen1_reroll.py",
+      "path": "evolution/genomes/gen1_reroll.py",
       "meta": {
         "id": "gen1_reroll",
         "generation": 1,
@@ -115,7 +115,7 @@
     },
     {
       "id": "gen1_zoning",
-      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen1_zoning.py",
+      "path": "evolution/genomes/gen1_zoning.py",
       "meta": {
         "id": "gen1_zoning",
         "generation": 1,
@@ -169,7 +169,7 @@
     },
     {
       "id": "gen1_challenger",
-      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen1_challenger.py",
+      "path": "evolution/genomes/gen1_challenger.py",
       "meta": {
         "id": "gen1_challenger",
         "generation": 1,
@@ -227,7 +227,7 @@
     },
     {
       "id": "gen2_star_corridor",
-      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen2_star_corridor.py",
+      "path": "evolution/genomes/gen2_star_corridor.py",
       "meta": {
         "id": "gen2_star_corridor",
         "generation": 2,
@@ -281,7 +281,7 @@
     },
     {
       "id": "gen2_reroll_ev",
-      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen2_reroll_ev.py",
+      "path": "evolution/genomes/gen2_reroll_ev.py",
       "meta": {
         "id": "gen2_reroll_ev",
         "generation": 2,
@@ -336,7 +336,7 @@
     },
     {
       "id": "gen3_ev_hybrid",
-      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen3_ev_hybrid.py",
+      "path": "evolution/genomes/gen3_ev_hybrid.py",
       "meta": {
         "id": "gen3_ev_hybrid",
         "generation": 3,
@@ -393,7 +393,7 @@
     },
     {
       "id": "gen0_baseline",
-      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen0_baseline.py",
+      "path": "evolution/genomes/gen0_baseline.py",
       "meta": {
         "id": "gen0_baseline",
         "generation": 0,
@@ -445,7 +445,7 @@
     },
     {
       "id": "gen2_hybrid",
-      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen2_hybrid.py",
+      "path": "evolution/genomes/gen2_hybrid.py",
       "meta": {
         "id": "gen2_hybrid",
         "generation": 2,
@@ -500,7 +500,7 @@
     },
     {
       "id": "gen2_double_coverage",
-      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen2_double_coverage.py",
+      "path": "evolution/genomes/gen2_double_coverage.py",
       "meta": {
         "id": "gen2_double_coverage",
         "generation": 2,
@@ -557,7 +557,7 @@
     },
     {
       "id": "gen3_anti_diagonal",
-      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen3_anti_diagonal.py",
+      "path": "evolution/genomes/gen3_anti_diagonal.py",
       "meta": {
         "id": "gen3_anti_diagonal",
         "generation": 3,
@@ -611,7 +611,7 @@
     },
     {
       "id": "gen3_apex_hybrid",
-      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen3_apex_hybrid.py",
+      "path": "evolution/genomes/gen3_apex_hybrid.py",
       "meta": {
         "id": "gen3_apex_hybrid",
         "generation": 3,
@@ -668,7 +668,7 @@
     },
     {
       "id": "gen4_pruned_generalizer",
-      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen4_pruned_generalizer.py",
+      "path": "evolution/genomes/gen4_pruned_generalizer.py",
       "meta": {
         "id": "gen4_pruned_generalizer",
         "generation": 4,
@@ -725,7 +725,7 @@
     },
     {
       "id": "gen4_reroll_refined",
-      "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/evolution/genomes/gen4_reroll_refined.py",
+      "path": "evolution/genomes/gen4_reroll_refined.py",
       "meta": {
         "id": "gen4_reroll_refined",
         "generation": 4,

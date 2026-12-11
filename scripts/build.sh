@@ -24,6 +24,9 @@ echo "== learned_leaf_exp/v3_multistage (TD N-tuple v3) =="
 $CC $OPT -shared -fPIC -Wall -Wextra -Wno-unused-function -o learned_leaf_exp/v3_multistage/libtd_v3.dylib learned_leaf_exp/v3_multistage/td_ntuple_v3.c -lm
 $CC $OPT -Wall -Wextra -DTD_STANDALONE -o learned_leaf_exp/v3_multistage/td_train_v3 learned_leaf_exp/v3_multistage/td_ntuple_v3.c -lm
 
+echo "== learned_leaf_exp/v3_1_opt (TD N-tuple v3.1, used by the V4 eval harness) =="
+$CC $OPT -shared -fPIC -Wall -Wextra -Wno-unused-function -o learned_leaf_exp/v3_1_opt/libtd_v31.dylib learned_leaf_exp/v3_1_opt/td_v31.c -lm
+
 echo "== tradeoff_exp (connectivity ablation sim) =="
 $CC $OPT -shared -fPIC -o tradeoff_exp/libtradeoff_sim.dylib tradeoff_exp/_tradeoff_sim_c.c -lm
 
