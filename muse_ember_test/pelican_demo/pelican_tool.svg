@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+<style>
+  #rider { animation: ride 30s linear forwards; }
+  @keyframes ride {
+    0% { transform: translate(90px,512px); }
+    18% { transform: translate(295px,512px); }
+    38% { transform: translate(295px,512px); }
+    52% { transform: translate(560px,506px); }
+    68% { transform: translate(740px,512px); }
+    100% { transform: translate(740px,512px); }
+  }
+  .wheelSpin { transform-box: fill-box; transform-origin: center; animation: spin 30s linear forwards; }
+  @keyframes spin {
+    0% { transform: rotate(0deg); } 18% { transform: rotate(244deg); }
+    38% { transform: rotate(244deg); } 52% { transform: rotate(560deg); }
+    68% { transform: rotate(775deg); } 100% { transform: rotate(775deg); }
+  }
+  .lampR { animation: lampR 30s linear forwards; }
+  @keyframes lampR { 0%,16% {opacity:.15} 18%,36% {opacity:1} 39%,100% {opacity:.15} }
+  .lampY { animation: lampY 30s linear forwards; }
+  @keyframes lampY { 0%,16% {opacity:.15} 18%,36% {opacity:.15} 37% {opacity:1} 39%,100% {opacity:.15} }
+  .lampG { animation: lampG 30s linear forwards; }
+  @keyframes lampG { 0%,16% {opacity:1} 18%,36% {opacity:.15} 38%,100% {opacity:1} }
+  #doorPanel { transform-box: fill-box; transform-origin: left center; animation: doorOpen 30s linear forwards; }
+  @keyframes doorOpen { 0%,78% {transform: scaleX(1)} 88%,100% {transform: scaleX(0.15)} }
+  #boxInPouch { animation: boxOut 30s linear forwards; }
+  @keyframes boxOut { 0%,80% {opacity:1} 84%,100% {opacity:0} }
+  #boxFly { animation: boxFly 30s linear forwards; }
+  @keyframes boxFly {
+    0%,80% { opacity:0; transform: translate(0px,0px); }
+    82% { opacity:1; transform: translate(0px,0px); }
+    92%,100% { opacity:1; transform: translate(105px,137px); }
+  }
+  .cap1 { animation: cap1 30s linear forwards; }
+  @keyframes cap1 { 0%,16% {opacity:1} 20%,100% {opacity:0} }
+  .cap2 { animation: cap2 30s linear forwards; }
+  @keyframes cap2 { 0%,16% {opacity:0} 20%,66% {opacity:1} 70%,100% {opacity:0} }
+  .cap3 { animation: cap3 30s linear forwards; }
+  @keyframes cap3 { 0%,70% {opacity:0} 76%,100% {opacity:1} }
+</style>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b4a8c"/><stop offset="0.55" stop-color="#8a6bb8"/>
+      <stop offset="0.85" stop-color="#e8956d"/><stop offset="1" stop-color="#f7c189"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b98a5"/><stop offset="1" stop-color="#5d6b7a"/>
+    </linearGradient>
+    <g id="wheel">
+      <circle r="48" fill="none" stroke="#222" stroke-width="10"/>
+      <circle r="38" fill="none" stroke="#9aa7b4" stroke-width="4"/>
+      <path d="M-38 0H38M0-38V38M-27-27L27 27M27-27L-27 27" stroke="#9aa7b4" stroke-width="3"/>
+      <circle r="7" fill="#2e7d6b"/>
+    </g>
+  </defs>
+  <rect width="1280" height="560" fill="url(#sky)"/>
+  <circle cx="980" cy="150" r="52" fill="#ffd76e"/>
+  <ellipse cx="350" cy="130" rx="90" ry="26" fill="#ffffff" opacity="0.85"/>
+  <ellipse cx="760" cy="95" rx="110" ry="30" fill="#ffffff" opacity="0.75"/>
+  <rect y="470" width="1280" height="90" fill="#9ed08a"/>
+  <rect y="560" width="1280" height="82" fill="url(#road)"/>
+  <rect y="560" width="1280" height="8" fill="#cfd6de"/>
+  <g fill="#ffffff" opacity="0.9">
+    <rect x="40" y="598" width="70" height="9"/><rect x="220" y="598" width="70" height="9"/>
+    <rect x="400" y="598" width="70" height="9"/><rect x="580" y="598" width="70" height="9"/>
+    <rect x="760" y="598" width="70" height="9"/><rect x="940" y="598" width="70" height="9"/>
+    <rect x="1120" y="598" width="70" height="9"/>
+  </g>
+  <!-- bike skeleton, rear hub at local origin -->
+    <!-- departure house (left) -->
+  <g>
+    <rect x="30" y="330" width="240" height="230" fill="#ffe9c4" stroke="#d9a05b" stroke-width="3"/>
+    <polygon points="10,330 150,265 290,330" fill="#b5522f"/>
+    <rect x="120" y="420" width="62" height="140" fill="#8a5a33"/>
+    <rect x="52" y="370" width="52" height="52" fill="#ffd76e" stroke="#8a5a33" stroke-width="4"/>
+    <rect x="205" y="370" width="52" height="52" fill="#ffd76e" stroke="#8a5a33" stroke-width="4"/>
+  </g>
+  <!-- destination house (right) -->
+  <g>
+    <rect x="1010" y="330" width="270" height="230" fill="#ffe3c4" stroke="#d9a05b" stroke-width="3"/>
+    <polygon points="990,330 1145,258 1300,330" fill="#b5522f"/>
+    <rect x="1030" y="375" width="46" height="46" fill="#ffd76e" stroke="#8a5a33" stroke-width="4"/>
+  </g>
+  <!-- tree + fence -->
+  <g>
+    <rect x="470" y="470" width="14" height="90" fill="#8a5a33"/>
+    <circle cx="477" cy="430" r="42" fill="#57a65a"/><circle cx="445" cy="460" r="30" fill="#6fbf73"/><circle cx="510" cy="460" r="30" fill="#3e8f4f"/>
+    <g stroke="#ffffff" stroke-width="7" opacity="0.9">
+      <path d="M330 520 H470 M330 545 H470"/>
+      <path d="M345 505 V560 M385 505 V560 M425 505 V560"/>
+    </g>
+  </g>
+  <!-- traffic light at x=648 -->
+  <g>
+    <rect x="644" y="300" width="9" height="260" fill="#374151"/>
+    <rect x="616" y="168" width="54" height="140" rx="12" fill="#1f2937"/>
+    <circle cx="643" cy="200" r="17" fill="#7f1d1d"/>
+    <circle cx="643" cy="200" r="17" fill="#ef4444" class="lampR"/>
+    <circle cx="643" cy="238" r="17" fill="#713f12"/>
+    <circle cx="643" cy="238" r="17" fill="#facc15" class="lampY"/>
+    <circle cx="643" cy="276" r="17" fill="#14532d"/>
+    <circle cx="643" cy="276" r="17" fill="#22c55e" class="lampG"/>
+  </g>
+  <!-- puddle on near lane -->
+  <ellipse cx="840" cy="606" rx="85" ry="15" fill="#7dd3fc" opacity="0.85"/>
+  <ellipse cx="815" cy="602" rx="34" ry="6" fill="#bae6fd" opacity="0.9"/>
+  <!-- customer behind door -->
+  <g>
+    <circle cx="1125" cy="398" r="21" fill="#ffd9b3" stroke="#b07a45" stroke-width="2"/>
+    <path d="M1105 392 Q1125 372 1145 392" fill="none" stroke="#6b4a2a" stroke-width="5"/>
+    <circle cx="1118" cy="398" r="2.5" fill="#222"/><circle cx="1133" cy="398" r="2.5" fill="#222"/>
+    <path d="M1118 410 Q1125 416 1133 410" fill="none" stroke="#222" stroke-width="2"/>
+    <rect x="1106" y="420" width="40" height="92" rx="8" fill="#2e7d6b"/>
+    <path d="M1112 448 L1098 472" stroke="#ffd9b3" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="1096" cy="476" r="10" fill="#ffd9b3" stroke="#b07a45" stroke-width="2"/>
+  </g>
+  <g id="doorPanel">
+    <rect x="1092" y="355" width="72" height="205" fill="#8a5a33" stroke="#6b4423" stroke-width="3"/>
+    <circle cx="1152" cy="465" r="6" fill="#facc15"/>
+  </g>
+  <g id="rider">
+    <g class="wheelSpin"><use href="#wheel"/></g>
+    <g transform="translate(170,0)"><g class="wheelSpin"><use href="#wheel"/></g></g>
+    <g stroke="#2e7d6b" stroke-width="9" stroke-linecap="round">
+      <path d="M0 0 L75 -8" fill="none"/>
+      <path d="M75 -8 L28 -78" fill="none"/>
+      <path d="M28 -78 L152 -72" fill="none"/>
+      <path d="M75 -8 L152 -72" fill="none"/>
+      <path d="M152 -72 L170 0" fill="none"/>
+      <path d="M0 0 L28 -78" fill="none" stroke-width="7"/>
+    </g>
+    <circle cx="75" cy="-8" r="13" fill="#cfd6de" stroke="#7d8a99" stroke-width="3"/>
+    <path d="M18 -84 H44" stroke="#222" stroke-width="10" stroke-linecap="round"/>
+    <path d="M138 -80 L146 -92" stroke="#222" stroke-width="8" stroke-linecap="round"/>
+    <path d="M134 -94 H158" stroke="#222" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="146" cy="-92" r="5" fill="#e2574c"/>
+      <!-- far leg + pedals -->
+    <path d="M52 -16 L75 -8 L102 4" stroke="#444" stroke-width="5" fill="none"/>
+    <path d="M30 -88 C18 -45 30 -25 48 -16" stroke="#ea8a2a" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <ellipse cx="52" cy="-16" rx="15" ry="7" fill="#ea8a2a" transform="rotate(-10 52 -16)"/>
+    <!-- tail -->
+    <path d="M-38 -118 L-82 -104 L-60 -94 L-84 -80 L-44 -76 Z" fill="#ffffff" stroke="#b6c2cf" stroke-width="2.5"/>
+    <!-- body -->
+    <ellipse cx="50" cy="-128" rx="82" ry="50" fill="#ffffff" stroke="#b6c2cf" stroke-width="2.5" transform="rotate(-12 50 -128)"/>
+    <!-- neck + head -->
+    <path d="M105 -145 C130 -175 145 -195 168 -208" stroke="#ffffff" stroke-width="30" fill="none" stroke-linecap="round"/>
+    <path d="M158 -240 L142 -262 L174 -246 Z" fill="#ffffff" stroke="#b6c2cf" stroke-width="2"/>
+    <circle cx="182" cy="-218" r="28" fill="#ffffff" stroke="#b6c2cf" stroke-width="2.5"/>
+    <circle cx="186" cy="-206" r="7" fill="#fda4af" opacity="0.7"/>
+    <circle cx="193" cy="-224" r="4.5" fill="#222"/>
+    <!-- beak + pouch + box -->
+    <path d="M202 -205 C228 -138 278 -134 305 -192 C260 -188 225 -195 202 -205 Z" fill="#fbbf24" opacity="0.9" stroke="#d97706" stroke-width="2"/>
+    <polygon points="205,-228 322,-205 318,-192 202,-205" fill="#f59e0b" stroke="#d97706" stroke-width="2"/>
+    <polygon points="298,-211 322,-205 315,-193" fill="#ea580c"/>
+    <g id="boxInPouch" transform="rotate(6 250 -179)">
+      <rect x="222" y="-200" width="56" height="42" rx="6" fill="#e2574c" stroke="#b91c1c" stroke-width="2"/>
+      <rect x="222" y="-200" width="56" height="13" fill="#f87171"/>
+      <text x="250" y="-171" font-size="13" fill="#7f1d1d" text-anchor="middle" font-family="sans-serif">外卖</text>
+    </g>
+    <!-- wing reaching to handlebar grip (146,-92) -->
+    <path d="M62 -168 C105 -160 138 -128 147 -94 C118 -78 78 -92 58 -122 C50 -142 52 -158 62 -168 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5"/>
+    <path d="M118 -84 L147 -92" stroke="#f8fafc" stroke-width="13" stroke-linecap="round"/>
+    <ellipse cx="147" cy="-92" rx="15" ry="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5"/>
+    <!-- near leg -->
+    <path d="M62 -84 C78 -38 92 -12 100 2" stroke="#f59e0b" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <ellipse cx="102" cy="4" rx="16" ry="8" fill="#f59e0b"/>
+</g>
+  <g class="cap1"><rect x="28" y="648" width="170" height="44" rx="22" fill="#111827" opacity="0.85"/><text x="113" y="677" font-size="20" fill="#fff" text-anchor="middle" font-family="sans-serif">清晨出发</text></g>
+  <g class="cap2"><rect x="28" y="648" width="240" height="44" rx="22" fill="#111827" opacity="0.85"/><text x="148" y="677" font-size="20" fill="#fff" text-anchor="middle" font-family="sans-serif">红灯停下 · 等待变绿</text></g>
+  <g class="cap3"><rect x="28" y="648" width="200" height="44" rx="22" fill="#111827" opacity="0.85"/><text x="128" y="677" font-size="20" fill="#fff" text-anchor="middle" font-family="sans-serif">送达完成</text></g>
+  <g id="boxFly">
+    <rect x="962" y="312" width="56" height="42" rx="6" fill="#e2574c" stroke="#b91c1c" stroke-width="2"/>
+    <rect x="962" y="312" width="56" height="13" fill="#f87171"/>
+    <text x="990" y="341" font-size="13" fill="#7f1d1d" text-anchor="middle" font-family="sans-serif">外卖</text>
+  </g>
+</svg>
