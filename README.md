@@ -37,6 +37,8 @@ The browser demo runs Stage 4 live. You can watch it chain starbursts, or pause 
 
 ## First, what it is not: no neural network — an experience ledger
 
+<img src="diagrams/how-it-works.en.svg" width="100%" alt="Diagram: board -> small shapes -> ledger scores -> lookahead -> pick a move, with a training loop below">
+
 Most people hear "AI" and picture a large model or deep neural network. **This is neither.** There are no layers of artificial neurons here. What it has is an experience ledger that gets sharper with use — the classic machine-learning style called *reinforcement learning*: learning from real outcomes (reward and penalty) instead of being taught answers:
 
 1. **How the ledger works**: the board is cut into many small shapes (2×2 blocks, short lines, and the like), and every shape has a score in the ledger. Reading a position means adding up the relevant shape scores — that sum is its intuition. Four such ledgers total about 1.3 MB.
