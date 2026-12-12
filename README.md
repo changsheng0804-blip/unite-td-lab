@@ -20,6 +20,19 @@ Anyone can learn the rules in 10 seconds, but scoring thousands of points is tou
 
 ---
 
+**How it differs from 2048-style games:**
+
+| Aspect | 2048-style sliding games | This game |
+|---|---|---|
+| Move | Slide every tile one direction; merges happen along the slide | Place the dealt piece (1 tile or a domino) on exact cells, in a chosen order |
+| New tiles | A random tile (mostly 2) spawns in a random empty cell after each slide | You see the piece *before* placing; values 1–6, a domino's two values always differ |
+| Merge rule | Two equal tiles merge into their double | **3+ connected** equals merge up by one, landing on the newest tile; chains can keep going |
+| Special event | None | Three connected stars **blast a 3×3 area clear** — where the cluster forms decides its value |
+| Extra decision | — | **3 rerolls** per game: when to spend one is a decision in itself |
+| What kills you | Full board, no merges left | Fragmented, isolated holes — long before the board is full |
+
+---
+
 ## How we trained the AI step by step
 
 This repository tracks four stages of teaching an AI to master the board — from dying in a few dozen moves to averaging **5,000+ points**:
@@ -29,7 +42,7 @@ This repository tracks four stages of teaching an AI to master the board — fro
 | **1. Pure greedy** | Always grabs the most points right now, ignoring the future | ~100 | Blocks itself and dies quickly |
 | **2. Hand-written, then evolved rules** | Human heuristics (keep high tiles centered, preserve space, build stars), tuned by evolution | ~2,150 | Knows the basics, but formulas break in messy endgames |
 | **3. Machine learning (self-play)** | No hand-written formulas — over 10 million self-play games (8M screening + 5M continuation) to learn board intuition | ~3,300 | Intuition learned from real endings beats hand-tuned rules where formulas trade off hopelessly |
-| **4. Intuition + deeper lookahead** | Same learned weights (no retraining), plus 4–5 step lookahead when space gets tight and smarter rerolls | **5,000+**<br>(graduation-deal max 28,807) | Strong intuition + deep search avoids dead ends |
+| **4. Intuition + deeper lookahead** | Same learned weights (from V3 training — its first wave alone screened 16M self-play games, 8 configs × 2M; no retraining in this stage), plus deeper lookahead when space gets tight and smarter rerolls | **5,000+**<br>(graduation-deal max 28,807) | Strong intuition + deep search avoids dead ends |
 
 The browser demo runs Stage 4 live. You can watch it chain starbursts, or pause at any moment and play the exact same deck yourself.
 
