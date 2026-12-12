@@ -913,14 +913,14 @@ async function refreshCandidates() {
       const cells = c.action.match(/[A-E][1-5]/g) || [];
       const pcNow = S.state.current_piece;
       const nums = cells.length === 2 ? [pcNow.num1, pcNow.num2] : [pcNow.num1];
-      const minis = nums.map(n => `<i class="mini ${tileCls(n)}">${fmtTile(n)}</i>`).join('<span class="mini-arr">→</span>');
+      const minis = nums.map(n => `<i class="mini ${tileCls(n)}">${fmtTile(n)}</i>`).join("");
       const posTxt = cells.join(" → ");
       const effTxt = c.blasts ? "会炸星" : (c.delta > 0 ? "+" + c.delta + "分" : "不加分");
       const o = c.outlook;
       const curStars = S.state.grid.flat().filter(v => v === 7).length;
       const subParts = [];
-      if (o && o.merge_pct > 0) subParts.push(`下步合并 ${Math.round(o.merge_pct)}%`);
-      if (o && o.avg_best_delta > 0) subParts.push(`平均最佳 +${o.avg_best_delta}`);
+      if (o && o.merge_pct > 0) subParts.push(`下回合合并机会 ${Math.round(o.merge_pct)}%`);
+      if (o && o.avg_best_delta > 0) subParts.push(`下回合平均 +${o.avg_best_delta} 分`);
       if (c.stars_after > curStars) subParts.push(`★ +${c.stars_after - curStars}`);
       const subHtml = subParts.length ? `<span class="cand-sub">${subParts.join(" · ")}</span>` : "";
       const deathHtml = (o && o.death_pct > 0) ? `<span class="cand-sub danger-txt">死路风险 ${Math.round(o.death_pct)}%</span>` : "";
