@@ -10,12 +10,12 @@
 
 EN: A tiny 5x5 merging puzzle that taught an AI to plan ahead: greedy rules
 die in dozens of moves (~100), hand-evolved rules reach ~2150, self-play
-learning ~3309, and zero-retraining refinement on the same weights 5052.9
+learning (10M+ games) ~3309, and zero-retraining refinement on the same weights 5052.9
 (deepest search, blind deals). Playable in your browser — you vs. the same
 C brain, compiled to WebAssembly.
 
 中文：一局 5×5 的小棋盘，把 AI 从“只看眼前分、几十回合就死”一路练到“会提前布局”：
-手写规则约 2150 → 自对弈学习约 3309 → 同一套权重零重训微调 5052.9（深算版、盲测牌）。
+手写规则约 2150 → 自对弈学习（逾千万局）约 3309 → 同一套权重零重训微调 5052.9（深算版、盲测牌）。
 这个 AI 就在浏览器里：点开能看它下，也能自己跟它下同一方棋盘。
 
 ## 数字口径（每个分数必须带选手+模式+种子集）

@@ -1,4 +1,4 @@
-# UNITE! — One small board, from grabbing the next point to planning ahead
+# One small board, from grabbing the next point to planning ahead
 
 [中文版](README.zh-CN.md)
 
@@ -14,7 +14,9 @@ A simple-to-learn, hard-to-master 5×5 number-merging puzzle:
 - **Three connected stars (★)** trigger a starburst, clearing a 3×3 area for big points.
 - You get **3 rerolls** per game. When the board fills up, the game ends.
 
-Anyone can learn the rules in 10 seconds, but scoring thousands of points is tough because random deals can easily trap key cells. Full rules: [`game/MECHANICS.md`](game/MECHANICS.md).
+Anyone can learn the rules in 10 seconds, but scoring thousands of points is tough because random deals can easily trap key cells. Full rules: [`game/MECHANICS.md`](game/MECHANICS.md). (The original game is called UNITE!.)
+
+**Why this little board is a hard test for AI** — unlike slide-and-spawn games such as 2048, there is no sliding: every turn deals you a specific piece (one tile, or a two-tile domino) and *placement is the whole decision* — which cells, in which order. Merges need three-or-more connected equals and can chain from the tile you just placed; three stars don't just upgrade, they blast a 3×3 hole, so *where* a star forms (center vs. corner) decides what it clears. On top of that: random deals, only 3 rerolls, and isolated leftover holes that kill you ten moves later. Surviving now, setting up the next burst, and saving rerolls for the right moment constantly trade off against each other — which is exactly where hand-written formulas plateau, and why learning judgment from millions of self-played games (next section) was the breakthrough.
 
 ---
 
@@ -26,7 +28,7 @@ This repository tracks four stages of teaching an AI to master the board — fro
 |---|---|---:|---|
 | **1. Pure greedy** | Always grabs the most points right now, ignoring the future | ~100 | Blocks itself and dies quickly |
 | **2. Hand-written, then evolved rules** | Human heuristics (keep high tiles centered, preserve space, build stars), tuned by evolution | ~2,150 | Knows the basics, but formulas break in messy endgames |
-| **3. Machine learning (self-play)** | No hand-written formulas — plays millions of games against itself to learn board intuition | ~3,300 | Intuition learned from real endings beats hand-tuned rules |
+| **3. Machine learning (self-play)** | No hand-written formulas — over 10 million self-play games (8M screening + 5M continuation) to learn board intuition | ~3,300 | Intuition learned from real endings beats hand-tuned rules where formulas trade off hopelessly |
 | **4. Intuition + deeper lookahead** | Same learned weights (no retraining), plus 4–5 step lookahead when space gets tight and smarter rerolls | **5,000+**<br>(graduation-deal max 28,807) | Strong intuition + deep search avoids dead ends |
 
 The browser demo runs Stage 4 live. You can watch it chain starbursts, or pause at any moment and play the exact same deck yourself.
@@ -38,7 +40,7 @@ The browser demo runs Stage 4 live. You can watch it chain starbursts, or pause 
 It is not a giant neural network or LLM — it uses classic, ultra-fast **reinforcement learning (TD self-play with N-tuple lookup tables)**:
 
 1. **A compact "intuition notebook"**: The 5×5 board is split into small local shapes (like 2×2 blocks and 4-cell lines), each mapped to a score table (only a few hundred KB total).
-2. **Millions of self-play games**: Patterns that lead to high scores get rewarded; patterns that lead to early death get penalized. Over millions of games, the table becomes sharp board intuition.
+2. **Tens of millions of self-play games** (the first V2 wave alone ran 8M screening + 5M continuation games): patterns that lead to high scores get rewarded; patterns that lead to early death get penalized. Over time, the table becomes sharp board intuition.
 3. **Lookahead search**: On each turn, the AI simulates future random deals several moves ahead and picks the move with the best expected outcome.
 
 Because it is just fast C table lookups + search (compiled to WebAssembly), it runs smoothly right inside your browser with zero backend required.
