@@ -29,11 +29,23 @@
   let points = [[0, 0, ""]];
   let lastEvents = [], lastAnalysis = null;
 
-  function rngNext(st) {
-    st.rngState = (st.rngState + 0x6D2B79F5) | 0;
-    let t = Math.imul(st.rngState ^ (st.rngState >>> 15), 1 | st.rngState);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  function hashTurnSeed(seed, turn, attempt) {
+    // 计数器随机流：每手牌仅由 (seed, turn, attempt) 决定，重抽/孤岛不改变后续回合牌序
+    let h = (seed | 0) ^ 0x9e3779b9;
+    h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+    h = (h ^ ((turn | 0) + 0x7f4a7c15)) | 0;
+    h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+    h = (h ^ Math.imul(attempt | 0, 0x27d4eb2d)) | 0;
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+  function mulberry32(state) {
+    let s = state | 0;
+    return function () {
+      s = (s + 0x6D2B79F5) | 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
   }
   function hasAdjPair(g) {
     for (let i = 0; i < 25; i++) if (g[i] === 0) for (const n of NB[i]) if (n > i && g[n] === 0) return true;
@@ -46,30 +58,31 @@
   }
   function spawnPiece(st) {
     st.turnRerolls = st.turnRerolls || 0;
-    if (!hasAdjPair(st.grid)) return { kind: "single", num1: 1 + Math.floor(rngNext(st) * 6), num2: null, direction: 0 };
-    if (rngNext(st) < 2 / 3) {
-      const n1 = 1 + Math.floor(rngNext(st) * 6);
-      const rest = [1, 2, 3, 4, 5, 6].filter(v => v !== n1);
-      const n2 = rest[Math.floor(rngNext(st) * 5)];
-      return { kind: "double", num1: n1, num2: n2, direction: rngNext(st) < 0.5 ? 0 : 1 };
-    }
-    return { kind: "single", num1: 1 + Math.floor(rngNext(st) * 6), num2: null, direction: 0 };
+    const next = mulberry32(hashTurnSeed(st.seed, st.turn, st.turnRerolls));
+    const r = Math.floor(next() * 3);
+    const n1 = 1 + Math.floor(next() * 6);
+    const rest = [1, 2, 3, 4, 5, 6].filter(v => v !== n1);
+    const n2 = rest[Math.floor(next() * 5)];
+    const direction = next() < 0.5 ? 0 : 1;
+    if (!hasAdjPair(st.grid) || r === 0) return { kind: "single", num1: n1, num2: null, direction: 0 };
+    return { kind: "double", num1: n1, num2: n2, direction };
   }
   function cloneState(st) {
     return {
       grid: st.grid.slice(), tags: st.tags.slice(), tagCounter: st.tagCounter,
       score: st.score, turn: st.turn, turnRerolls: st.turnRerolls,
-      rerollsLeft: st.rerollsLeft, seed: st.seed, rngState: st.rngState,
+      initialRerolls: st.initialRerolls, rerollsLeft: st.rerollsLeft, seed: st.seed,
       piece: st.piece ? { ...st.piece } : null, gameOver: st.gameOver,
       stats: { ...st.stats },
     };
   }
   function newGame(seed, rerolls) {
-    const sd = (seed === null || seed === undefined || seed === "") ? (Date.now() % 100000000) : Number(seed);
+    const sd = (seed === null || seed === undefined || seed === "") ? (10000 + Math.floor(Math.random() * 90000)) : Number(seed);
+    const initR = (rerolls === undefined || rerolls === null) ? 3 : Number(rerolls);
     G = {
       grid: new Array(25).fill(0), tags: new Array(25).fill(0), tagCounter: 100,
-      score: 0, turn: 0, turnRerolls: 0, rerollsLeft: rerolls || 3,
-      seed: sd, rngState: (sd >>> 0) || 1, piece: null, gameOver: false,
+      score: 0, turn: 0, turnRerolls: 0, initialRerolls: initR, rerollsLeft: initR,
+      seed: sd, piece: null, gameOver: false,
       stats: { totalMerges: 0, starMerges: 0, maxTile: 0, totalCellsPlaced: 0 },
     };
     G.piece = spawnPiece(G);
@@ -284,26 +297,49 @@
     "S2_T4_V3_C2_g99_l75_2ply120k_best.bin",
   ];
   let v31Module = null, v31Ready = null;
+  function notifyV31(state, msg) {
+    if (typeof window.onV31Status === "function") {
+      try { window.onV31Status(state, msg || ""); } catch (e) {}
+    }
+  }
   async function ensureV31() {
     if (v31Module) return v31Module;
-    if (!v31Ready) v31Ready = (async () => {
-      if (typeof createModule !== "function") throw new Error("WASM 模块未加载");
-      const mod = await createModule({ locateFile: f => "wasm/" + f });
-      mod._td_init_tables();
-      for (let i = 0; i < V31_FILES.length; i++) {
-        const buf = new Uint8Array(await (await fetch("weights/" + V31_FILES[i])).arrayBuffer());
-        const ptr = mod._malloc(buf.byteLength);
-        mod.HEAPU8.set(buf, ptr);
-        const rc = mod._td_load_weights_from_memory(ptr, buf.byteLength, i);
-        mod._free(ptr);
-        if (rc !== 0) throw new Error("权重加载失败(rc=" + rc + "): " + V31_FILES[i]);
-      }
-      mod._td_set_ensemble_count(V31_FILES.length);
-      mod._td_set_blend_mode(0);
-      mod._td_set_prune_margins(45.0, 35.0);
-      v31Module = mod;
-      return mod;
-    })();
+    if (!v31Ready) {
+      notifyV31("loading", "正在加载 V3.1 权重…");
+      v31Ready = (async () => {
+        if (typeof createModule !== "function") throw new Error("WASM 模块未加载");
+        const [mod, ...bufs] = await Promise.all([
+          createModule({ locateFile: f => "wasm/" + f }),
+          ...V31_FILES.map(async name => {
+            const resp = await fetch("weights/" + name);
+            if (!resp.ok) throw new Error(`权重下载失败(HTTP ${resp.status}): ${name}`);
+            return new Uint8Array(await resp.arrayBuffer());
+          }),
+        ]);
+        mod._td_init_tables();
+        for (let i = 0; i < bufs.length; i++) {
+          const buf = bufs[i];
+          const ptr = mod._malloc(buf.byteLength);
+          try {
+            mod.HEAPU8.set(buf, ptr);
+            const rc = mod._td_load_weights_from_memory(ptr, buf.byteLength, i);
+            if (rc !== 0) throw new Error("权重加载失败(rc=" + rc + "): " + V31_FILES[i]);
+          } finally {
+            mod._free(ptr);
+          }
+        }
+        mod._td_set_ensemble_count(V31_FILES.length);
+        mod._td_set_blend_mode(0);
+        mod._td_set_prune_margins(45.0, 35.0);
+        v31Module = mod;
+        notifyV31("ready", "");
+        return mod;
+      })().catch(err => {
+        v31Ready = null;  // 失败后允许下次重试，不永久锁死
+        notifyV31("error", err && err.message ? err.message : "加载失败");
+        throw err;
+      });
+    }
     return v31Ready;
   }
   async function selectV31(searchMode) {
@@ -365,7 +401,7 @@
     return {
       ok: true,
       state: {
-        seed: G.seed, initial_rerolls: 3, turn: G.turn, turn_rerolls: G.turnRerolls,
+        seed: G.seed, initial_rerolls: G.initialRerolls ?? 3, turn: G.turn, turn_rerolls: G.turnRerolls,
         score: G.score, rerolls_left: G.rerollsLeft, game_over: G.gameOver,
         grid: grid2d(G.grid), current_piece: G.piece ? { kind: G.piece.kind, num1: G.piece.num1, num2: G.piece.num2, direction: G.piece.direction || 0 } : null,
         empty_count: emptyOf(G.grid), adjacent_empty_pairs: adjPairCount(G.grid),
@@ -422,7 +458,7 @@
     body = body || {};
     if (path === "/api/state") { if (!G) newGame(1001, 3); return publicState(); }
     if (path === "/api/new") {
-      newGame(body.seed === undefined ? null : body.seed, body.rerolls || 3);
+      newGame(body.seed === undefined ? null : body.seed, body.rerolls);
       return publicState();
     }
     if (!G) return { ok: false, error: "尚未开局" };
@@ -456,7 +492,7 @@
     if (path === "/api/undo") {
       if (snapshots.length) {
         G = snapshots.pop();
-        while (points.length > 1 && points[points.length - 1][0] >= G.turn) points.pop();
+        while (points.length > 1 && points[points.length - 1][0] > G.turn) points.pop();
         lastEvents = []; lastAnalysis = null;
       }
       return publicState();

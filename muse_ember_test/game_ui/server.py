@@ -528,7 +528,7 @@ class Handler(BaseHTTPRequestHandler):
                 snap = _session["snapshots"].pop()
                 _session["engine"] = UniteEngine.from_snapshot(snap)
                 pts = _session["points"]
-                while pts and pts[-1][0] >= _session["engine"].turn and len(pts) > 1:
+                while pts and pts[-1][0] > _session["engine"].turn and len(pts) > 1:
                     pts.pop()
                 _session["last_trace"] = "已撤销上一步。"
             self._send(_public_state())

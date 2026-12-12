@@ -55,27 +55,33 @@
   .statrows .r .k{color:#6e6e73;flex:none}
   .statrows .r b{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
   .statrows .r .danger{color:#d70015;font-weight:700}
+  .statrows .r .warn{color:#b7791f;font-weight:700}
   .health-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px;background:#86868b}
-  .detail-line{font-size:13px;color:#6e6e73;padding:5px 0;border-bottom:1px solid rgba(0,0,0,.08);font-variant-numeric:tabular-nums}
-  .piece-dock{margin-top:10px;display:flex;flex-direction:column;align-items:center;gap:3px}
-  .piece-dock .piece-hint{flex:none;text-align:center;min-height:19px}
+  .detail-line{font-size:12.5px;color:#6e6e73;padding:5px 0;border-bottom:1px solid rgba(0,0,0,.08);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .piece-dock{margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .piece-dock .piece-hint{flex:none;text-align:center;min-height:18px}
   .seedfoot{margin-top:auto;padding-top:10px;border-top:1px solid rgba(0,0,0,.08);font-size:13px;color:#86868b;font-variant-numeric:tabular-nums}
   .seedfoot b{color:#424245;font-weight:600}
   .raildemo{border-top:1px solid rgba(0,0,0,.08);padding-top:12px}
   .raildemo .seg{width:100%}
   .raildemo .seg button{padding:5px 4px;min-width:0}
   body:not(.manual) .piece-hint,body:not(.manual) .pt i{display:none}
-  .demo-settings{display:flex;align-items:center;gap:12px;margin-top:12px}
+  .demo-settings{display:flex;align-items:center;gap:12px;margin-top:10px}
   .demo-settings select{flex:1;min-width:0}
   .demo-settings .chk{margin-top:0;flex:none}
-  .charthead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .charthead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px}
+  .charthead .secttl{margin:0;white-space:nowrap}
+  .chart-actions{display:flex;align-items:center;gap:4px;flex:none}
+  .chart-actions button{padding:3px 8px;font-size:12px;white-space:nowrap}
+  #revExit{display:none;background:rgba(0,113,227,.10);color:#0071e3;border-color:rgba(0,113,227,.28);font-weight:600}
+  body.reviewing #revExit{display:inline-flex;align-items:center}
   .nextbox .k{font-size:13px;color:#6e6e73}
   .piece{display:flex;gap:6px;align-items:flex-start}
   .pt{display:inline-flex;flex-direction:column;align-items:center;gap:2px}
   .pt .tile{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;
     font-size:26px;font-weight:800;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.35);position:relative;overflow:hidden;
     box-shadow:inset 0 2px 3px rgba(255,255,255,.55),inset 0 -6px 0 rgba(0,0,0,.16),inset 0 -12px 14px rgba(0,0,0,.10),0 4px 9px rgba(60,50,20,.35)}
-  .pt i{font-style:normal;font-size:13px;color:#424245;font-weight:600}
+  .pt i{font-style:normal;font-size:11px;line-height:1.1;color:#6e6e73;font-weight:700}
   .piece-new .tile{animation:dropIn .38s ease}
   @keyframes dropIn{from{opacity:0;transform:translateY(-12px) scale(.8)}to{opacity:1;transform:none}}
   .piece-hint{font-size:13px;color:#86868b;flex:1;min-width:0;line-height:1.45}
@@ -148,7 +154,7 @@
   .confirm-bar button{padding:5px 12px;font-size:13px;white-space:nowrap;flex:none}
   #confirmText{flex:1;min-width:0;color:#424245}
   .go-overlay{position:absolute;inset:14px 16px;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;
-    background:rgba(255,255,255,.92);border-radius:20px}
+    background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-radius:20px;box-shadow:0 8px 28px rgba(30,32,48,.16)}
   .go-overlay.show{display:flex}
   .go-overlay h2{margin:0;font-size:22px}
   .go-overlay .final-score{font-size:52px;font-weight:800;color:#b7791f;line-height:1;font-variant-numeric:tabular-nums}
@@ -161,7 +167,7 @@
   .reroll-round svg{width:16px;height:16px}
   .reroll-round .rcount{font-size:13px;color:#6b4d00;font-variant-numeric:tabular-nums;font-weight:700}
   /* 中栏下方：播放条（手动时换成提示行） */
-  .below{width:512px;max-width:100%;margin-top:12px;padding-top:10px;border-top:1px solid rgba(0,0,0,.08)}
+  .below{width:512px;max-width:100%;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08)}
   .transport{display:flex;align-items:center;gap:6px}
   .transport button{flex:none;white-space:nowrap}
   .transport .seg{flex:none;background:rgba(0,0,0,.08);border-radius:11px;padding:3px;margin-left:auto}
@@ -182,27 +188,27 @@
   .analysis>*{flex:none}
   .analysis h2{font-size:20px;font-weight:700;margin:0;letter-spacing:-.01em}
   .analysis .sub{font-size:13px;color:#6e6e73;margin-top:3px}
-  .secttl{font-size:13px;font-weight:600;color:#424245;margin:18px 0 8px}
+  .secttl{font-size:13px;font-weight:600;color:#424245;margin:12px 0 6px}
   .event{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;white-space:nowrap;
-    padding:9px 12px;margin-bottom:6px;border-radius:11px;background:rgba(255,255,255,.55)}
+    padding:7px 12px;margin-bottom:5px;border-radius:11px;background:rgba(255,255,255,.55)}
   .event .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
   .event b{font-variant-numeric:tabular-nums}
-  .event .tag{font-size:13px;color:#6e6e73}
+  .event .tag{font-size:13px;font-weight:700;color:#424245;font-variant-numeric:tabular-nums}
   .event:hover{border-color:#0071e3}
   .event.cur{border-color:#0071e3;background:rgba(0,113,227,.08)}
   .reason{background:rgba(0,113,227,.07);border:1px solid rgba(0,113,227,.16);border-radius:12px;
-    padding:10px 14px;font-size:13px;line-height:1.5;margin-top:6px;color:#1d1d1f}
+    padding:8px 12px;font-size:13px;line-height:1.45;margin-top:6px;color:#1d1d1f}
   .reason .k{color:#6e6e73;margin-right:6px}
   body.playing .reason{display:none}
-  #outlookLine{margin-top:4px;color:#424245}
+  #outlookLine{margin-top:3px;color:#424245}
   #outlookLine b{color:#b7791f}
   #lastEventText{font-weight:600}
-  .chartmeta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#6e6e73;margin-top:16px;font-variant-numeric:tabular-nums}
+  .chartmeta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#6e6e73;margin-top:12px;font-variant-numeric:tabular-nums}
   .chartmeta b{color:#1d1d1f}
   .chartstage{position:relative;margin-top:4px}
-  canvas#chart{width:100%;height:64px;display:block;background:transparent;border:0}
-  .chart-scrub{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;padding:0}
-  #playhead{position:absolute;top:0;bottom:0;width:2px;background:#0071e3;pointer-events:none}
+  canvas#chart{width:100%;height:82px;display:block;background:transparent;border:0}
+  .chart-scrub{position:absolute;top:0;bottom:0;left:14px;width:calc(100% - 28px);height:100%;opacity:0;cursor:ew-resize;margin:0;padding:0}
+  #playhead{position:absolute;top:16px;bottom:14px;width:2px;background:#0071e3;pointer-events:none;display:none;border-radius:1px}
   body.manual .chartwrap,body.manual .events{display:none}
   /* 手动候选 */
   #candDetails{display:none}
@@ -257,6 +263,7 @@
     <button id="modeDemo" class="mode-btn">自动演示</button>
   </div>
   <span class="hint" title="纯浏览器静态版：数据只在本机浏览器，不上传服务器">静态版</span>
+  <span class="hint" id="v31Status" aria-live="polite" style="color:#0071e3"></span>
   <select id="seedMode" title="随机开局每次换新牌；固定种子可复现同一副牌">
     <option value="random" selected>随机开局</option>
     <option value="fixed">固定种子</option>
@@ -291,7 +298,7 @@
     </div>
     <div class="statrows">
       <div class="r"><span class="k">回合</span><b>第 <span id="turnNum">0</span> 回合</b></div>
-      <div class="r"><span class="k">空格</span><b class="danger danger-num" id="emptyNum">25</b></div>
+      <div class="r"><span class="k">空格</span><b class="danger-num" id="emptyNum">25</b></div>
       <div class="r"><span class="k">危险等级</span><b><i class="health-dot" id="healthDot"></i><span id="healthLevel">—</span></b></div>
       <div class="r"><span class="k">场上星星</span><b id="hStars">-</b></div>
       <div class="r"><span class="k">最大空地</span><b id="hSpace">-</b></div>
@@ -356,7 +363,7 @@
   <!-- 右栏：分析 -->
   <section class="card analysis" id="healthPanel">
     <h2><span class="ana-demo">回放分析</span><span class="ana-manual" style="display:none">落子决策</span></h2>
-    <div class="sub ana-demo">拖动下方走势图或点事件跳转 · 理由在暂停时显示</div>
+    <div class="sub ana-demo">拖动下方走势图或点事件跳转 · 解读在暂停时显示</div>
     <div class="sub ana-manual" style="display:none">点空格直接落子 · 候选仅供预览参考</div>
     <div class="demo-settings demo-only">
       <select id="policy" aria-label="策略版本"></select>
@@ -366,7 +373,7 @@
     <div class="events">
       <div class="secttl">关键时刻（点任意一条跳到该回合）</div>
       <div id="eventList"><div class="hint">走几步后这里会列出合并/星爆事件。</div></div>
-      <div class="reason"><span class="k">本步理由（暂停时显示）</span><span id="lastEventText"></span><div id="outlookLine">走一步后这里显示下一步展望。</div></div>
+      <div class="reason"><span class="k">局势解读（暂停时显示）</span><span id="lastEventText"></span><div id="outlookLine">走一步后这里显示当前盘面解读。</div></div>
     </div>
 
     <details id="candDetails" open>
@@ -387,13 +394,16 @@
 
     <div class="chartwrap">
       <div class="charthead">
-        <div class="secttl" style="margin-bottom:2px">得分走势（拖动跳转回合）</div>
-        <button id="revBack" class="secondary" title="回看5步前的局面（不改变对局）">−5 步</button>
+        <div class="secttl">得分走势</div>
+        <div class="chart-actions">
+          <button id="revExit" title="退出回看，返回当前最新局面">返回当前</button>
+          <button id="revBack" class="secondary" title="回看5步前的局面（不改变对局）">−5 步</button>
+        </div>
       </div>
       <div class="chartstage">
         <canvas id="chart" width="640" height="200"></canvas>
         <div id="playhead"></div>
-        <input type="range" id="chartScrub" class="chart-scrub" min="1" max="1" value="1" aria-label="拖动走势图跳转回合">
+        <input type="range" id="chartScrub" class="chart-scrub" min="0" max="0" value="0" aria-label="拖动走势图跳转回合">
       </div>
     </div>
     <!-- 批量跑分只在本地研究版提供，静态展示版不含 -->
@@ -403,7 +413,7 @@
 <script src="wasm/tdv31.js"></script>
 <script src="engine.js"></script>
 <script>
-let S = null, selected = null, autoTimer = null, animating = false;
+let S = null, selected = null, autoTimer = null, autoRunId = 0, animating = false;
 let dispGrid = null, dispGhosts = {}, dispHL = {}, dispScore = null, dispShake = false;
 let dispDanger = new Set(), pendingPair = null, hoverPair = null;
 let lastPieceKey = null, lastScore = 0;
@@ -411,10 +421,18 @@ let candToken = 0, hoverTimer = null, lastCandSig = null; const previewCache = {
 let mode = localStorage.getItem("uiMode") || "demo";
 const $ = id => document.getElementById(id);
 const COLS = "ABCDE";
+const fmtTile = v => v === 7 ? "★" : String(v);
+const tileCls = v => v === 7 ? "star" : "v" + v;
 const lab2xy = lab => [COLS.indexOf(lab[0]), Number(lab[1]) - 1];
 const xy2lab = (x,y) => COLS[x] + (y+1);
 const cloneGrid = g => g.map(r => r.slice());
 const wait = ms => new Promise(r => setTimeout(r, ms));
+window.onV31Status = (state, msg) => {
+  const el = $("v31Status"); if (!el) return;
+  el.textContent = state === "loading" ? (msg || "正在加载 AI 权重…")
+    : state === "error" ? `AI 加载失败：${msg || "请重试"}` : "";
+  el.style.color = state === "error" ? "#d70015" : "#0071e3";
+};
 
 // ---------- 音效（WebAudio 合成，首次点击时创建） ----------
 let AC = null, muted = false;
@@ -495,27 +513,34 @@ function render(keepTrace) {
   $("scoreNum").textContent = dispScore !== null ? dispScore : st.score;
   { const se = $("seedEcho"); if (se) se.textContent = st.seed ?? "—"; }
   $("turnNum").textContent = st.turn;
-  $("emptyNum").textContent = st.empty_count;
+  const dispEmpty = isStage ? grid.reduce((a, row) => a + row.filter(v => v === 0).length, 0) : st.empty_count;
+  $("emptyNum").textContent = dispEmpty;
+  $("emptyNum").classList.toggle("danger", dispEmpty <= 4);
+  $("emptyNum").classList.toggle("warn", dispEmpty > 4 && dispEmpty <= 7);
   $("rerollCount").textContent = `重抽 · 剩${st.rerolls_left}`;
   const stats = st.stats || {};
+  const maxTileStr = stats.max_tile_reached ? fmtTile(stats.max_tile_reached) : "0";
   $("detailLine").textContent =
-    `相邻空格对 ${st.adjacent_empty_pairs} · 星爆 ${stats.star_merges || 0} 次 · 最高块 ${stats.max_tile_reached || 0}`;
+    `相邻空格 ${st.adjacent_empty_pairs} · 星爆 ${stats.star_merges || 0} · 最高 ${maxTileStr}`;
   const pkey = piece ? `${st.turn}:${piece.kind}:${piece.num1}-${piece.num2}` : "over";
   const pieceNew = !isStage && pkey !== lastPieceKey;
   if (!isStage) lastPieceKey = pkey;
   if (pieceNew) { const hi = $("hoverInfo"); if (hi) hi.textContent = ""; }
   if (!piece) { $("piece").innerHTML = ""; $("pieceHint").textContent = "游戏结束 — 点「开新局」再来"; }
   else {
-    const tile = n => `<span class="pt"><span class="tile ${n===7 ? "star" : "v"+n}">${n===7 ? "★" : n}</span></span>`;
+    const tile = (n, idx = "") =>
+      `<span class="pt"><span class="tile ${tileCls(n)}">${fmtTile(n)}</span>${idx ? `<i>${idx}</i>` : ""}</span>`;
     $("piece").innerHTML = piece.kind === "single"
       ? tile(piece.num1)
-      : tile(piece.num1) + tile(piece.num2);
+      : tile(piece.num1, "①") + tile(piece.num2, "②");
     $("piece").classList.toggle("piece-new", pieceNew);
     $("pieceHint").textContent = pendingPair ? "确认后放下"
       : selected ? "再点金框空格"
       : mode === "demo" ? ""
       : piece.kind === "single" ? "点空格放下" : "";
   }
+  const mh = $("manualHint");
+  if (mh) mh.textContent = st.game_over ? "本局已结束" : (selected ? "再点相邻金框空格" : "点空格直接落子");
   const legal = legalCells(), compat = compatCells();
   const pvSrc = pendingPair || hoverPair;
   let html = "<tr><th></th>" + COLS.split("").map(c => `<th>${c}</th>`).join("") + "</tr>";
@@ -528,18 +553,15 @@ function render(keepTrace) {
                : pvSrc && piece && lab === pvSrc[1] ? piece.num2 : null;
       const v = ghost !== undefined ? ghost : (pv !== null ? pv : grid[y][x]);
       let cls = "cell";
-      if (ghost !== undefined) cls += " " + (ghost === 7 ? "star" : "v" + ghost) + " ghost" + (dispShake ? " boom" : "");
-      else if (v === 0) cls += " empty"; else if (v === 7) cls += " star"; else cls += " v" + v;
+      if (ghost !== undefined) cls += " " + tileCls(ghost) + " ghost" + (dispShake ? " boom" : "");
+      else if (v === 0) cls += " empty"; else cls += " " + tileCls(v);
       if (dispHL[lab]) cls += " " + dispHL[lab];
       if (pv !== null) cls += " preview";
       if (dispDanger.has(lab)) cls += " danger";
       if (ghost === undefined && pv === null && legal.has(lab)) cls += " legal";
       if (compat.has(lab)) cls += " compat";
       if (selected === lab) cls += " selected";
-      const ttl = selected === lab ? "已选第一个格（角标1）"
-                : compat.has(lab) ? "可放第二个数字（细金虚线）"
-                : pv !== null ? "预览落点（白虚线）" : "";
-      html += `<td class="${cls}" data-cell="${lab}">${v === 0 ? "" : (v === 7 ? "★" : v)}</td>`;
+      html += `<td class="${cls}" data-cell="${lab}">${v === 0 ? "" : fmtTile(v)}</td>`;
     }
     html += "</tr>";
   }
@@ -581,7 +603,7 @@ function render(keepTrace) {
   if (!isStage && st.game_over) {
     $("finalScore").textContent = st.score;
     $("finalStats").textContent =
-      `第 ${st.turn} 回合 · 星爆 ${stats.star_merges || 0} 次 · 最高块 ${stats.max_tile_reached || 0} · 合并 ${stats.total_merges || 0} 次`;
+      `第 ${st.turn} 回合 · 星爆 ${stats.star_merges || 0} 次 · 最高块 ${maxTileStr} · 合并 ${stats.total_merges || 0} 次`;
     go.classList.add("show");
   } else if (!isStage) {
     go.classList.remove("show");
@@ -592,19 +614,15 @@ function render(keepTrace) {
 
 function renderHealth() {
   if (dispGrid) return;
-  const an = S.analysis, oc = an && an.outlook;
+  const an = S.analysis;
   const el = $("outlookLine");
-  if (el) {
-    if (!oc) el.textContent = (an && an.reroll) ? "刚才重抽了一次。" : "走一步后这里显示下一步展望。";
-    // 有展望数据时不在这里放概率数字（易误导），确定性说明在下面 cov 算完后覆写
-  }
   // 上一步大事件一句话
   const le = $("lastEventText");
   if (le) {
     let cap = "";
     for (const ev of (S.events || [])) {
       if (ev.type === "explosion") cap = `星爆 +${ev.score_delta} 分`;
-      else if (ev.type === "merge") cap = `合并 ${ev.source_num}→${ev.new_num} +${ev.score_delta} 分`;
+      else if (ev.type === "merge") cap = `合并 ${fmtTile(ev.source_num)}→${fmtTile(ev.new_num)} +${ev.score_delta} 分`;
       else if (ev.type === "reroll") cap = "重抽了一次";
     }
     le.textContent = cap;
@@ -642,9 +660,14 @@ function renderHealth() {
       if (nx < 5 && ny < 5 && g[ny][nx] === v && (hasEmptyNb(x, y) || hasEmptyNb(nx, ny))) cov.add(v);
     }
   }
-  if (el) el.textContent = cov.size
-    ? `已有 ${[...cov].sort().join("、")} 贴成团且旁边留了空位，再来同数就能凑满 3 个合并。`
-    : "暂时没有贴成团的同数，优先把相同数字放相邻。";
+  const covList = [...cov].sort((a, b) => a - b).map(fmtTile).join("、");
+  if (el) {
+    if (an && an.reroll) el.textContent = "刚才重抽了一次，换掉当前手牌。";
+    else if (S.state.turn === 0) el.textContent = "走一步后这里显示当前盘面解读。";
+    else el.textContent = cov.size
+      ? `已有 ${covList} 贴成团且旁边留了空位，再来同数就能凑满 3 个合并。`
+      : "暂时没有贴成团的同数，优先把相同数字放相邻。";
+  }
   const stars = [];
   for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) if (g[y][x] === 7) stars.push([x, y]);
   let starText = stars.length === 0 ? "暂无" : stars.length + " 颗";
@@ -659,7 +682,7 @@ function renderHealth() {
               : (empty <= 7 || largest <= 2 || singles >= 3) ? ["吃紧", "#ffb84d"] : ["宽松", "#7fc93f"];
   $("healthDot").style.background = level[1];
   $("healthLevel").textContent = level[0] + "（空格 " + empty + "）";
-  $("hCoverage").textContent = cov.size ? [...cov].sort().join("、") : "暂无";
+  $("hCoverage").textContent = cov.size ? covList : "暂无";
   $("hStars").textContent = starText;
   $("hSpace").textContent = empty === 0 ? "无空格" : largest + " 格连片";
 }
@@ -928,10 +951,10 @@ async function refreshCandidates() {
       btn.onmouseenter = () => {
         cells.forEach((lab, i) => {
           const el = document.querySelector(`[data-cell="${lab}"]`);
-          if (el) { el.classList.add("preview", "v" + nums[i]); el.textContent = nums[i]; }
+          if (el) { el.classList.add("preview", tileCls(nums[i])); el.textContent = fmtTile(nums[i]); }
         });
         const cd = $("candDetail");
-        if (cd) cd.textContent = `${actLab}：预计 ${c.delta>0 ? "+"+c.delta+" 分" : "不加分"}${c.blasts ? " · 会炸星" : ""}`;
+        if (cd) cd.textContent = `${fmtAct2(c.action)}：预计 ${c.delta>0 ? "+"+c.delta+" 分" : "不加分"}${c.blasts ? " · 会炸星" : ""}`;
         fetchHoverInfo(c.action);
       };
       btn.onmouseleave = () => {
@@ -971,9 +994,9 @@ function cleanBoardPreview() {
   document.querySelectorAll("td.cell.preview").forEach(el => {
     const [x, y] = lab2xy(el.dataset.cell), rv = S.state.grid[y][x];
     el.classList.remove("preview");
-    [...el.classList].filter(c => /^v\d$/.test(c)).forEach(c => el.classList.remove(c));
-    if (rv === 7) el.classList.add("star"); else if (rv !== 0) el.classList.add("v" + rv);
-    el.textContent = rv === 0 ? "" : (rv === 7 ? "★" : rv);
+    [...el.classList].filter(c => /^(v\d|star)$/.test(c)).forEach(c => el.classList.remove(c));
+    if (rv !== 0) el.classList.add(tileCls(rv));
+    el.textContent = rv === 0 ? "" : fmtTile(rv);
   });
 }
 function applyImpact(pv) {
@@ -983,7 +1006,12 @@ function applyImpact(pv) {
     if (!el) return;
     const rec = {el, added: addCls.slice(), removed: [], text: el.textContent};
     addCls.forEach(c => el.classList.add(c));
-    if (swapCls) { el.classList.remove(swapCls[0]); el.classList.add(swapCls[1]); rec.removed.push(swapCls[0]); }
+    if (swapCls) {
+      el.classList.remove(swapCls[0]);
+      el.classList.add(swapCls[1]);
+      rec.removed.push(swapCls[0]);
+      rec.added.push(swapCls[1]);
+    }
     if (newText !== null && newText !== undefined) el.textContent = newText;
     impactTouched.push(rec);
   };
@@ -997,8 +1025,8 @@ function applyImpact(pv) {
       if (tel) {
         const [tx, ty] = lab2xy(ev.target);
         const oldV = S.state.grid[ty][tx];
-        const swap = oldV && oldV !== ev.new_num ? ["v" + oldV, "v" + ev.new_num] : null;
-        touch(tel, ["impact-up"], ev.new_num === 7 ? "★" : ev.new_num, swap);
+        const swap = oldV && oldV !== ev.new_num ? [tileCls(oldV), tileCls(ev.new_num)] : null;
+        touch(tel, ["impact-up"], fmtTile(ev.new_num), swap);
       }
     } else if (ev.type === "explosion") {
       const labs = new Set([...(ev.star_cells || []), ...(ev.blast_cleared || []).map(b => b.cell)]);
@@ -1035,10 +1063,10 @@ function fetchHoverInfo(actionStr) {
     const merges = evs.filter(e => e.type === "merge");
     const booms = evs.filter(e => e.type === "explosion");
     let t = `${fmtAct2(actionStr)}：${pv.score_delta>0 ? "+"+pv.score_delta+" 分" : "不加分"}`;
-    merges.forEach(m => { t += ` · 合并 ${m.source_num}→${m.new_num}`; });
+    merges.forEach(m => { t += ` · 合并 ${fmtTile(m.source_num)}→${fmtTile(m.new_num)}`; });
     booms.forEach(x => { t += ` · 星爆清${x.blast_cleared_count}格`; });
     // 只说确定的落子结果（得多少分、合并/星爆什么），不再堆变化数字和概率
-    el.innerHTML = t;
+    el.textContent = t;
   };
   if (previewCache[key]) { show(previewCache[key]); return; }
   clearTimeout(hoverTimer);
@@ -1055,13 +1083,13 @@ function drawChart() {
   const W = cv.width, H = cv.height;
   ctx.clearRect(0,0,W,H);
   const pts = S.points || [];
-  ctx.fillStyle = "#6e6e73"; ctx.font = `${15*dpr}px sans-serif`;
-  if (pts.length < 2) { ctx.fillText("走几步后显示得分曲线", 14, H/2 + 5*dpr); return; }
+  ctx.fillStyle = "#6e6e73"; ctx.font = `${12*dpr}px sans-serif`;
+  if (pts.length < 2) { ctx.fillText("走几步后显示得分曲线", 14*dpr, H/2 + 4*dpr); return; }
   const deltas = pts.map((p,i) => i === 0 ? 0 : p[1] - pts[i-1][1]);
   const maxD = Math.max(...deltas, 1);
   const maxS = Math.max(...pts.map(p=>p[1]), 1);
   const maxT = Math.max(...pts.map(p=>p[0]), 1);
-  const padL = 14*dpr, padR = 14*dpr, padT = 34*dpr, padB = 20*dpr;
+  const padL = 14*dpr, padR = 14*dpr, padT = 18*dpr, padB = 16*dpr;
   const cw = W - padL - padR, ch = H - padT - padB;
   const xOf = t => padL + cw * t / maxT;
   const yOf = sc => padT + ch * (1 - sc / maxS);
@@ -1080,19 +1108,19 @@ function drawChart() {
   });
   const bw = Math.max(3*dpr, cw / Math.max(1, Math.ceil(maxT / bucket)));
   bins.forEach(b => {
-    const bh = (ch * 0.42) * b.d / maxD;
-    ctx.fillStyle = b.blast ? "rgba(255,84,112,0.85)" : b.merge ? "rgba(255,211,77,0.55)" : "rgba(77,163,255,0.4)";
+    const bh = (ch * 0.48) * b.d / maxD;
+    ctx.fillStyle = b.blast ? "rgba(255,84,112,0.85)" : b.merge ? "rgba(255,211,77,0.65)" : "rgba(77,163,255,0.4)";
     ctx.fillRect(xOf(b.t0) - bw/2, padT + ch - bh, Math.max(2*dpr, bw-1*dpr), bh);
   });
   // X 轴回合刻度（每约 1/4 一个）
-  ctx.fillStyle = "#6e6e73"; ctx.font = `${15*dpr}px sans-serif`;
+  ctx.fillStyle = "#6e6e73"; ctx.font = `${11*dpr}px sans-serif`;
   ctx.textAlign = "left";
   for (let q = 0; q <= 3; q++) {
     const t = Math.round(maxT * q / 4);
-    ctx.fillText(`${t}`, xOf(t), H - 4*dpr);
+    ctx.fillText(`${t}`, xOf(t), H - 3*dpr);
   }
   ctx.textAlign = "right";
-  ctx.fillText(`${maxT} 回合`, W - padR, H - 4*dpr);
+  ctx.fillText(`${maxT} 回合`, W - padR, H - 3*dpr);
   ctx.textAlign = "left";
 
   // 累计总分折线
@@ -1109,22 +1137,22 @@ function drawChart() {
   pts.forEach(([t, sc, k]) => {
     if (k && k.includes("B")) {
       ctx.beginPath();
-      ctx.arc(xOf(t), yOf(sc), 3.5*dpr, 0, Math.PI * 2);
+      ctx.arc(xOf(t), yOf(sc), 3.2*dpr, 0, Math.PI * 2);
       ctx.fillStyle = "#ff5470";
       ctx.fill();
     }
   });
 
   const curS = pts[pts.length - 1][1];
-  ctx.fillStyle = "#1d1d1f"; ctx.font = `${16*dpr}px sans-serif`;
-  ctx.fillText(`总分 ${curS} · 星爆 ${blastCnt} · 最高 +${maxD}`, 14*dpr, 22*dpr);
+  ctx.fillStyle = "#1d1d1f"; ctx.font = `${11.5*dpr}px sans-serif`;
+  ctx.fillText(`总分 ${curS} · 星爆 ${blastCnt} · 最高 +${maxD}`, 14*dpr, 12*dpr);
 }
 
 function fillPolicies() {
   const names = S.policies || {};
   $("policy").innerHTML = Object.entries(names).map(([k,v]) => `<option value="${k}">${v}</option>`).join("");
   const bpEl = $("batchPolicy"); if (bpEl) bpEl.innerHTML = (S.batch_policies || []).map(k => `<option value="${k}">${names[k] || k}</option>`).join("");
-  $("policy").value = names.v31_m2 ? "v31_m2" : (Object.keys(names)[0] || "");
+  $("policy").value = names.v31_m2 ? "v31_m2" : (names.v31 ? "v31" : (Object.keys(names)[0] || ""));
 }
 
 function setMode(m) {
@@ -1154,8 +1182,9 @@ document.addEventListener("click", ev => {
 });
 
 async function startNew(seedVal) {
-  stopAuto(); selected = null; pendingPair = null; hoverPair = null; lastPieceKey = null; lastScore = 0;
-  snapshots = {}; eventByTurn = {}; reviewing = false; reviewTurn = null; liveS = null; maxTurnSeen = 0; buildEventList();
+  stopAuto(); selected = null; pendingPair = null; hoverPair = null; lastPieceKey = null; lastScore = 0; lastCandSig = null;
+  snapshots = {}; eventByTurn = {}; reviewing = false; reviewTurn = null; liveS = null; maxTurnSeen = 0;
+  document.body.classList.remove("reviewing"); buildEventList();
   $("confirmBar").style.display = "none";
   S = await api("/api/new", {seed: seedVal});
   if (S && S.state && S.state.seed != null) $("seed").value = S.state.seed;
@@ -1169,7 +1198,7 @@ $("seedMode").onchange = () => {
 $("newBtn").onclick = async () => {
   let seed;
   if ($("seedMode").value === "random") {
-    seed = 10000 + Math.floor(Math.random() * 89999);
+    seed = 10000 + Math.floor(Math.random() * 90000);
     $("seed").value = seed;
   } else {
     seed = $("seed").value === "" ? null : Number($("seed").value);
@@ -1182,24 +1211,39 @@ $("againSameBtn").onclick = async () => {
   await startNew(seed);
 };
 $("againNewBtn").onclick = async () => {
-  const seed = 10000 + Math.floor(Math.random() * 89999);
+  const seed = 10000 + Math.floor(Math.random() * 90000);
   $("seed").value = seed;
   await startNew(seed);
 };
-$("undoBtn").onclick = async () => { selected = null; pendingPair = null; hoverPair = null; S = await api("/api/undo", {}); lastPieceKey = null; render(false); refreshCandidates(); };
+$("undoBtn").onclick = async () => {
+  if (reviewing) exitReview();
+  stopAuto();
+  selected = null; pendingPair = null; hoverPair = null;
+  S = await api("/api/undo", {});
+  lastPieceKey = null; lastCandSig = null;
+  lastScore = S && S.state ? S.state.score : 0;
+  render(false);
+  refreshCandidates();
+};
 $("rerollBtn").onclick = async () => { selected = null; pendingPair = null; try { await doRequest(() => api("/api/action", {action: "reroll"})); } catch(e) { $("status").textContent = e.message; { const hi = $("hoverInfo"); if (hi) hi.textContent = e.message; } sfxError(); } };
 $("stepBtn").onclick = async () => { try { await doRequest(() => api("/api/step", {policy: $("policy").value})); } catch(e) { $("status").textContent = e.message; { const hi = $("hoverInfo"); if (hi) hi.textContent = e.message; } sfxError(); } };
 
-function stopAuto() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; $("autoBtn").textContent = "连续走"; } document.body.classList.remove("playing"); }
-$("autoBtn").onclick = () => {
-  if (reviewing) exitReview();
-  if (autoTimer) { stopAuto(); return; }
-  $("autoBtn").textContent = "暂停";
-  document.body.classList.add("playing");
+function stopAuto() {
+  autoRunId++;
+  if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+  $("autoBtn").textContent = "连续走";
+  document.body.classList.remove("playing");
+}
+function runAutoLoop(runId) {
+  const stepDelay = () => Math.max(80, 1000 / Number($("speed").value || 3));
   const tick = async () => {
-    if (animating) return;
+    autoTimer = null;
+    if (runId !== autoRunId) return;
+    if (animating) { autoTimer = setTimeout(tick, 100); return; }
+    const t0 = performance.now();
     try {
-      S = await api("/api/step", {policy: $("policy").value});
+      const nextS = await api("/api/step", {policy: $("policy").value});
+      S = nextS;
       (S.events || []).forEach(ev => {
         if (ev.type === "merge") sfxMerge(0);
         else if (ev.type === "explosion") sfxBoom();
@@ -1208,11 +1252,26 @@ $("autoBtn").onclick = () => {
         || (S.events || []).filter(ev => ev.type === "merge").length >= 2;
       render(true);
       lastScore = S.state.score;
-      if (bigEv && $("pauseOnEvent").checked) { stopAuto(); $("status").textContent = "已暂停（大事件）— 点「连续走」继续"; }
-      if (!S.state || S.state.game_over) stopAuto();
-    } catch(e) { stopAuto(); $("status").textContent = e.message; { const hi = $("hoverInfo"); if (hi) hi.textContent = e.message; } }
+      if (runId !== autoRunId) return;
+      if (bigEv && $("pauseOnEvent").checked) { stopAuto(); $("status").textContent = "已暂停（大事件）— 点「连续走」继续"; return; }
+      if (!S.state || S.state.game_over) { stopAuto(); return; }
+      const waitMs = Math.max(16, stepDelay() - (performance.now() - t0));
+      autoTimer = setTimeout(tick, waitMs);
+    } catch(e) {
+      if (runId === autoRunId) stopAuto();
+      $("status").textContent = e.message;
+      { const hi = $("hoverInfo"); if (hi) hi.textContent = e.message; }
+    }
   };
-  autoTimer = setInterval(tick, Math.max(80, 1000 / Number($("speed").value || 3)));
+  tick();
+}
+$("autoBtn").onclick = () => {
+  if (reviewing) exitReview();
+  if (document.body.classList.contains("playing")) { stopAuto(); return; }
+  const runId = ++autoRunId;
+  $("autoBtn").textContent = "暂停";
+  document.body.classList.add("playing");
+  runAutoLoop(runId);
 };
 
 $("nextEventBtn").onclick = async () => {
@@ -1296,7 +1355,8 @@ function captureSnapshot() {
   // 撤销等回退后清掉未来快照
   Object.keys(snapshots).forEach(k => { if (+k > t) delete snapshots[k]; });
   Object.keys(eventByTurn).forEach(k => { if (+k > t) delete eventByTurn[k]; });
-  snapshots[t] = structuredClone(S);
+  const { points: _pts, legal: _leg, policies: _pol, batch_policies: _bp, observation: _obs, ...slim } = S;
+  snapshots[t] = structuredClone(slim);
   // 服务端 points 里有每回合的得分与事件标志：据此补全本会话开始前的事件（打开中途对局时清单不空）
   (S.points || []).forEach((p, i) => {
     if (i === 0 || eventByTurn[p[0]] || p[0] === t) return;
@@ -1305,20 +1365,22 @@ function captureSnapshot() {
       eventByTurn[p[0]] = [{type: p[2].includes("B") ? "explosion" : "merge", score_delta: gain}];
     }
   });
-  (S.events || []).forEach(ev => {
-    if (ev.type !== "merge" && ev.type !== "explosion") return;
-    (eventByTurn[t] = eventByTurn[t] || []).push(ev);
-  });
-  maxTurnSeen = Math.max(maxTurnSeen, t);
-  const sc = $("chartScrub"); if (sc) { sc.max = Math.max(1, maxTurnSeen); }
+  // 按回合覆写而非累加，防止多次 render() 重复 push 导致分数翻倍
+  const curEvs = (S.events || []).filter(ev => ev.type === "merge" || ev.type === "explosion");
+  if (curEvs.length) eventByTurn[t] = curEvs;
+  maxTurnSeen = Math.max(0, t);
+  const sc = $("chartScrub");
+  if (sc) { sc.min = 0; sc.max = maxTurnSeen; sc.value = t; }
   $("curTurn").textContent = t; $("maxTurnEcho").textContent = maxTurnSeen;
   updatePlayhead(t);
   buildEventList();
 }
 function updatePlayhead(t) {
   const ph = $("playhead"); if (!ph) return;
-  const pct = maxTurnSeen > 1 ? ((t - 1) / (maxTurnSeen - 1)) * 100 : 100;
-  ph.style.left = `calc(${pct.toFixed(2)}% - 1px)`;
+  if (maxTurnSeen <= 0) { ph.style.display = "none"; return; }
+  ph.style.display = "block";
+  const frac = Math.max(0, Math.min(1, t / maxTurnSeen));
+  ph.style.left = `calc(14px + (100% - 28px) * ${frac.toFixed(6)} - 1px)`;
 }
 function buildEventList() {
   const box = $("eventList"); if (!box) return;
@@ -1332,7 +1394,7 @@ function buildEventList() {
   recs.forEach(r => {
     const b = document.createElement("button");
     b.className = "event" + (reviewing && reviewTurn === r.turn ? " cur" : "");
-    b.innerHTML = `<span><span class="dot" style="background:${r.type === "星爆" ? "#e5484d" : "#ca8a04"}"></span><b>第 ${r.turn} 回合</b> · ${r.type} +${r.gain}</span><span class="tag">${r.type}</span>`;
+    b.innerHTML = `<span><span class="dot" style="background:${r.type === "星爆" ? "#e5484d" : "#ca8a04"}"></span><b>第 ${r.turn} 回合</b> · ${r.type}</span><span class="tag">+${r.gain}</span>`;
     b.onclick = () => enterReview(r.turn);
     box.appendChild(b);
   });
@@ -1341,9 +1403,16 @@ function enterReview(t) {
   if (!snapshots[t] || animating) return;
   stopAuto();
   if (!reviewing) liveS = S;
+  if (liveS && liveS.state && t === liveS.state.turn) { exitReview(); return; }
   reviewing = true; reviewTurn = t;
+  document.body.classList.add("reviewing");
+  const rb = $("revExit"); if (rb) rb.textContent = `第 ${t} 回合 · 返回当前`;
   const snap = structuredClone(snapshots[t]);
-  if (liveS && liveS.points) snap.points = liveS.points;
+  if (liveS) {
+    if (liveS.points) snap.points = liveS.points;
+    if (liveS.policies) snap.policies = liveS.policies;
+    snap.legal = [];
+  }
   S = snap;
   render(false);
   const sc = $("chartScrub"); if (sc) sc.value = t;
@@ -1354,15 +1423,17 @@ function enterReview(t) {
 function exitReview() {
   if (!reviewing) return;
   reviewing = false; reviewTurn = null;
+  document.body.classList.remove("reviewing");
   if (liveS) S = liveS;
   liveS = null;
   render(false);
   buildEventList();
 }
 $("chartScrub").addEventListener("input", ev => enterReview(+ev.target.value));
+$("revExit").onclick = () => exitReview();
 $("revBack").onclick = () => {
-  const cur = reviewing ? reviewTurn : (S && S.state ? S.state.turn : 1);
-  enterReview(Math.max(1, cur - 5));
+  const cur = reviewing ? reviewTurn : (S && S.state ? S.state.turn : 0);
+  enterReview(Math.max(0, cur - 5));
 };
 
 document.querySelectorAll("#speedSeg button").forEach(b => {
@@ -1370,7 +1441,11 @@ document.querySelectorAll("#speedSeg button").forEach(b => {
     document.querySelectorAll("#speedSeg button").forEach(x => x.classList.remove("on"));
     b.classList.add("on");
     $("speed").value = b.dataset.speedval;
-    if (autoTimer) { stopAuto(); $("autoBtn").click(); }
+    if (document.body.classList.contains("playing") && autoTimer) {
+      clearTimeout(autoTimer);
+      autoTimer = null;
+      runAutoLoop(autoRunId);
+    }
   };
 });
 // 整屏定格缩放：1224×572 设计稿等比适配任意窗口，永不滚动
