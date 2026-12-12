@@ -270,10 +270,58 @@
   function emptyOf(g) { let c = 0; for (const v of g) if (!v) c++; return c; }
 
   const POLICIES = {
+    v31: "自对弈 AI · V3.1 流畅版（推荐）",
+    v31deep: "自对弈 AI · V3.1 深算版",
     heuristic: "手工规则（局势健康打分）",
     greedy: "贪心规则（只看眼前分）",
     random: "纯随机（下限对照）",
   };
+  // ---- V3.1 WASM 接入（td_v31.c 编译产物，权重运行时加载，换权重只换文件）----
+  const V31_FILES = [
+    "S2_T1_V3_A2_g99_l70_2ply120k_final.bin",
+    "S2_T2_V3_B2_g995_l70_2ply120k_best.bin",
+    "S2_T3_V3_C1_g99_l75_2ply120k_final.bin",
+    "S2_T4_V3_C2_g99_l75_2ply120k_best.bin",
+  ];
+  let v31Module = null, v31Ready = null;
+  async function ensureV31() {
+    if (v31Module) return v31Module;
+    if (!v31Ready) v31Ready = (async () => {
+      if (typeof createModule !== "function") throw new Error("WASM 模块未加载");
+      const mod = await createModule({ locateFile: f => "wasm/" + f });
+      mod._td_init_tables();
+      for (let i = 0; i < V31_FILES.length; i++) {
+        const buf = new Uint8Array(await (await fetch("weights/" + V31_FILES[i])).arrayBuffer());
+        const ptr = mod._malloc(buf.byteLength);
+        mod.HEAPU8.set(buf, ptr);
+        const rc = mod._td_load_weights_from_memory(ptr, buf.byteLength, i);
+        mod._free(ptr);
+        if (rc !== 0) throw new Error("权重加载失败(rc=" + rc + "): " + V31_FILES[i]);
+      }
+      mod._td_set_ensemble_count(V31_FILES.length);
+      mod._td_set_blend_mode(0);
+      mod._td_set_prune_margins(45.0, 35.0);
+      v31Module = mod;
+      return mod;
+    })();
+    return v31Ready;
+  }
+  async function selectV31(searchMode) {
+    const mod = await ensureV31();
+    const gp = mod._malloc(25), tp = mod._malloc(100), o1 = mod._malloc(4), o2 = mod._malloc(4);
+    try {
+      mod.HEAP8.set(G.grid, gp);
+      mod.HEAP32.set(G.tags, tp >> 2);  // TypedArray.set 偏移按元素计，字节指针要右移两位
+      const pc = G.piece;
+      const res = mod._td_select_action_v31(gp, tp, G.tagCounter + 1, emptyOf(G.grid),
+        pc.kind === "double" ? 1 : 0, pc.num1, pc.num2 || 0, G.rerollsLeft,
+        searchMode, 0.992, 50.0, 80.0, 120.0, 9, o1, o2);
+      if (res === 2) return { kind: "reroll" };
+      const i1 = mod.HEAP32[o1 >> 2], i2 = mod.HEAP32[o2 >> 2];
+      if (res === 0 || pc.kind === "single") return { kind: "single", first: i1 };
+      return { kind: "pair", first: i1, second: i2 };
+    } finally { mod._free(gp); mod._free(tp); mod._free(o1); mod._free(o2); }
+  }
   function simOf(act) {
     const pls = orderedPlacements(act);
     return applyPlacement(G, pls);
@@ -349,9 +397,9 @@
     return out.map(({ _key, ...rest }) => rest);
   }
 
-  window.localApi = function (path, body) {
+  window.localApi = async function (path, body) {
     body = body || {};
-    if (path === "/api/state") return publicState();
+    if (path === "/api/state") { if (!G) newGame(1001, 3); return publicState(); }
     if (path === "/api/new") {
       newGame(body.seed === undefined ? null : body.seed, body.rerolls || 3);
       return publicState();
@@ -362,15 +410,26 @@
       const r = doAction(act);
       return r.ok ? publicState() : { ok: false, error: r.error };
     }
+    async function pick(key) {
+      let sel = null;
+      try {
+        if (key === "v31") sel = await selectV31(2);
+        else if (key === "v31deep") sel = await selectV31(4);
+        else sel = selectPolicy(key in POLICIES ? key : "heuristic");
+      } catch (e) { return { error: "V3.1 加载失败: " + e.message }; }
+      if (sel && validate(sel)) sel = selectPolicy("heuristic");  // 兜底：非法动作换手工规则
+      return sel;
+    }
     if (path === "/api/step") {
-      const sel = selectPolicy(body.policy in POLICIES ? body.policy : "heuristic");
+      const sel = await pick(body.policy);
+      if (sel && sel.error) return { ok: false, error: sel.error };
       if (!sel) return { ok: false, error: "无合法动作" };
       const r = doAction(sel);
       return r.ok ? publicState() : { ok: false, error: r.error };
     }
     if (path === "/api/autoplay") {
       const n = Math.min(Number(body.steps || 20), 500);
-      for (let i = 0; i < n && !G.gameOver; i++) { const sel = selectPolicy(body.policy in POLICIES ? body.policy : "heuristic"); if (!sel || !doAction(sel).ok) break; }
+      for (let i = 0; i < n && !G.gameOver; i++) { const sel = await pick(body.policy); if (!sel || sel.error || !doAction(sel).ok) break; }
       return publicState();
     }
     if (path === "/api/undo") {

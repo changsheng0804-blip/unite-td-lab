@@ -360,6 +360,7 @@
   </div>
 </main>
 
+<script src="wasm/tdv31.js"></script>
 <script src="engine.js"></script>
 <script>
 let S = null, selected = null, autoTimer = null, animating = false;
@@ -422,7 +423,7 @@ const sfxWarn = () => { tone(180, .32, "sawtooth", .08, 340); };
 const sfxError = () => tone(140, .16, "square", .08);
 
 async function api(path, body) {
-  const d = window.localApi(path, body);  // 静态版：本地引擎（engine.js）代替服务端
+  const d = await window.localApi(path, body);  // 静态版：本地引擎（engine.js）代替服务端
   if (!d.ok) throw new Error(d.error || "出错");
   return d;
 }
