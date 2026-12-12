@@ -17,6 +17,11 @@
 [English](game/MECHANICS.md) ·
 游戏的独立介绍：[`game/README.zh-CN.md`](game/README.zh-CN.md)
 
+**直接在浏览器里玩**（不用安装）：可视化测试台的静态版已经发布在
+<https://changsheng0804-blip.github.io/unite-td-lab/> —— 手动下棋、候选比较，
+还有 V3.1 冠军 AI 的自动演示（同一个 C 内核编译成 WebAssembly 在浏览器里跑；
+批量评测仍在本地 Python 版里，见 [`muse_ember_test/game_ui/`](muse_ember_test/game_ui/README.md)）。
+
 **自己在终端里玩**（不用编译任何东西）：
 
 ```sh
@@ -85,7 +90,7 @@ Linux 用 `-O3` 也能编（见 `scripts/build.sh`）。
 | `game/` | **第一部分：** 游戏独立介绍 + 完整规则（双语） |
 | `engine/`、`benchmark.py`、`play_cli.py`、`endgame_extractor.py`、`datasets/`、`tests/`、`tools/` | 模拟器、基线、基准、题库、测试 |
 | `research/` | **第二部分：** 研究索引（双语） |
-| `learned_leaf_exp/` | 自对弈 TD 学习叶子（头条成果）+ 续作 v3（归档时尚在训练） |
+| `learned_leaf_exp/` | 自对弈 TD 学习叶子 + 续作 V3.1 冠军（浏览器演示的自动 AI） |
 | `muse_ember_test/` | 侦察漏斗：大筛、剂量扫描、R3/R4 确认、错题集 |
 | `evolution/` | 早期进化打分基因组 |
 | `tradeoff_exp/` | 连通性消融（负结果，故意保留） |

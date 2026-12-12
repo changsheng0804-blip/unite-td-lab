@@ -18,6 +18,12 @@ The board filling up ends the game. Full rules:
 [中文版](game/MECHANICS.zh-CN.md) ·
 standalone game guide: [`game/README.md`](game/README.md)
 
+**Play it in your browser (no install)** — the visual test bench is published as a
+static page: <https://changsheng0804-blip.github.io/unite-td-lab/> — manual play,
+candidate comparison, and the V3.1 champion AI auto-playing (the same C core
+compiled to WebAssembly; batch evaluation remains in the local Python version,
+[`muse_ember_test/game_ui/`](muse_ember_test/game_ui/README.md)).
+
 **Play it yourself in a terminal** (no build needed for this):
 
 ```sh
@@ -90,7 +96,7 @@ Linux builds with `-O3` (see `scripts/build.sh`).
 | `game/` | **Part 1:** playable game guide + full rules (bilingual) |
 | `engine/`, `benchmark.py`, `play_cli.py`, `endgame_extractor.py`, `datasets/`, `tests/`, `tools/` | Simulator, baselines, benchmark, puzzles, tests |
 | `research/` | **Part 2:** research index (bilingual) |
-| `learned_leaf_exp/` | The self-play TD learned leaf (headline result) + its v3 successor (still training at archive time) |
+| `learned_leaf_exp/` | The self-play TD learned leaf + its V3.1 champion (the browser demo's auto-play AI) |
 | `muse_ember_test/` | Reconnaissance funnel: screens, dose sweeps, R3/R4 confirmations, error atlas |
 | `evolution/` | Earlier hand-evolved scorer genomes |
 | `tradeoff_exp/` | Connectivity ablation (negative result, kept on purpose) |
