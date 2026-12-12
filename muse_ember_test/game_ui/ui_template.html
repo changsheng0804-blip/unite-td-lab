@@ -205,8 +205,16 @@
   #candDetails summary::-webkit-details-marker{display:none}
   #candStrip{margin-top:8px}
   .chip-row{display:flex;flex-direction:column;gap:6px}
-  .cand-chip{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;
-    border-radius:12px;padding:8px 12px;background:rgba(255,255,255,.65)}
+  .cand-chip{display:flex;flex-direction:row;align-items:center;gap:10px;width:100%;text-align:left;
+    border-radius:12px;padding:8px 12px;background:rgba(255,255,255,.65);border-left:3px solid transparent}
+  .cand-chip.layout{border-left-color:#0071e3}
+  .cand-chip.recommended{border-left-color:#b7791f}
+  .cand-main{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+  .cand-thumb{display:grid;grid-template-columns:repeat(5,6px);gap:2px;flex:none;padding:5px;border-radius:8px;background:rgba(0,0,0,.045)}
+  .tdot{width:6px;height:6px;border-radius:2px;background:rgba(0,0,0,.10);font-style:normal}
+  .tdot.on{background:#a8adb8}
+  .tdot.v1{background:#4f8de6}.tdot.v2{background:#5fc7a8}.tdot.v3{background:#74c33e}
+  .tdot.v4{background:#f09a35}.tdot.v5{background:#a55eea}.tdot.v6{background:#ec6592}.tdot.star{background:#f2b705}
   .cand-row{display:flex;align-items:center;gap:10px;width:100%}
   .cand-sub{font-size:12px;color:#86868b;font-variant-numeric:tabular-nums;padding-left:2px}
   .cand-sub.danger-txt{color:#d70015;font-weight:600}
@@ -902,8 +910,18 @@ async function refreshCandidates() {
       const nums = cells.length === 2 ? [pcNow.num1, pcNow.num2] : [pcNow.num1];
       const minis = nums.map(n => `<i class="mini ${tileCls(n)}">${fmtTile(n)}</i>`).join("");
       const posTxt = cells.join(" → ");
-      const effTxt = c.blasts ? "会炸星" : (c.delta > 0 ? "+" + c.delta + "分" : "不加分");
       const o = c.outlook;
+      const isLayout = !isRec && !c.blasts && !(c.delta > 0) && o && o.merge_pct >= 60;
+      const effTxt = c.blasts ? "会炸星" : (c.delta > 0 ? "+" + c.delta + "分" : (isLayout ? "布局优先" : "不加分"));
+      if (isLayout) btn.classList.add("layout");
+      // 迷你棋盘缩略图：灰点=已有棋子，彩点=这手要放的位置，落点差异一眼可见
+      let thumb = "";
+      for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) {
+        const lab = xy2lab(x, y), pi = cells.indexOf(lab);
+        if (pi >= 0) thumb += `<i class="tdot ${tileCls(nums[pi])}"></i>`;
+        else if (S.state.grid[y][x]) thumb += `<i class="tdot on"></i>`;
+        else thumb += `<i class="tdot"></i>`;
+      }
       const curStars = S.state.grid.flat().filter(v => v === 7).length;
       const subParts = [];
       if (o && o.merge_pct > 0) subParts.push(`下回合合并机会 ${Math.round(o.merge_pct)}%`);
@@ -911,7 +929,7 @@ async function refreshCandidates() {
       if (c.stars_after > curStars) subParts.push(`★ +${c.stars_after - curStars}`);
       const subHtml = subParts.length ? `<span class="cand-sub">${subParts.join(" · ")}</span>` : "";
       const deathHtml = (o && o.death_pct > 0) ? `<span class="cand-sub danger-txt">死路风险 ${Math.round(o.death_pct)}%</span>` : "";
-      btn.innerHTML = `<span class="cand-row"><span class="cand-pos2">${minis}<span>${posTxt}</span></span><span class="cand-eff">${isRec ? "★推荐 " : ""}${effTxt}</span></span>${subHtml}${deathHtml}`;
+      btn.innerHTML = `<span class="cand-thumb">${thumb}</span><span class="cand-main"><span class="cand-row"><span class="cand-pos2">${minis}<span>${posTxt}</span></span><span class="cand-eff">${isRec ? "★推荐 " : ""}${effTxt}</span></span>${subHtml}${deathHtml}</span>`;
       btn.onmouseenter = () => {
         cells.forEach((lab, i) => {
           const el = document.querySelector(`[data-cell="${lab}"]`);
