@@ -75,7 +75,11 @@ five ways to lend it those abilities from outside — externalize the state,
 write stage guidelines into the scorer, externalize lookahead into search,
 split architect from executor with an error atlas, and learn judgment from
 millions of real outcomes (**3309.6 vs 2150.7** for the hand-written
-champion at equal depth). The transferable payload is the method, not the
+champion at equal depth, Mode 2, blind seeds 1001–1100). Later generations
+kept that protocol: V3 at Mode 4 reached 4444.2, and V3.1 — zero-retraining
+search optimization on the V3 weights — reached **5052.9** on the same blind
+seeds and **5023.8** on graduation deals (2001–2100) at Mode 4. The
+transferable payload is the method, not the
 tuned numbers — and the boundary matters: intent, values and changing
 rules are outside what this laboratory can teach.
 
