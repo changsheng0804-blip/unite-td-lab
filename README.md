@@ -16,24 +16,19 @@ A simple-to-learn, hard-to-master 5×5 number-merging puzzle:
 
 Anyone can learn the rules in 10 seconds, but scoring thousands of points is tough because random deals can easily trap key cells. Full rules: [`game/MECHANICS.md`](game/MECHANICS.md). (The original game is called UNITE!.)
 
-**Why is it harder than 2048?**
-2048 is like pushing a bookshelf: shove everything one way, things slide together and merge on their own. Every move has at most 4 choices, and a wrong push can usually be undone by pushing back.
-This game is like pasting a jigsaw: every turn deals you a tile (or two) numbered 1-6, and you must paste it onto an empty cell right now. A wrong paste blocks a whole patch, and there are dozens of possible pastes — the choice is everything.
-Three extra hurdles: merging needs **three** matching numbers connected together (2048 needs only two), and a single gap breaks the chain; *which cell you fill first* decides where the merged tile ends up, so swapping the order changes the outcome completely; and three stars connected trigger a blast that clears a whole patch — centered it clears a lot, cornered it clears little, so stars have to be raised toward the middle on purpose.
-On top of that: you may reroll only 3 times per game, the next deal is out of your control, and grabbing points now easily chops the empty space into stranded holes that only kill you a dozen moves later. So: ten seconds to learn, like 2048 — but no universal routine to fall back on. Every move is a fresh judgement, and that is exactly what makes it hard.
+**How is it different from 2048? (And why is 5,000 points here a big deal when 2048 scores hit 100,000+?)**
 
----
+- **Totally different scoring scale**: 2048 doubles every merge — making a single `16384` tile gives +16,384 points in one move, so scores easily reach hundreds of thousands. Here, tiles cap at **6 → ★**: merging three `1`s gives just **+3 points**, and even a hard-earned 3-star blast gives only **+21 points** (cleared neighbors score 0). Reaching **5,000 points** means surviving hundreds of turns and chaining dozens of starbursts.
+- **Once placed, tiles never move**: 2048 gives you 4 directions to slide and reorganize the whole board, so memorizing the "keep your biggest tile in a corner" trick goes a long way. Here, it's like **pasting jigsaw pieces**: you pick from dozens of spots each turn, and **every tile stays welded where you drop it** — one bad drop can choke the board ten turns later.
+- **Build toward the center, not a corner**: Deals jump randomly between 1 and 6, you need **3+ connected** tiles to merge, and a 3-star blast clears the surrounding 3×3 patch — so **stars belong in the middle, not tucked in a corner**. Keeping open space, lining up triples, growing center stars, and saving your 3 rerolls pull against each other every turn, leaving no fixed routine to memorize.
 
-**How it differs from 2048-style games:**
-
-| Aspect | 2048-style sliding games | This game |
+| Comparison | 2048 | This game |
 |---|---|---|
-| Move | Slide every tile one direction; merges happen along the slide | Place the dealt piece (1 tile or a domino) on exact cells, in a chosen order |
-| New tiles | A random tile (mostly 2) spawns in a random empty cell after each slide | You see the piece *before* placing; values 1–6, a domino's two values always differ |
-| Merge rule | Two equal tiles merge into their double | **3+ connected** equals merge up by one, landing on the newest tile; chains can keep going |
-| Special event | None | Three connected stars **blast a 3×3 area clear** — where the cluster forms decides its value |
-| Extra decision | — | **3 rerolls** per game: when to spend one is a decision in itself |
-| What kills you | Full board, no merges left | Fragmented, isolated holes — long before the board is full |
+| How points grow | Doubles every merge (100,000+ scores are common) | Caps at 6→★; even a starburst is only **+21** (5,000 = hundreds of turns) |
+| How you move | 4 slide directions; tiles shift together | Dozens of placement spots & orders; **tiles never move once placed** |
+| Merge rule | Any 2 matching tiles | **3+ connected** matching tiles, landing on the last tile placed (can chain) |
+| Making space | Park big tiles in a corner (fixed pattern) | 3 ★ blast a 3×3 patch — stars must be built toward the **center** |
+| Luck & recovery | Almost always spawns 2s and 4s | Random 1–6 singles/pairs + only **3 rerolls** per game |
 
 ---
 
