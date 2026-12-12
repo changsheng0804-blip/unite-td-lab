@@ -1,4 +1,4 @@
-"""UNITE! 可视化测试界面后端（零依赖，仅标准库）。
+"""可视化测试界面后端（零依赖，仅标准库）。
 
 用法：python3 -m muse_ember_test.game_ui.server --port 8765
 然后浏览器打开 http://127.0.0.1:8765
@@ -24,9 +24,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from engine import (
-    FastHeuristicPolicy,
     GreedyScorePolicy,
-    HeuristicAfterstatePolicy,
     RandomPolicy,
     UniteEngine,
     render_observation,
@@ -49,6 +47,77 @@ HERE = Path(__file__).resolve().parent
 
 # ---------------------------------------------------------------- 策略注册表
 _td_lib = None
+_v31_lib = None
+
+V31_MODELS = [
+    "learned_leaf_exp/v3_multistage/champion_weights/S2_T1_V3_A2_g99_l70_2ply120k_final.bin",
+    "learned_leaf_exp/v3_multistage/champion_weights/S2_T2_V3_B2_g995_l70_2ply120k_best.bin",
+    "learned_leaf_exp/v3_multistage/champion_weights/S2_T3_V3_C1_g99_l75_2ply120k_final.bin",
+    "learned_leaf_exp/v3_multistage/champion_weights/S2_T4_V3_C2_g99_l75_2ply120k_best.bin",
+]
+
+
+def _load_v31_lib():
+    global _v31_lib
+    if _v31_lib is None:
+        lib = ctypes.CDLL(str(ROOT / "learned_leaf_exp/v3_1_opt/libtd_v31.dylib"))
+        lib.td_init_tables.argtypes = []
+        lib.td_init_tables.restype = None
+        lib.td_load_weights_slot.argtypes = [ctypes.c_char_p, ctypes.c_int]
+        lib.td_load_weights_slot.restype = ctypes.c_int
+        lib.td_set_ensemble_count.argtypes = [ctypes.c_int]
+        lib.td_set_blend_mode.argtypes = [ctypes.c_int]
+        lib.td_set_prune_margins.argtypes = [ctypes.c_double, ctypes.c_double]
+        lib.td_select_action_v31.argtypes = [
+            ctypes.POINTER(ctypes.c_int8), ctypes.POINTER(ctypes.c_int32),
+            ctypes.c_int32, ctypes.c_int32,
+            ctypes.c_int, ctypes.c_int, ctypes.c_int,
+            ctypes.c_int, ctypes.c_int, ctypes.c_double,
+            ctypes.c_double, ctypes.c_double, ctypes.c_double, ctypes.c_int,
+            ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_int),
+        ]
+        lib.td_select_action_v31.restype = ctypes.c_int
+        lib.td_init_tables()
+        for slot, rel in enumerate(V31_MODELS):
+            rc = lib.td_load_weights_slot(str(ROOT / rel).encode("utf-8"), ctypes.c_int(slot))
+            if rc != 0:
+                raise RuntimeError(f"V3.1 权重加载失败 slot={slot} rc={rc}")
+        lib.td_set_ensemble_count(ctypes.c_int(len(V31_MODELS)))
+        lib.td_set_blend_mode(ctypes.c_int(0))
+        lib.td_set_prune_margins(ctypes.c_double(45.0), ctypes.c_double(35.0))
+        _v31_lib = lib
+    return _v31_lib
+
+
+class V31Policy:
+    """V3.1 冠军（4模型集成 + C0重抽(50/80/120, empty<=9) + 剪枝45/35）。"""
+
+    def __init__(self, search_mode: int = 2):
+        self.search_mode = search_mode
+
+    def reset(self):
+        pass
+
+    def select_action(self, engine):
+        lib = _load_v31_lib()
+        piece = engine.current_piece
+        st = FastState.from_engine(engine)
+        grid_arr = (ctypes.c_int8 * 25)(*st.grid)
+        tags_arr = (ctypes.c_int32 * 25)(*st.tags)
+        oi1, oi2 = ctypes.c_int(-1), ctypes.c_int(-1)
+        res = lib.td_select_action_v31(
+            grid_arr, tags_arr, ctypes.c_int32(st.tag_counter + 1), ctypes.c_int32(st.empty_count),
+            ctypes.c_int(1 if piece.kind == "double" else 0), ctypes.c_int(piece.num1),
+            ctypes.c_int(piece.num2 or 0), ctypes.c_int(engine.rerolls_left),
+            ctypes.c_int(self.search_mode), ctypes.c_double(0.992),
+            ctypes.c_double(50.0), ctypes.c_double(80.0), ctypes.c_double(120.0),
+            ctypes.c_int(9), ctypes.byref(oi1), ctypes.byref(oi2))
+        if res == 2:
+            return Action.reroll()
+        p1 = (oi1.value % 5, oi1.value // 5)
+        if res == 0:
+            return Action(kind="place_single", first=p1)
+        return Action(kind="place_pair", first=p1, second=(oi2.value % 5, oi2.value // 5))
 
 
 def _load_td_lib():
@@ -104,23 +173,15 @@ class TDPolicy:
         return Action(kind="place_pair", first=p1, second=(oi2.value % 5, oi2.value // 5))
 
 
-def _s09_policy():
-    from muse_ember_test.explore.directions import DIRECTIONS
-    from muse_ember_test.variants import VariantPolicy
-    return VariantPolicy(DIRECTIONS["BASE_S09"]["params"])
-
-
 POLICIES = {
-    "random": ("随机", lambda seed: RandomPolicy(seed=1)),
-    "greedy": ("只看眼前分", lambda seed: GreedyScorePolicy()),
-    "heuristic": ("手工规则", lambda seed: HeuristicAfterstatePolicy(use_reroll=True)),
-    "fastheuristic": ("快速打分(项目基线)", lambda seed: FastHeuristicPolicy(use_reroll=True)),
-    "s09": ("S09自研打法(1步)", lambda seed: _s09_policy()),
-    "gen0": ("Gen0进化打法", lambda seed: GenomePolicy(ROOT / "evolution/genomes/gen0_baseline.py")),
-    "continuity": ("连爆派进化打法", lambda seed: GenomePolicy(ROOT / "evolution/genomes/star_swarm_continuity.py")),
-    "td": ("TD学习叶子(V2冠军)", lambda seed: TDPolicy()),
+    "v31_m2": ("自对弈 AI · V3.1 流畅版（推荐）", lambda seed: V31Policy(search_mode=2)),
+    "v31_m4": ("自对弈 AI · V3.1 深算版（5000+分）", lambda seed: V31Policy(search_mode=4)),
+    "td": ("自对弈 AI · V2（旧版单模型）", lambda seed: TDPolicy()),
+    "continuity": ("手写规则（进化连星公式）", lambda seed: GenomePolicy(ROOT / "evolution/genomes/star_swarm_continuity.py")),
+    "greedy": ("贪心规则（只看眼前分）", lambda seed: GreedyScorePolicy()),
+    "random": ("纯随机（下限对照）", lambda seed: RandomPolicy(seed=1)),
 }
-BATCH_OK = ["random", "greedy", "heuristic", "fastheuristic", "s09", "gen0", "continuity"]
+BATCH_OK = ["continuity", "greedy", "random"]
 
 # ---------------------------------------------------------------- 会话状态
 _lock = threading.Lock()
@@ -318,6 +379,24 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         try:
+            if self.path == "/api/batch":
+                body = self._body()
+                key = body["policy"]
+                if key not in BATCH_OK:
+                    self._send({"ok": False, "error": f"策略 {key} 太慢，不适合批量（请用快速策略）"}, 400)
+                    return
+                games = min(int(body.get("games", 20)), 200)
+                start = int(body.get("seed_start", 30001))
+                scores, turns, blasts = [], [], []
+                for i in range(games):
+                    s, t, b = _play_one(key, start + i)
+                    scores.append(s); turns.append(t); blasts.append(b)
+                self._send({"ok": True, "policy": key, "games": games, "seed_start": start,
+                            "scores": scores, "mean": round(statistics.mean(scores), 1),
+                            "median": statistics.median(scores), "max": max(scores),
+                            "avg_turns": round(statistics.mean(turns), 1),
+                            "avg_blasts": round(statistics.mean(blasts), 2)})
+                return
             with _lock:
                 self._route_post()
         except Exception as e:
@@ -431,22 +510,6 @@ class Handler(BaseHTTPRequestHandler):
                     pts.pop()
                 _session["last_trace"] = "已撤销上一步。"
             self._send(_public_state())
-        elif self.path == "/api/batch":
-            key = body["policy"]
-            if key not in BATCH_OK:
-                self._send({"ok": False, "error": f"策略 {key} 太慢，不适合批量（请用快速策略）"}, 400)
-                return
-            games = min(int(body.get("games", 20)), 200)
-            start = int(body.get("seed_start", 30001))
-            scores, turns, blasts = [], [], []
-            for i in range(games):
-                s, t, b = _play_one(key, start + i)
-                scores.append(s); turns.append(t); blasts.append(b)
-            self._send({"ok": True, "policy": key, "games": games, "seed_start": start,
-                        "scores": scores, "mean": round(statistics.mean(scores), 1),
-                        "median": statistics.median(scores), "max": max(scores),
-                        "avg_turns": round(statistics.mean(turns), 1),
-                        "avg_blasts": round(statistics.mean(blasts), 2)})
         else:
             self._send({"ok": False, "error": "not found"}, 404)
 
@@ -457,7 +520,7 @@ def main():
     ap.add_argument("--host", default="127.0.0.1")
     args = ap.parse_args()
     srv = ThreadingHTTPServer((args.host, args.port), Handler)
-    print(f"UNITE! 可视化界面: http://{args.host}:{args.port}/  (Ctrl+C 退出)", flush=True)
+    print(f"可视化界面: http://{args.host}:{args.port}/  (Ctrl+C 退出)", flush=True)
     srv.serve_forever()
 
 

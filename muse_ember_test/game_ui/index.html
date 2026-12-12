@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UNITE! 可视化测试台</title>
+<title>可视化测试台</title>
 <style>
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; overflow: hidden; }
-  body { font-family: -apple-system, "PingFang SC", sans-serif; color: #e8eaf0;
+  body { font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+         -webkit-font-smoothing: antialiased; color: #e8eaf0;
          background: radial-gradient(1100px 700px at 30% 16%, #1a1f2b, #12151c);
          display: flex; flex-direction: column; }
   body.animating button, body.animating select, body.animating td.cell { pointer-events: none; }
@@ -16,16 +17,36 @@
   header h1 { font-size: 16px; margin: 0; }
   header .hint { font-size: 12px; color: #9aa3b5; }
   .mode-btn.active { background: #2f6feb; color: #fff; }
-  main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(350px, 480px) 1fr;
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(340px, 460px) minmax(300px, 1fr);
          gap: 12px; padding: 12px; }
-  body.manual main { grid-template-columns: 1fr; }
-  body.manual .right { display: none; }
-  body.manual #leftPanel { max-width: 640px; width: 100%; margin: 0 auto; }
+  @media (max-width: 760px) {
+    html, body { height: auto; overflow: auto; }
+    main { grid-template-columns: 1fr; }
+  }
+  /* 手动模式保留右栏（局势/候选正是手动落子时最需要的），只把 AI 控制区从视觉上降权 */
+  body.manual #leftPanel { box-shadow: inset 0 0 0 2px rgba(255,211,77,.35); }
+  /* 信息分层（按模式分列）：
+     演示模式 = 棋盘 | 控制+局势+批量（候选整列隐藏且不计算）
+     手动模式 = 棋盘 | 候选独立列 | 局势列（演示控制、批量整块隐藏） */
+  body:not(.manual) #candDetails { display: none; }
+  body.manual main { grid-template-columns: minmax(340px, 460px) minmax(290px, 350px) minmax(280px, 1fr); }
+  body.manual #demoPanel, body.manual #batchDetails { display: none; }
+  #candDetails { min-height: 0; overflow-y: auto; }
+  /* 候选独立列里改竖排卡片（不再是横排小 chips） */
+  #candChips { flex-direction: column; }
+  #candChips .cand-chip { text-align: left; border-radius: 10px; padding: 10px 12px; font-size: 13px; width: 100%; }
+  /* 跨平台统一：细滚动条（Mac 叠加条 / Windows 经典粗条都收敛到 8px） */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: #39415a; border-radius: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  /* 隐藏数字框原生步进箭头（两端样式不一），需要步进时用键盘上下键 */
+  input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+  input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   .panel { background: rgba(24,28,38,.94); border: 1px solid #262c3b; border-radius: 14px; padding: 12px 14px;
            min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
-  .right { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  .right { display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
   .right .panel { flex: none; }
-  #leftPanel { position: relative; align-items: center; }
+  #leftPanel { position: relative; align-items: center; overflow-y: auto; }
 
   .score-hero { text-align: center; position: relative; margin-top: 2px; }
   .score-num-wrap { position: relative; display: inline-block; }
@@ -54,10 +75,10 @@
   td.cell.empty { background: #252c3d; border: 2px solid #46506a; box-shadow: none; text-shadow: none; }
   td.cell.legal.empty { border-color: rgba(96,165,250,.8); border-style: dashed; }
   td.cell.legal.empty:hover { background: #273046; }
-  td.cell.compat { outline: 3px dashed #ffd34d; outline-offset: -5px; }
-  td.cell.selected { outline: 3px solid #ffd34d; outline-offset: -5px; animation: selPulse 1s ease-in-out infinite alternate; }
-  @keyframes selPulse { from { box-shadow: inset 0 0 0 3px rgba(255,211,77,.45); }
-                        to { box-shadow: inset 0 0 0 3px rgba(255,211,77,.95); } }
+  td.cell.compat { outline: 2px dashed rgba(255,211,77,.75); outline-offset: -6px; }
+  td.cell.selected { outline: 3px solid #ffd34d; outline-offset: -5px; }
+  td.cell.selected::after { content: "1"; position: absolute; top: -7px; right: -7px; width: 17px; height: 17px; border-radius: 50%;
+                            background: #ffd34d; color: #12151c; font-size: 11px; font-weight: 800; line-height: 17px; text-align: center; z-index: 3; }
   td.cell.v1, .pt .tile.v1 { background: linear-gradient(180deg, #5489c4, #3f74b8); }
   td.cell.v2, .pt .tile.v2 { background: linear-gradient(180deg, #6fc7b6, #4bb39d); }
   td.cell.v3, .pt .tile.v3 { background: linear-gradient(180deg, #9bd45f, #77bd3e); }
@@ -83,7 +104,7 @@
   td.cell.danger { box-shadow: inset 0 0 0 3px rgba(255,84,60,.95), 0 0 12px rgba(255,84,60,.5);
                    animation: dangerPulse .4s ease infinite alternate; }
   @keyframes dangerPulse { from { filter: brightness(1); } to { filter: brightness(1.4); } }
-  td.cell.preview { outline: 3px solid #ffd34d; outline-offset: -3px; opacity: .92; }
+  td.cell.preview { outline: 2px dashed #ffffff; outline-offset: -2px; opacity: .88; }
   td.cell { position: relative; }
   .confirm-bar { display: none; align-items: center; gap: 8px; background: #2a3145; border: 1px solid #ffd34d;
                  border-radius: 8px; padding: 6px 10px; font-size: 12.5px;
@@ -143,7 +164,11 @@
   #trace { white-space: pre-wrap; font-size: 12.5px; line-height: 1.5; overflow: hidden; height: 52px; flex: none; }
   .hint { font-size: 12px; color: #9aa3b5; }
   .msg { font-size: 12px; color: #ff9d9d; min-height: 16px; }
-  #policy { flex: 1; min-width: 0; }
+  #policy { width: auto; max-width: 260px; flex: 0 1 250px; min-width: 160px; }
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .stat-box { background: #12151d; border: 1px solid #262c3b; border-radius: 8px; padding: 6px 8px; }
+  .stat-box span { display: block; font-size: 11px; color: #8b93a5; }
+  .stat-box b { display: block; font-size: 13.5px; color: #fff; margin-top: 2px; }
   #batchPolicy { flex: 0 1 84px; min-width: 0; }
   #batchBtn { white-space: nowrap; flex: none; }
   .cand { display: flex; justify-content: space-between; font-size: 12.5px; padding: 3px 8px;
@@ -166,69 +191,80 @@
   .hrow b { color: #fff; font-weight: 600; }
   details.panel summary { cursor: pointer; list-style: none; }
   details.panel summary::-webkit-details-marker { display: none; }
-  #candStrip { display: none; margin-top: 8px; background: #141922; border: 1px solid #2c3345;
-               border-radius: 10px; padding: 8px 10px; width: 100%; }
-  body.has-strip #candStrip { display: block; }
-  #candStrip .cand-title { font-size: 11px; color: #9aa3b5; margin-bottom: 5px; }
+  #candStrip { margin-top: 6px; }
+  #candStrip .cand-title { font-size: 11.5px; color: #9aa3b5; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
   .chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
   .cand-chip { background: #262c3b; border: 1px solid #39415a; color: #e8eaf0; border-radius: 999px;
-               padding: 5px 11px; font-size: 12px; cursor: pointer; }
+               padding: 5px 10px; font-size: 12px; cursor: pointer; }
   .cand-chip:hover { border-color: #ffd34d; color: #ffd34d; }
-  #hoverInfo { font-size: 12px; color: #cfd6e4; margin-top: 5px; min-height: 16px; }
+  .cand-chip.recommended { border: 1px solid #ffd34d; color: #ffd34d; font-weight: 700; background: #2b2a1c; }
+  #hoverInfo { display: none; }  /* 影响说明已挪到候选列，棋盘下只留操作提示（元素保留供 JS 写状态） */
+  #candDetail { font-size: 12.5px; line-height: 1.55; color: #cfd6e4; background: #12151d; border: 1px solid #262c3b;
+                border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; min-height: 52px; }
+  #candDetail b { color: #ffd34d; }
+  #deepBtn, #clearDeepBtn { display: none !important; }  /* 深度比较是研究工具，本页用不上，先屏蔽（代码保留） */
+  #candChips .cand-chip { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+  .cand-pos { font-size: 15px; font-weight: 700; color: #e8eaf0; }
+  .cand-chip.recommended .cand-pos { color: #ffd34d; }
+  .cand-eff { font-size: 12px; font-weight: 400; color: #9aa3b5; }
   #hoverInfo b { color: #ffd34d; }
   td.cell.impact-clear { border: 2px dashed rgba(255,90,70,.95) !important; filter: saturate(.45) brightness(.8); }
-  td.cell.impact-up { animation: mergePulse .7s ease-in-out infinite alternate; box-shadow: inset 0 2px 0 rgba(255,255,255,.28), inset 0 -4px 0 rgba(0,0,0,.18), 0 0 0 4px rgba(255,211,77,.55) !important; }
+  td.cell.impact-clear::after { content: "✕"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #ff5a46; font-size: 22px; font-weight: 800; z-index: 3; }
+  td.cell.impact-up { box-shadow: 0 0 0 3px rgba(74,222,128,.95), 0 0 14px rgba(74,222,128,.55) !important; }  /* 静态绿光，不跳动防闪烁 */
+  @keyframes mergeGreen { 0% { transform: scale(1); box-shadow: 0 0 0 3px rgba(74,222,128,.95), 0 0 14px rgba(74,222,128,.55); } 100% { transform: scale(1.07); box-shadow: 0 0 0 5px rgba(74,222,128,.8), 0 0 18px rgba(74,222,128,.75); } }
   td.cell.impact-blast { box-shadow: inset 0 0 0 3px rgba(255,84,60,.95), 0 0 14px rgba(255,80,60,.55) !important; filter: brightness(1.25); }
+  @media (max-width: 1150px) {
+    body.manual main { grid-template-columns: minmax(320px, 460px) minmax(260px, 1fr); }
+    body.manual .right { grid-column: 1 / -1; }
+  }
   @media (max-height: 640px) {
-    body.has-strip td.cell { width: clamp(24px, 5vh, 38px); height: clamp(24px, 5vh, 38px); }
-    body.has-strip #candStrip { padding: 5px 8px; }
-    body.has-strip .cand-chip { padding: 3px 7px; font-size: 10.5px; }
-    body.has-strip #candStrip .cand-title { margin-bottom: 2px; }
-    body.has-strip .actions-row { display: none; }
-    body.has-strip .score-num { font-size: 24px; }
-    body.has-strip .pt .tile { width: 26px; height: 26px; font-size: 15px; }
-    body.has-strip .piece-dock { margin-top: 4px; }
-    body.has-strip .actions-row { display: none; }
-    body.has-strip #candStrip { padding: 6px 8px; }
-    body.has-strip #hoverInfo { min-height: 0; }
-    body.has-strip .detail-line { display: none; }
-    body.has-strip .pt .tile { width: 32px; height: 32px; font-size: 17px; }
-    header { height: 38px; }
     header { height: 38px; }
     main { gap: 8px; padding: 8px; }
     .right { gap: 8px; }
     .panel { padding: 8px 10px; }
     .sec-title { margin: 0 0 4px; }
     .score-num { font-size: 28px; }
-    td.cell { width: clamp(32px, 7.4vh, 50px); height: clamp(32px, 7.4vh, 50px); font-size: 18px; }
+    td.cell { width: clamp(34px, 7.6vh, 52px); height: clamp(34px, 7.6vh, 52px); font-size: 19px; }
     .board-wrap { padding: 6px 10px 8px; margin-top: 6px; }
     .piece-dock { margin-top: 8px; }
-    .pt .tile { width: 38px; height: 38px; font-size: 19px; }
-    .pt { min-width: 38px; }
+    .pt .tile { width: 42px; height: 42px; font-size: 21px; }
+    .pt { min-width: 42px; }
     .reroll-round { width: 58px; height: 58px; right: 10px; bottom: 10px; }
     button { padding: 6px 10px; font-size: 12px; }
-    #trace { height: 40px; }
-    #chart { height: 44px !important; }
     #batchChart { height: 38px !important; }
     .detail-line { margin-top: 4px; }
-    .cand { padding: 2px 8px; margin-bottom: 2px; font-size: 11.5px; }
-    .prob-row { margin: 2px 0; }
   }
 </style>
 </head>
 <body>
 <header>
-  <h1>UNITE! 可视化测试台</h1>
+  <h1>可视化测试台</h1>
   <span style="display:flex;gap:6px">
     <button id="modeManual" class="secondary mode-btn">手动下棋</button>
     <button id="modeDemo" class="secondary mode-btn">自动演示</button>
   </span>
   <span style="flex:1"></span>
-  <label>种子</label><input id="seed" type="number" value="1001" style="width:84px">
+  <select id="seedMode" title="随机开局每次换新牌；固定种子可复现同一副牌" style="padding:5px 8px;font-size:12px">
+    <option value="random" selected>随机开局</option>
+    <option value="fixed">固定种子</option>
+  </select>
+  <input id="seed" type="number" value="1001" style="width:78px" title="当前局种子编号（切到固定种子可重复打这副牌）">
   <button id="newBtn">开新局</button>
   <button id="undoBtn" class="secondary">撤销</button>
-  <button id="soundBtn" class="secondary" title="开关音效">🔊</button>
+  <button id="soundBtn" class="secondary" title="开关音效" aria-label="开关音效"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></button>
+  <button id="rulesBtn" class="secondary" title="玩法说明" style="padding:5px 10px;font-size:12px;color:#9aa3b5">玩法</button>
 </header>
+<div id="rulesPanel" class="panel" style="display:none;position:fixed;top:54px;right:12px;width:min(430px,calc(100vw - 24px));z-index:60;background:#181c26;box-shadow:0 14px 36px rgba(0,0,0,.55)">
+  <p class="sec-title" style="margin-bottom:2px">玩法说明（30 秒看懂）</p>
+  <div style="font-size:12.5px;line-height:1.65;color:#cfd6e4">
+    <p style="margin:5px 0">· <b>怎么下</b>：每回合来 1 个单块或 1 对双块，点空格放下；双块先点第一个数字的格子、再点相邻的第二个。</p>
+    <p style="margin:5px 0">· <b>合并得分</b>：相同数字上下左右连成 <b>3 个以上</b>自动合并变大 1 号（落在最后放的那格），得分 = 数字 × 个数，如 3 个 2 → 变 3，得 +6，还可能连锁。</p>
+    <p style="margin:5px 0">· <b>星星</b>：6 合并成 ★；3 颗 ★ 连一起爆炸，<b>清掉周围 3×3 一圈</b>腾位（被炸的不计分）。</p>
+    <p style="margin:5px 0">· <b>结束</b>：结算完空格为 0 就结束；有空格就一定有地方放。</p>
+    <p style="margin:5px 0">· <b>重抽</b>：每局 3 次，换掉当前手牌，不占格、不扣回合。</p>
+    <p style="margin:5px 0">· <b>小窍门</b>：留连续空地、同数贴成团、星星留在中间——爆炸清的格子最多。</p>
+  </div>
+</div>
 
 <main>
   <section class="panel" id="leftPanel">
@@ -241,20 +277,11 @@
       <div id="blastZone"></div>
       <div id="phaseLabel"></div>
     </div>
-    <div id="candStrip">
-      <div class="cand-title" style="display:flex;justify-content:space-between;align-items:center">
-        <span>参考候选（点任意一个直接下）</span>
-        <button id="deepBtn" class="secondary" style="padding:4px 10px;font-size:11.5px">深度比较</button>
-        <label style="display:flex;align-items:center;gap:4px;color:#cfd6e4"><input type="checkbox" id="confirmToggle"> 落子前确认</label>
-      </div>
-      <div class="chip-row" id="candChips"></div>
-      <div class="chip-row" id="deepResults" style="margin-top:6px"></div>
-      <div id="hoverInfo"></div>
-    </div>
     <div class="piece-dock">
       <div class="piece" id="piece"></div>
       <div class="piece-hint" id="pieceHint"></div>
     </div>
+    <div id="hoverInfo"></div>
     <div class="detail-line" id="detailLine"></div>
     <div class="actions-row">
       <span class="confirm-bar" id="confirmBar">
@@ -262,6 +289,7 @@
         <button id="confirmBtn">确认放下</button>
         <button id="confirmCancel" class="secondary">取消</button>
       </span>
+      <button id="cancelSelBtn" class="secondary" style="display:none;padding:4px 10px;font-size:12px">取消选择</button>
       <span class="msg" id="status"></span>
     </div>
     <div class="go-overlay" id="gameOver">
@@ -274,50 +302,69 @@
       </div>
     </div>
     <button id="rerollBtn" class="reroll-round" title="重抽一次">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#cfd6e4" stroke-width="1.8" stroke-linecap="round">
-        <path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13h10l1-13M10 11v6M14 11v6"/>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#cfd6e4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>
       </svg>
-      <span class="rcount" id="rerollCount">剩余 3</span>
+      <span class="rcount" id="rerollCount">重抽 · 剩3</span>
     </button>
   </section>
 
+  <details class="panel" id="candDetails" open>
+    <summary class="sec-title" style="margin:0">参考候选（手动下棋时比较落点）</summary>
+    <div id="candStrip">
+      <div class="cand-title">
+        <label style="display:none"><input type="checkbox" id="confirmToggle"> 落子前确认</label>
+        <span>
+          <button id="deepBtn" class="secondary" style="padding:4px 10px;font-size:11.5px">深度比较(Top 4)</button>
+          <button id="clearDeepBtn" class="secondary" style="padding:4px 8px;font-size:11.5px;display:none">收起</button>
+        </span>
+      </div>
+      <div class="hint" style="margin-bottom:8px">读法：①第一个数字放点 → ②第二个数字放点 · +N=这一步即时得分 · 腾出N格=合并后空位的变化（负数是净占用）。鼠标停在候选上可先看棋盘预览，点任意候选直接落子。</div>
+      <div id="candDetail">把鼠标停在某个候选上，这里会说明它的影响；点候选直接落子。</div>
+      <div class="chip-row" id="candChips"></div>
+      <div class="chip-row" id="deepResults" style="margin-top:6px;max-height:130px;overflow-y:auto"></div>
+    </div>
+  </details>
+
   <div class="right">
-    <section class="panel">
-      <p class="sec-title">自动演示</p>
+    <section class="panel" id="demoPanel">
+      <p class="sec-title">AI 演示控制</p>
       <div class="row" style="flex-wrap:nowrap">
         <select id="policy"></select>
-        <button id="stepBtn">走一步</button>
-        <button id="autoBtn" class="secondary">连续走</button>
-        <label>速度</label><input id="speed" type="number" value="3" min="1" max="30" style="width:54px"><label>步/秒</label>
+        <button id="stepBtn" class="secondary" style="flex:none">走一步</button>
+        <button id="autoBtn" style="flex:none">连续走</button>
+        <span class="row" style="gap:4px;margin-left:auto;flex:none"><label>速度</label><input id="speed" type="number" value="3" min="1" max="30" style="width:48px"><label>步/秒</label></span>
       </div>
-      <div class="row" style="margin-top:6px">
+      <div class="row" style="margin-top:8px">
+        <button id="nextEventBtn" class="secondary">跳到下次合并/星爆</button>
         <label style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="pauseOnEvent"> 遇大事件暂停</label>
-        <button id="nextEventBtn" class="secondary">跳到下一个大事件</button>
       </div>
-      <canvas id="chart" width="640" height="150" style="height:60px;margin-top:8px"></canvas>
     </section>
 
-    <section class="panel">
+    <section class="panel" id="healthPanel">
       <div class="row" style="justify-content:space-between;flex-wrap:nowrap">
         <span style="font-size:13px"><i class="health-dot" id="healthDot"></i><b id="healthLevel">—</b></span>
         <span class="hint" id="lastEventText"></span>
       </div>
-      <div class="hrow"><span>能立刻合并的牌</span><b id="hCoverage">-</b></div>
-      <div class="hrow"><span>星星</span><b id="hStars">-</b></div>
-      <div class="hrow"><span>最大空地</span><b id="hSpace">-</b></div>
-      <div id="outlookLine" class="hint" style="margin-top:4px">走一步后这里显示下一步展望。</div>
+      <div class="stat-grid">
+        <div class="stat-box"><span>快合并的组合</span><b id="hCoverage">-</b></div>
+        <div class="stat-box"><span>星星</span><b id="hStars">-</b></div>
+        <div class="stat-box"><span>最大空地</span><b id="hSpace">-</b></div>
+      </div>
+      <div id="outlookLine" class="hint" style="margin-top:7px">走一步后这里显示下回合吃牌展望。</div>
+      <canvas id="chart" width="640" height="200" style="height:98px;margin-top:10px"></canvas>
     </section>
 
     <details class="panel" id="batchDetails">
-      <summary class="sec-title" style="margin:0">批量测试（点开跑批量）</summary>
+      <summary class="sec-title" style="margin:0">批量跑分统计（后台静默连跑多局 · 不播动画）</summary>
       <div class="row" style="flex-wrap:nowrap;margin-top:8px">
         <select id="batchPolicy"></select>
         <label>局数</label><input id="batchGames" type="number" value="20" min="1" max="200" style="width:52px">
         <label>起始种子</label><input id="batchSeed" type="number" value="30001" style="width:68px">
-        <button id="batchBtn" class="secondary">跑批量</button>
+        <button id="batchBtn" class="secondary">开始跑分</button>
       </div>
       <canvas id="batchChart" width="640" height="170" style="height:52px;margin-top:6px;display:none"></canvas>
-      <div class="hint" id="batchStats">选快速策略一次跑几十到一百局，这里看平均分与分布。</div>
+      <div class="hint" id="batchStats">用途：一次性连续跑几十局快速基准策略（如 30001..30020），直接看平均分、中位数与分数分布直方图，不用一局局盯画面。</div>
     </details>
   </div>
 </main>
@@ -327,7 +374,7 @@ let S = null, selected = null, autoTimer = null, animating = false;
 let dispGrid = null, dispGhosts = {}, dispHL = {}, dispScore = null, dispShake = false;
 let dispDanger = new Set(), pendingPair = null, hoverPair = null;
 let lastPieceKey = null, lastScore = 0;
-let candToken = 0, hoverTimer = null; const previewCache = {};
+let candToken = 0, hoverTimer = null, lastCandSig = null; const previewCache = {};
 let mode = localStorage.getItem("uiMode") || "demo";
 const $ = id => document.getElementById(id);
 const COLS = "ABCDE";
@@ -417,7 +464,7 @@ function render(keepTrace) {
   $("scoreNum").textContent = dispScore !== null ? dispScore : st.score;
   $("turnNum").textContent = st.turn;
   $("emptyNum").textContent = st.empty_count;
-  $("rerollCount").textContent = `剩余 ${st.rerolls_left}`;
+  $("rerollCount").textContent = `重抽 · 剩${st.rerolls_left}`;
   const stats = st.stats || {};
   $("detailLine").textContent =
     `相邻空格对 ${st.adjacent_empty_pairs} · 星爆 ${stats.star_merges || 0} 次 · 最高块 ${stats.max_tile_reached || 0}`;
@@ -432,9 +479,10 @@ function render(keepTrace) {
       ? tile(piece.num1, "这一个")
       : tile(piece.num1, "第一个") + tile(piece.num2, "第二个");
     $("piece").classList.toggle("piece-new", pieceNew);
-    $("pieceHint").textContent = piece.kind === "single" ? "点一个空格放下"
-      : pendingPair ? "确认后才会放下"
-      : selected ? "已选好第一个 · 点金框格放第二个" : "点一个空格选第一个数字的位置";
+    $("pieceHint").textContent = pendingPair ? "确认后才会放下"
+      : selected ? "已选好第一个 · 点金框格放第二个 · 点已选格/点空白处/按 Esc 取消"
+      : mode === "demo" ? "演示中 · 点任意空格即可接管，改自己下"
+      : piece.kind === "single" ? "点一个空格放下" : "点一个空格选第一个数字的位置";
   }
   const legal = legalCells(), compat = compatCells();
   const pvSrc = pendingPair || hoverPair;
@@ -456,7 +504,10 @@ function render(keepTrace) {
       if (ghost === undefined && pv === null && legal.has(lab)) cls += " legal";
       if (compat.has(lab)) cls += " compat";
       if (selected === lab) cls += " selected";
-      html += `<td class="${cls}" data-cell="${lab}">${v === 0 ? "" : (v === 7 ? "★" : v)}</td>`;
+      const ttl = selected === lab ? "已选第一个格（角标1）"
+                : compat.has(lab) ? "可放第二个数字（细金虚线）"
+                : pv !== null ? "预览落点（白虚线）" : "";
+      html += `<td class="${cls}" data-cell="${lab}" title="${ttl}">${v === 0 ? "" : (v === 7 ? "★" : v)}</td>`;
     }
     html += "</tr>";
   }
@@ -487,18 +538,13 @@ function render(keepTrace) {
       fetchHoverInfo(`${selected} ${lab}`);
     };
     td.onmouseleave = () => {
-      clearImpact();
-      if (!hoverPair || !S.state.current_piece) return;
-      const [a, b] = hoverPair; hoverPair = null;
-      const pc = S.state.current_piece;
-      [[a, pc.num1], [b, pc.num2]].forEach(([lab, n]) => {
-        const el = document.querySelector(`[data-cell="${lab}"]`);
-        if (el) { el.classList.remove("preview", "v" + n); el.textContent = ""; }
-      });
-      const hi = $("hoverInfo"); if (hi) hi.textContent = "";
+      if (!hoverPair || !S.state.current_piece) { clearImpact(); return; }
+      hoverPair = null;
+      cleanBoardPreview();
     };
   });
   $("rerollBtn").disabled = !piece || st.rerolls_left <= 0;
+  $("cancelSelBtn").style.display = selected ? "" : "none";
   const go = $("gameOver");
   if (!isStage && st.game_over) {
     $("finalScore").textContent = st.score;
@@ -518,12 +564,7 @@ function renderHealth() {
   const el = $("outlookLine");
   if (el) {
     if (!oc) el.textContent = (an && an.reroll) ? "刚才重抽了一次。" : "走一步后这里显示下一步展望。";
-    else {
-      let t = `下回合 <b>${Math.round(oc.merge_pct)}%</b> 的牌能立刻合并（平均最好 +${oc.avg_best_delta} 分）`;
-      if (oc.blast_pct > 0) t += ` · <b style="color:#ff8f7d">⚠ ${Math.round(oc.blast_pct)}% 有机会炸星</b>`;
-      if (oc.death_pct > 0) t += ` · <b style="color:#ff8f7d">⚠ ${Math.round(oc.death_pct)}% 会走投无路</b>`;
-      el.innerHTML = t;
-    }
+    // 有展望数据时不在这里放概率数字（易误导），确定性说明在下面 cov 算完后覆写
   }
   // 上一步大事件一句话
   const le = $("lastEventText");
@@ -569,6 +610,9 @@ function renderHealth() {
       if (nx < 5 && ny < 5 && g[ny][nx] === v && (hasEmptyNb(x, y) || hasEmptyNb(nx, ny))) cov.add(v);
     }
   }
+  if (el) el.textContent = cov.size
+    ? `已有 ${[...cov].sort().join("、")} 贴成团且旁边留了空位，再来同数就能凑满 3 个合并。`
+    : "暂时没有贴成团的同数，优先把相同数字放相邻。";
   const stars = [];
   for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) if (g[y][x] === 7) stars.push([x, y]);
   let starText = stars.length === 0 ? "暂无" : stars.length + " 颗";
@@ -583,9 +627,9 @@ function renderHealth() {
               : (empty <= 7 || largest <= 2 || singles >= 3) ? ["吃紧", "#ffb84d"] : ["宽松", "#7fc93f"];
   $("healthDot").style.background = level[1];
   $("healthLevel").textContent = level[0] + "（空格 " + empty + "）";
-  $("hCoverage").textContent = cov.size + " 种牌";
+  $("hCoverage").textContent = cov.size ? `${[...cov].sort().join("、")}（${cov.size}种）` : "暂无";
   $("hStars").textContent = starText;
-  $("hSpace").textContent = largest + " 格" + (singles ? " · 孤岛 " + singles + " 个" : "");
+  $("hSpace").textContent = empty === 0 ? "无空格" : largest + " 格连片" + (singles ? `，另有 ${singles} 个单空格` : "");
 }
 
 function scoreFloat(delta) {
@@ -692,9 +736,24 @@ async function doRequest(promiseFn) {
   refreshCandidates();
 }
 
+function clearSelection() {
+  selected = null; pendingPair = null; hoverPair = null;
+  $("confirmBar").style.display = "none";
+  clearImpact();
+  if (S) render(false);
+}
+$("cancelSelBtn").onclick = () => clearSelection();
+// 点棋盘外空白处（左边板区域非格子、非按钮）取消选择；右键棋盘同样取消
+$("leftPanel").addEventListener("click", ev => {
+  if (ev.target.closest("td.cell") || ev.target.closest("button")) return;
+  if (selected || pendingPair) clearSelection();
+});
+$("boardWrap").addEventListener("contextmenu", ev => { ev.preventDefault(); if (selected || pendingPair) clearSelection(); });
+
 async function cellClick(lab) {
   if (!S || !S.state.current_piece || animating) return;
-  if (mode !== "manual") setMode("manual");
+  if (mode !== "manual") { setMode("manual"); stopAuto(); }
+  clearTimeout(hoverTimer); cleanBoardPreview();
   const piece = S.state.current_piece;
   $("status").textContent = "";
   const [lx, ly] = lab2xy(lab);
@@ -723,15 +782,10 @@ async function cellClick(lab) {
     }
     if (lab === selected) { selected = null; hoverPair = null; render(false); return; }
     if (isEmpty && adjacent(selected, lab)) {
-      if ($("confirmToggle").checked) {
-        pendingPair = [selected, lab];
-        render(false);
-        await refreshPreview();
-      } else {
-        const a = `${selected} ${lab}`;
-        selected = null; hoverPair = null;
-        await doRequest(() => api("/api/action", {action: a}));
-      }
+      // 确认流程已停用（2026-12-11 误触发问题）：第二格点下即落子，不再弹确认条
+      const a = `${selected} ${lab}`;
+      selected = null; hoverPair = null;
+      await doRequest(() => api("/api/action", {action: a}));
       return;
     }
     if (isEmpty) { selected = lab; hoverPair = null; render(false); return; }
@@ -769,7 +823,7 @@ $("confirmBtn").onclick = async () => {
   catch(e) { $("status").textContent = e.message; { const hi = $("hoverInfo"); if (hi) hi.textContent = e.message; } sfxError(); }
 };
 $("confirmCancel").onclick = () => {
-  pendingPair = null;
+  pendingPair = null; selected = null;
   clearImpact();
   $("confirmBar").style.display = "none";
   render(false);
@@ -783,30 +837,42 @@ document.addEventListener("keydown", e => {
   }
 });
 
-$("modeManual").onclick = () => setMode("manual");
+$("modeManual").onclick = () => { setMode("manual"); stopAuto(); };
 $("modeDemo").onclick = () => setMode("demo");
 
 function fmtAct2(a) {
   const m = a.match(/place_pair\(([A-E][1-5]), ([A-E][1-5])\)/);
-  if (m) return `${m[1]} → ${m[2]}`;
+  if (m) return `①${m[1]} ②${m[2]}`;
   const s2 = a.match(/place\(([A-E][1-5])\)/);
   return s2 ? s2[1] : a;
 }
 
 async function refreshCandidates() {
-  if (!S || !S.state || !S.state.current_piece) { document.body.classList.remove("has-strip"); return; }
+  if (mode !== "manual") return;  // 演示/自动时不算候选（面板也隐藏），省请求、少噪音
+  if (!S || !S.state || !S.state.current_piece) return;
   const tk = ++candToken;
   try {
     const d = await api("/api/candidates", {});
-    if (tk !== candToken || !d.candidates || !d.candidates.length) { document.body.classList.remove("has-strip"); return; }
+    if (tk !== candToken || !d.candidates || !d.candidates.length) return;
     const chips = $("candChips");
+    if (!chips) return;
+    // 内容没变就不重建列表（防悬停/刷新时闪烁）
+    const pcSig = S.state.current_piece ? S.state.current_piece.kind + S.state.current_piece.num1 + "-" + (S.state.current_piece.num2 || 0) : "-";
+    const sig = S.state.turn + "|" + pcSig + "|" + S.state.grid.flat().join(",") + "|" + JSON.stringify(d.candidates.slice(0, 4).map(c => [c.action, c.delta, c.blasts, c.empty_after]));
+    if (sig === lastCandSig) return;
+    lastCandSig = sig;
+    const cd0 = $("candDetail");
+    if (cd0) cd0.textContent = "把鼠标停在某个候选上，这里会说明它的影响；点候选直接落子。";
     chips.innerHTML = "";
-    d.candidates.slice(0, 3).forEach(c => {
+    d.candidates.slice(0, 4).forEach((c, ci) => {
       const btn = document.createElement("button");
-      btn.className = "cand-chip";
-      const oc = c.outlook;
-      btn.textContent = `${c.delta>0 ? "+"+c.delta+"分" : "不加分"}${oc && oc.merge_pct>=15 ? " · "+Math.round(oc.merge_pct)+"%能合并" : ""}`;
-      btn.title = fmtAct2(c.action);
+      btn.className = "cand-chip" + (ci === 0 ? " recommended" : "");
+      const actLab = fmtAct2(c.action);
+      const dEmpty = c.empty_after - S.state.empty_count;
+      const spaceTxt = dEmpty > 0 ? `腾出${dEmpty}格` : dEmpty < 0 ? `空格${dEmpty}` : "空格不变";
+      const effTxt = `${c.delta>0 ? "+"+c.delta+"分" : "即时+0"}${c.blasts ? " · 会炸星" : ""} · ${spaceTxt}`;
+      btn.innerHTML = `<span class="cand-pos">${ci === 0 ? "★推荐 " : ""}${actLab}</span><span class="cand-eff">${effTxt}</span>`;
+      btn.title = `落点：${actLab}｜影响：${effTxt}`;
       const cells = c.action.match(/[A-E][1-5]/g) || [];
       const pcNow = S.state.current_piece;
       const nums = cells.length === 2 ? [pcNow.num1, pcNow.num2] : [pcNow.num1];
@@ -815,52 +881,51 @@ async function refreshCandidates() {
           const el = document.querySelector(`[data-cell="${lab}"]`);
           if (el) { el.classList.add("preview", "v" + nums[i]); el.textContent = nums[i]; }
         });
-        const hi = $("hoverInfo");
-        if (hi) {
-          let t = `预计 ${c.delta>0 ? "+"+c.delta+" 分" : "不加分"}`;
-          if (c.blasts) t += " · 星爆";
-          if (oc) t += ` · 下回合 <b>${Math.round(oc.merge_pct)}%</b> 能合并`;
-          if (oc && oc.blast_pct > 0) t += ` · <b style="color:#ff8f7d">⚠ ${Math.round(oc.blast_pct)}% 炸星</b>`;
-          if (oc && oc.death_pct > 0) t += ` · <b style="color:#ff8f7d">⚠ ${Math.round(oc.death_pct)}% 走投无路</b>`;
-          hi.innerHTML = t;
-        }
+        const cd = $("candDetail");
+        if (cd) cd.textContent = `${actLab}：预计 ${c.delta>0 ? "+"+c.delta+" 分" : "不加分"}${c.blasts ? " · 会炸星" : ""}`;
         fetchHoverInfo(c.action);
       };
       btn.onmouseleave = () => {
-        clearImpact();
-        cells.forEach((lab, i) => {
-          const el = document.querySelector(`[data-cell="${lab}"]`);
-          if (el) { el.classList.remove("preview", "v" + nums[i]); el.textContent = ""; }
-        });
-        const hi = $("hoverInfo"); if (hi) hi.textContent = "";
+        cleanBoardPreview();
+        const cd = $("candDetail");
+        if (cd) cd.textContent = "把鼠标停在某个候选上，这里会说明它的影响；点候选直接落子。";
       };
       btn.onclick = () => chipPlace(c.action);
-      chips.appendChild(btn);
+        chips.appendChild(btn);
     });
-    document.body.classList.add("has-strip");
-  } catch(e) { document.body.classList.remove("has-strip"); }
+  } catch(e) {}
 }
 
 async function chipPlace(actionStr) {
-  const cells = actionStr.match(/[A-E][1-5]/g) || [];
-  if ($("confirmToggle").checked && cells.length === 2) {
-    selected = cells[0]; pendingPair = cells; render(false); await refreshPreview(); return;
-  }
-  selected = null; pendingPair = null; hoverPair = null;
-  if (mode !== "manual") setMode("manual");
+  if (mode !== "manual") { setMode("manual"); stopAuto(); }
+  clearTimeout(hoverTimer); cleanBoardPreview();  // 先取消未完成的预览并清残留，防旧数字画到新盘面
+  for (let i = 0; i < 60 && animating; i++) await new Promise(r => setTimeout(r, 120));  // 上一步动画没播完时排队等一下，不吞点击
+  selected = null; pendingPair = null; hoverPair = null; $("confirmBar").style.display = "none";
   try { await doRequest(() => api("/api/action", {action: actionStr})); }
   catch(e) { $("status").textContent = e.message; { const hi = $("hoverInfo"); if (hi) hi.textContent = e.message; } sfxError(); }
 }
 
 let impactTouched = [];
 function clearImpact() {
-  for (const rec of impactTouched) {
+  for (const rec of [...impactTouched].reverse()) {  // 逆序还原：同一格被摸两次时以第一次记录的原值收尾
     rec.el.classList.remove(...rec.added);
     rec.removed.forEach(c => rec.el.classList.add(c));
     rec.el.textContent = rec.text;
   }
   impactTouched = [];
   const z = $("blastZone"); if (z) z.style.display = "none";
+}
+// 清掉棋盘上所有预览残留（悬停预览数字/类），按真实盘面还原每个格子
+function cleanBoardPreview() {
+  clearImpact();
+  if (!S || !S.state) return;
+  document.querySelectorAll("td.cell.preview").forEach(el => {
+    const [x, y] = lab2xy(el.dataset.cell), rv = S.state.grid[y][x];
+    el.classList.remove("preview");
+    [...el.classList].filter(c => /^v\d$/.test(c)).forEach(c => el.classList.remove(c));
+    if (rv === 7) el.classList.add("star"); else if (rv !== 0) el.classList.add("v" + rv);
+    el.textContent = rv === 0 ? "" : (rv === 7 ? "★" : rv);
+  });
 }
 function applyImpact(pv) {
   clearImpact();
@@ -909,11 +974,12 @@ function applyImpact(pv) {
 }
 
 function fetchHoverInfo(actionStr) {
-  const el = $("hoverInfo");
+  const el = (mode === "manual" && $("candDetail")) || $("hoverInfo");  // 说明跟候选走，不放棋盘下
   if (!el || !S.state) return;
-  document.body.classList.add("has-strip");
-  const key = actionStr + "@" + S.state.turn + ":" + S.state.score;
+  const pcNow = S.state.current_piece;
+  const key = actionStr + "@" + S.state.turn + ":" + S.state.score + ":" + (pcNow ? pcNow.kind + pcNow.num1 + "-" + (pcNow.num2 || 0) : "-") + ":" + S.state.grid.flat().join(",");
   const show = pv => {
+    if (key !== actionStr + "@" + S.state.turn + ":" + S.state.score + ":" + (S.state.current_piece ? S.state.current_piece.kind + S.state.current_piece.num1 + "-" + (S.state.current_piece.num2 || 0) : "-") + ":" + S.state.grid.flat().join(",")) return;  // 盘面已变（刚落子/重抽）：旧预览作废，不往新盘面画
     if (!pv.action_ok) { el.textContent = `放不下：${pv.error_message || "不合法"}`; return; }
     applyImpact(pv);
     const evs = pv.events || [];
@@ -921,54 +987,8 @@ function fetchHoverInfo(actionStr) {
     const booms = evs.filter(e => e.type === "explosion");
     let t = `${fmtAct2(actionStr)}：${pv.score_delta>0 ? "+"+pv.score_delta+" 分" : "不加分"}`;
     merges.forEach(m => { t += ` · 合并 ${m.source_num}→${m.new_num}`; });
-    booms.forEach(x => {
-      const hiN = (x.blast_cleared || []).filter(b => b.num >= 5).length;
-      t += ` · 星爆@${x.center} 清${x.blast_cleared_count}格（高价值5/6有${hiN}块）`;
-    });
-    // 局势变化：空格 / 听牌种类 / 星星最近距离 / 最大空地（前→后）
-    const met = g => {
-      let empty = 0; const cells = [];
-      for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) if (g[y][x] === 0) { empty++; cells.push([x,y]); }
-      const seen = new Set(); let largest = 0;
-      for (const [sx, sy] of cells) {
-        const k0 = sx+","+sy; if (seen.has(k0)) continue;
-        let sz = 0; const st2 = [[sx, sy]]; seen.add(k0);
-        while (st2.length) { const [x,y] = st2.pop(); sz++;
-          [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy]) => { const nx=x+dx, ny=y+dy, kk=nx+","+ny;
-            if (nx>=0&&nx<5&&ny>=0&&ny<5&&g[ny][nx]===0&&!seen.has(kk)) { seen.add(kk); st2.push([nx,ny]); } }); }
-        largest = Math.max(largest, sz);
-      }
-      const cov = new Set();
-      const hasE = (x,y) => [[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy]) => { const nx=x+dx, ny=y+dy; return nx>=0&&nx<5&&ny>=0&&ny<5&&g[ny][nx]===0; });
-      for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) {
-        const v = g[y][x]; if (!v) continue;
-        for (const [dx,dy] of [[1,0],[0,1]]) {
-          const nx=x+dx, ny=y+dy;
-          if (nx<5&&ny<5&&g[ny][nx]===v&&(hasE(x,y)||hasE(nx,ny))) cov.add(v);
-        }
-      }
-      const stars = [];
-      for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) if (g[y][x] === 7) stars.push([x,y]);
-      let sd = null;
-      for (let i = 0; i < stars.length; i++) for (let j = i+1; j < stars.length; j++)
-        sd = sd === null ? Math.abs(stars[i][0]-stars[j][0])+Math.abs(stars[i][1]-stars[j][1])
-                         : Math.min(sd, Math.abs(stars[i][0]-stars[j][0])+Math.abs(stars[i][1]-stars[j][1]));
-      return {empty, cov: cov.size, sd, largest};
-    };
-    const m0 = met(S.state.grid), m1 = met(pv.grid);
-    const dParts = [];
-    if (m1.empty !== m0.empty) dParts.push(`空格 ${m0.empty}→${m1.empty}`);
-    if (m1.cov !== m0.cov) dParts.push(`听牌 ${m0.cov}→${m1.cov}种`);
-    if (m0.sd !== null && m1.sd !== null && m0.sd !== m1.sd) dParts.push(`星距 ${m0.sd}→${m1.sd}`);
-    else if (m0.sd === null && m1.sd !== null) dParts.push(`星距 -→${m1.sd}`);
-    if (m1.largest !== m0.largest) dParts.push(`最大空地 ${m0.largest}→${m1.largest}`);
-    if (dParts.length) t += ` · ` + dParts.join(" · ");
-    const oc = pv.outlook;
-    if (oc) {
-      t += ` · 下回合 <b>${Math.round(oc.merge_pct)}%</b> 能合并`;
-      if (oc.blast_pct > 0) t += ` · <b style="color:#ff8f7d">⚠ ${Math.round(oc.blast_pct)}% 炸星</b>`;
-      if (oc.death_pct > 0) t += ` · <b style="color:#ff8f7d">⚠ ${Math.round(oc.death_pct)}% 走投无路</b>`;
-    }
+    booms.forEach(x => { t += ` · 星爆清${x.blast_cleared_count}格`; });
+    // 只说确定的落子结果（得多少分、合并/星爆什么），不再堆变化数字和概率
     el.innerHTML = t;
   };
   if (previewCache[key]) { show(previewCache[key]); return; }
@@ -979,32 +999,83 @@ function fetchHoverInfo(actionStr) {
 }
 
 function drawChart() {
-  const cv = $("chart"), ctx = cv.getContext("2d");
+  const cv = $("chart");
+  const dpr = window.devicePixelRatio || 1;
+  if (cv.clientWidth > 0) { cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr); }
+  const ctx = cv.getContext("2d");
   const W = cv.width, H = cv.height;
   ctx.clearRect(0,0,W,H);
   const pts = S.points || [];
-  ctx.fillStyle = "#6b7488"; ctx.font = "20px sans-serif";
-  if (pts.length < 2) { ctx.fillText("走几步后，这里会画出每回合得分", 12, H/2 + 7); return; }
+  ctx.fillStyle = "#8b93a5"; ctx.font = `${20*dpr}px sans-serif`;
+  if (pts.length < 2) { ctx.fillText("得分曲线（走几步后显示总分趋势与星爆节点）", 14, H/2 + 7*dpr); return; }
   const deltas = pts.map((p,i) => i === 0 ? 0 : p[1] - pts[i-1][1]);
-  const maxD = Math.max(...deltas, 1), maxT = Math.max(...pts.map(p=>p[0]), 1);
-  const bw = Math.max(2, (W-24) / maxT);
-  pts.forEach(([t, sc, k], i) => {
-    const d = deltas[i];
-    if (d <= 0) return;
-    const x = 12 + (W-24) * t / maxT;
-    const h = (H-30) * d / maxD;
-    ctx.fillStyle = (k && k.includes("B")) ? "#ff5470" : (k && k.includes("M")) ? "#ffd34d" : "#4da3ff";
-    ctx.fillRect(x - bw/2, H-14-h, Math.max(2, bw-1), h);
+  const maxD = Math.max(...deltas, 1);
+  const maxS = Math.max(...pts.map(p=>p[1]), 1);
+  const maxT = Math.max(...pts.map(p=>p[0]), 1);
+  const padL = 14*dpr, padR = 14*dpr, padT = 34*dpr, padB = 20*dpr;
+  const cw = W - padL - padR, ch = H - padT - padB;
+  const xOf = t => padL + cw * t / maxT;
+  const yOf = sc => padT + ch * (1 - sc / maxS);
+
+  // 底部事件柱（金=合并，红=星爆）：长局时按回合分桶聚合，避免柱子挤成发丝线
+  let blastCnt = 0;
+  pts.forEach(([, , k]) => { if (k && k.includes("B")) blastCnt++; });
+  const NB = 90, bucket = Math.max(1, Math.ceil(maxT / NB));
+  const bins = new Map();
+  pts.forEach(([t, , k], i) => {
+    const d = deltas[i]; if (d <= 0) return;
+    const bi = Math.floor(t / bucket), b = bins.get(bi) || {d: 0, blast: false, merge: false, t0: t};
+    b.d = Math.max(b.d, d); b.t0 = Math.min(b.t0, t);
+    if (k && k.includes("B")) b.blast = true; else if (k && k.includes("M")) b.merge = true;
+    bins.set(bi, b);
   });
-  ctx.fillStyle = "#9aa3b5";
-  ctx.fillText(`单回合最高 +${maxD} 分 · 金=合并 红=星爆`, 12, 22);
+  const bw = Math.max(3*dpr, cw / Math.max(1, Math.ceil(maxT / bucket)));
+  bins.forEach(b => {
+    const bh = (ch * 0.42) * b.d / maxD;
+    ctx.fillStyle = b.blast ? "rgba(255,84,112,0.85)" : b.merge ? "rgba(255,211,77,0.55)" : "rgba(77,163,255,0.4)";
+    ctx.fillRect(xOf(b.t0) - bw/2, padT + ch - bh, Math.max(2*dpr, bw-1*dpr), bh);
+  });
+  // X 轴回合刻度（每约 1/4 一个）
+  ctx.fillStyle = "#8b93a5"; ctx.font = `${15*dpr}px sans-serif`;
+  ctx.textAlign = "left";
+  for (let q = 0; q <= 3; q++) {
+    const t = Math.round(maxT * q / 4);
+    ctx.fillText(`${t}`, xOf(t), H - 4*dpr);
+  }
+  ctx.textAlign = "right";
+  ctx.fillText(`${maxT} 回合`, W - padR, H - 4*dpr);
+  ctx.textAlign = "left";
+
+  // 累计总分折线
+  ctx.beginPath();
+  pts.forEach(([t, sc], i) => {
+    const x = xOf(t), y = yOf(sc);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.strokeStyle = "#60a5fa";
+  ctx.lineWidth = 2 * dpr;
+  ctx.stroke();
+
+  // 星爆节点圆点
+  pts.forEach(([t, sc, k]) => {
+    if (k && k.includes("B")) {
+      ctx.beginPath();
+      ctx.arc(xOf(t), yOf(sc), 3.5*dpr, 0, Math.PI * 2);
+      ctx.fillStyle = "#ff5470";
+      ctx.fill();
+    }
+  });
+
+  const curS = pts[pts.length - 1][1];
+  ctx.fillStyle = "#cfd6e4"; ctx.font = `${16*dpr}px sans-serif`;
+  ctx.fillText(`总分 ${curS} · 星爆 ${blastCnt} · 单步最高 +${maxD} · 红点=星爆 金柱=合并`, 14*dpr, 22*dpr);
 }
 
 function fillPolicies() {
   const names = S.policies || {};
   $("policy").innerHTML = Object.entries(names).map(([k,v]) => `<option value="${k}">${v}</option>`).join("");
   $("batchPolicy").innerHTML = (S.batch_policies || []).map(k => `<option value="${k}">${names[k] || k}</option>`).join("");
-  $("policy").value = "td";
+  $("policy").value = names.v31_m2 ? "v31_m2" : (Object.keys(names)[0] || "");
 }
 
 function setMode(m) {
@@ -1013,22 +1084,45 @@ function setMode(m) {
   document.body.classList.toggle("manual", m === "manual");
   $("modeManual").classList.toggle("active", m === "manual");
   $("modeDemo").classList.toggle("active", m === "demo");
+  if (typeof S !== "undefined" && S) { render(false); if (m === "manual") refreshCandidates(); }
 }
+const SVG_SND_ON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>';
+const SVG_SND_OFF = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 6 6M22 9l-6 6"/></svg>';
 $("soundBtn").onclick = () => {
   muted = !muted;
-  $("soundBtn").textContent = muted ? "🔇" : "🔊";
+  $("soundBtn").innerHTML = muted ? SVG_SND_OFF : SVG_SND_ON;
   if (!muted) sfxPlace();
 };
+$("rulesBtn").onclick = ev => {
+  ev.stopPropagation();
+  const p = $("rulesPanel");
+  p.style.display = p.style.display === "block" ? "none" : "block";
+};
+document.addEventListener("click", ev => {
+  const p = $("rulesPanel");
+  if (p && p.style.display === "block" && !p.contains(ev.target)) p.style.display = "none";
+});
 
 async function startNew(seedVal) {
   stopAuto(); selected = null; pendingPair = null; hoverPair = null; lastPieceKey = null; lastScore = 0;
   $("confirmBar").style.display = "none";
   S = await api("/api/new", {seed: seedVal});
+  if (S && S.state && S.state.seed != null) $("seed").value = S.state.seed;
   render(false);
   refreshCandidates();
 }
+$("seedMode").onchange = () => {
+  const fixed = $("seedMode").value === "fixed";
+  $("seed").title = fixed ? "固定种子：每次点开新局都使用这个编号" : "当前局编号（随机模式下每次点开新局会自动换新号）";
+};
 $("newBtn").onclick = async () => {
-  const seed = $("seed").value === "" ? null : Number($("seed").value);
+  let seed;
+  if ($("seedMode").value === "random") {
+    seed = 10000 + Math.floor(Math.random() * 89999);
+    $("seed").value = seed;
+  } else {
+    seed = $("seed").value === "" ? null : Number($("seed").value);
+  }
   await startNew(seed);
 };
 $("againSameBtn").onclick = async () => {
@@ -1085,12 +1179,12 @@ $("nextEventBtn").onclick = async () => {
 };
 $("deepBtn").onclick = async () => {
   const box = $("deepResults");
+  const clr = $("clearDeepBtn");
   box.innerHTML = `<span class="hint">深度比较计算中（2步搜索，约1-2秒）…</span>`;
-  document.body.classList.add("has-strip");
   try {
     const d = await api("/api/deep-compare", {leaf: "learned2"});
     box.innerHTML = "";
-    (d.candidates || []).forEach((c, i) => {
+    (d.candidates || []).slice(0, 4).forEach((c, i) => {
       const b = document.createElement("button");
       b.className = "cand-chip";
       b.textContent = `#${i+1} ${fmtAct2(c.action)} · 期望${Math.round(c.q)}${c.delta>0 ? " · +"+c.delta+"分" : ""}${c.blast_pct>0 ? " · ⚠"+Math.round(c.blast_pct)+"%炸星" : ""}${c.death_pct>0 ? " · ⚠"+Math.round(c.death_pct)+"%走投无路" : ""}`;
@@ -1099,8 +1193,15 @@ $("deepBtn").onclick = async () => {
       box.appendChild(b);
     });
     if (!(d.candidates || []).length) box.innerHTML = `<span class="hint">没有候选（对局已结束？）</span>`;
+    if (clr) clr.style.display = "inline-block";
   } catch(e) { box.innerHTML = `<span class="hint">深度比较失败：${e.message}</span>`; }
 };
+if ($("clearDeepBtn")) {
+  $("clearDeepBtn").onclick = () => {
+    $("deepResults").innerHTML = "";
+    $("clearDeepBtn").style.display = "none";
+  };
+}
 $("batchBtn").onclick = async () => {
   $("batchBtn").disabled = true;
   $("batchStats").textContent = "批量运行中，请稍候…";
@@ -1139,6 +1240,7 @@ $("batchBtn").onclick = async () => {
   catch(e) { S = await api("/api/new", {seed: 1001}); }
   fillPolicies();
   setMode(mode);
+  if (S.state && S.state.seed != null) $("seed").value = S.state.seed;
   lastScore = S.state ? S.state.score : 0;
   render(false);
   refreshCandidates();
