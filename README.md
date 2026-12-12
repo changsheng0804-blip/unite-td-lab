@@ -1,4 +1,4 @@
-# UNITE! — A 5×5 Puzzle Game, and How We Trained an AI from 100 to 5,000+ Points
+# UNITE! — One small board, from grabbing the next point to planning ahead
 
 [中文版](README.zh-CN.md)
 
@@ -25,9 +25,9 @@ This repository tracks four stages of teaching an AI to master the board — fro
 | Stage | How the AI plays | Avg Score | Why the gap? |
 |---|---|---:|---|
 | **1. Pure greedy** | Always grabs the most points right now, ignoring the future | ~100 | Blocks itself and dies quickly |
-| **2. Hand-written rules** | Human heuristics (keep high tiles centered, preserve space, build stars) | ~2,150 | Knows the basics, but rigid formulas break in messy endgames |
+| **2. Hand-written, then evolved rules** | Human heuristics (keep high tiles centered, preserve space, build stars), tuned by evolution | ~2,150 | Knows the basics, but formulas break in messy endgames |
 | **3. Machine learning (self-play)** | No hand-written formulas — plays millions of games against itself to learn board intuition | ~3,300 | Intuition learned from real endings beats hand-tuned rules |
-| **4. Intuition + deeper lookahead** | Same learned weights (no retraining), plus 4–5 step lookahead when space gets tight and smarter rerolls | **5,000+**<br>(max 28,807) | Strong intuition + deep search avoids dead ends |
+| **4. Intuition + deeper lookahead** | Same learned weights (no retraining), plus 4–5 step lookahead when space gets tight and smarter rerolls | **5,000+**<br>(graduation-deal max 28,807) | Strong intuition + deep search avoids dead ends |
 
 The browser demo runs Stage 4 live. You can watch it chain starbursts, or pause at any moment and play the exact same deck yourself.
 
