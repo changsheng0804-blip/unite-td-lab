@@ -1,127 +1,87 @@
-# UNITE! — a small game you can play, and a hard question for AI
+# UNITE! — A 5×5 Puzzle Game, and How We Trained an AI from 100 to 5,000+ Points
 
 [中文版](README.zh-CN.md)
 
-This repository is the story of one small board, learned in four steps:
-
-1. **Rules first.** A greedy player that only grabs points in front of it
-   dies within a few dozen moves.
-2. **Hand-tuned, then evolved rules** learned to cluster matching tiles and
-   save stars for the right moment (≈2150 points).
-3. **Self-play learning.** Instead of copying human scores, the AI played
-   millions of games against itself and learned judgment from real endings
-   (≈3309 at the same search depth).
-4. **Refinement without retraining.** Better search, pruning, and reroll
-   timing on the *same* learned weights took it to **5052.9** (deepest
-   search, blind deals).
-
-You can watch that final AI play — or play the board yourself — right in
-your browser (link in Part 1). **Part 1 is a playable game; Part 2 is the
-research the game made possible.** You can use Part 1 without reading Part 2.
+**[👉 Play right in your browser (no install, includes the 5,000+ point AI)](https://changsheng0804-blip.github.io/unite-td-lab/)**
 
 ---
 
-## Part 1 — Play the game
+## What is this game?
 
-A 5×5 puzzle: every turn you place a dealt tile (or two tiles) on the board.
-Three or more connected equal numbers merge upward (1→2→…→6→★); three
-connected stars explode a 3×3 area clear. You get 3 rerolls per game.
-The board filling up ends the game. Full rules:
-[`game/MECHANICS.md`](game/MECHANICS.md) ·
-[中文版](game/MECHANICS.zh-CN.md) ·
-standalone game guide: [`game/README.md`](game/README.md)
+A simple-to-learn, hard-to-master 5×5 number-merging puzzle:
+- Each turn you are dealt **1 or 2** numbered tiles (1–6) to place on empty cells.
+- **Three or more connected matching numbers** merge upward (`1 → 2 → … → 6 → ★`).
+- **Three connected stars (★)** trigger a starburst, clearing a 3×3 area for big points.
+- You get **3 rerolls** per game. When the board fills up, the game ends.
 
-**Play it in your browser (no install)** — the visual test bench is published as a
-static page: <https://changsheng0804-blip.github.io/unite-td-lab/> — manual play,
-candidate comparison, and the V3.1 champion AI auto-playing (the same C core
-compiled to WebAssembly; batch evaluation remains in the local Python version,
-[`muse_ember_test/game_ui/`](muse_ember_test/game_ui/README.md)).
+Anyone can learn the rules in 10 seconds, but scoring thousands of points is tough because random deals can easily trap key cells. Full rules: [`game/MECHANICS.md`](game/MECHANICS.md).
 
-**Play it yourself in a terminal** (no build needed for this):
+---
 
-```sh
-python3 play_cli.py
-# type a cell like C3 (single), C3 D3 (two tiles), or reroll
-```
+## How we trained the AI step by step
 
-**Play it from code** (the game is a plain Python library):
+This repository tracks four stages of teaching an AI to master the board — from dying in a few dozen moves to averaging **5,000+ points**:
 
-```python
-from engine import RandomPolicy, UniteEngine
+| Stage | How the AI plays | Avg Score | Why the gap? |
+|---|---|---:|---|
+| **1. Pure greedy** | Always grabs the most points right now, ignoring the future | ~100 | Blocks itself and dies quickly |
+| **2. Hand-written rules** | Human heuristics (keep high tiles centered, preserve space, build stars) | ~2,150 | Knows the basics, but rigid formulas break in messy endgames |
+| **3. Machine learning (self-play)** | No hand-written formulas — plays millions of games against itself to learn board intuition | ~3,300 | Intuition learned from real endings beats hand-tuned rules |
+| **4. Intuition + deeper lookahead** | Same learned weights (no retraining), plus 4–5 step lookahead when space gets tight and smarter rerolls | **5,000+**<br>(max 28,807) | Strong intuition + deep search avoids dead ends |
 
-eng = UniteEngine(seed=42)          # same seed = same deals, every time
-pol = RandomPolicy(seed=0)          # swap in your own player here
-while not eng.game_over:
-    eng.step(pol.select_action(eng))
-print(eng.score, eng.turn)          # final score, turns survived
-```
+The browser demo runs Stage 4 live. You can watch it chain starbursts, or pause at any moment and play the exact same deck yourself.
 
-**Let an AI play it** (text in, text out — no engine objects leak):
+---
 
-```python
-from engine import UniteEnv
+## How does the AI actually work? (Lightweight machine learning, not an LLM)
 
-env = UniteEnv(seed=42)
-print(env.observe())                 # board + hand + score, as text
-print(env.step(env.legal_actions()[0]))  # reply is a step-by-step explanation
-```
+It is not a giant neural network or LLM — it uses classic, ultra-fast **reinforcement learning (TD self-play with N-tuple lookup tables)**:
 
-For tool-using agents there is also an MCP server
-(`python3 -m engine.mcp_server --tier 2 --seeds 1001-1020`); see `MCP.md`.
-A built-in audit can statistically catch agents that peek at future deals.
+1. **A compact "intuition notebook"**: The 5×5 board is split into small local shapes (like 2×2 blocks and 4-cell lines), each mapped to a score table (only a few hundred KB total).
+2. **Millions of self-play games**: Patterns that lead to high scores get rewarded; patterns that lead to early death get penalized. Over millions of games, the table becomes sharp board intuition.
+3. **Lookahead search**: On each turn, the AI simulates future random deals several moves ahead and picks the move with the best expected outcome.
 
-## Part 2 — Execution and judgment: what this game can (and cannot) teach AI
+Because it is just fast C table lookups + search (compiled to WebAssembly), it runs smoothly right inside your browser with zero backend required.
 
-[`research/README.md`](research/README.md) · [中文版](research/README.zh-CN.md)
+---
 
-Scope first: using AI fails in three ways — not knowing what is wanted,
-knowing the goal but executing it badly over a long horizon, and being
-unable to verify the result. Part 2 studies the **middle layer** (plus
-verification), not intent understanding.
+## 3 biggest takeaways
 
-This game trains exactly that layer: it can only be played well with
-global planning — no local greed, different guiding principles per stage,
-constant trade-offs between following the plan and abandoning it to
-survive. Today's AI left to itself does the opposite (greedy per step, no
-global view, drifting from its own plan) and dies quickly. Part 2 tests
-five ways to lend it those abilities from outside — externalize the state,
-write stage guidelines into the scorer, externalize lookahead into search,
-split architect from executor with an error atlas, and learn judgment from
-millions of real outcomes (**3309.6 vs 2150.7** for the hand-written
-champion at equal depth, Mode 2, blind seeds 1001–1100). Later generations
-kept that protocol: V3 at Mode 4 reached 4444.2, and V3.1 — zero-retraining
-search optimization on the V3 weights — reached **5052.9** on the same blind
-seeds and **5023.8** on graduation deals (2001–2100) at Mode 4. The
-transferable payload is the method, not the
-tuned numbers — and the boundary matters: intent, values and changing
-rules are outside what this laboratory can teach.
+1. **Short-term greed kills**: The real secret isn't grabbing points every turn — it's **keeping options open** so you don't die to a streak of bad deals.
+2. **Self-play beats human rules**: Humans struggle to judge whether a move will cause a deadlock 5 turns later; millions of self-play games learn that balance naturally.
+3. **Good intuition + selective deep search = a huge leap**: Fast moves on an open board, deeper lookahead in tight endgames — jumping from 3,300 to 5,000+ on the exact same weights.
 
-## Build & test
+---
 
-```sh
-sh scripts/build.sh                      # build the C accelerators (optional for basic play)
-python3 -m unittest discover -s tests    # 36 tests
-```
+## Run locally
 
-Python 3.10+, standard library only. Primary platform macOS/Apple Silicon;
-Linux builds with `-O3` (see `scripts/build.sh`).
+- **Play in your terminal** (Python 3.10+, standard library only):
+  ```sh
+  python3 play_cli.py
+  # Enter coordinates like C3 (single), C3 D3 (double), or reroll
+  ```
+- **Run the full local visual bench** (sound effects, multi-generation AI comparison, batch stats):
+  ```sh
+  sh scripts/build.sh
+  python3 -m muse_ember_test.game_ui.server --port 8765
+  ```
+- **Run tests**:
+  ```sh
+  python3 -m unittest discover -s tests
+  ```
+- **Use as a Python library or MCP server for LLM agents**: see [`game/README.md`](game/README.md) and [`MCP.md`](MCP.md).
+
+---
 
 ## Repository map
 
-| Path | What it is |
+| Path | What's inside |
 |---|---|
-| `game/` | **Part 1:** playable game guide + full rules (bilingual) |
-| `engine/`, `benchmark.py`, `play_cli.py`, `endgame_extractor.py`, `datasets/`, `tests/`, `tools/` | Simulator, baselines, benchmark, puzzles, tests |
-| `research/` | **Part 2:** research index (bilingual) |
-| `learned_leaf_exp/` | The self-play TD learned leaf + its V3.1 champion (the browser demo's auto-play AI) |
-| `muse_ember_test/` | Reconnaissance funnel: screens, dose sweeps, R3/R4 confirmations, error atlas |
-| `evolution/` | Earlier hand-evolved scorer genomes |
-| `tradeoff_exp/` | Connectivity ablation (negative result, kept on purpose) |
+| `game/` | Full game rules & standalone guide (bilingual) |
+| `engine/`, `play_cli.py`, `tests/` | Core game engine, CLI mode, and automated tests |
+| `learned_leaf_exp/` | Self-play ML training code, final 5,000+ weights, and eval reports |
+| `muse_ember_test/game_ui/` | Local visual test bench (source for the web demo) |
+| `evolution/` | Earlier rule-based and evolved AI versions |
+| `research/` | Full experiment logs and methodology notes (for deep dives) |
 
-## Caveats
-
-- Rules come from reverse engineering the original app and have not yet
-  been validated against real-device traces (`game/MECHANICS.md` header).
-- Seed protocol: tuning on 1–99, reporting on 1001+, graduation on 2001+;
-  use a fresh range (e.g. 31001+) for any new "untouched" claim.
-- MIT licensed — see `LICENSE`.
+*Note: Game mechanics are reverse-engineered. MIT licensed — see [`LICENSE`](LICENSE).*
