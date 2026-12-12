@@ -1,0 +1,396 @@
+/* 静态版本地引擎：规则与本地 Python 版一致（合并/星爆/发牌概率），接口形状与服务端对齐，
+   界面代码不用改即可在浏览器里直接运行。策略含手工规则(局势健康)/贪心/随机；
+   V3.1 神经策略将以 WASM 形式接入（见 README）。 */
+(function () {
+  "use strict";
+  const COLS = "ABCDE";
+  const idx2lab = i => COLS[i % 5] + (Math.floor(i / 5) + 1);
+  const lab2idx = lab => COLS.indexOf(lab[0]) + (Number(lab[1]) - 1) * 5;
+  const NB = [];
+  for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) {
+    const a = [];
+    [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]].forEach(([nx, ny]) => { if (nx >= 0 && nx < 5 && ny >= 0 && ny < 5) a.push(ny * 5 + nx); });
+    NB.push(a);
+  }
+  const AREA = [];
+  for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) {
+    const a = [];
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const nx = x + dx, ny = y + dy;
+      if (nx >= 0 && nx < 5 && ny >= 0 && ny < 5) a.push(ny * 5 + nx);
+    }
+    AREA.push(a);
+  }
+  const COLMAJOR = [];
+  for (let x = 0; x < 5; x++) for (let y = 0; y < 5; y++) COLMAJOR.push(y * 5 + x);
+
+  let G = null;            // 当前对局状态
+  let snapshots = [];      // 撤销栈
+  let points = [[0, 0, ""]];
+  let lastEvents = [], lastAnalysis = null;
+
+  function rngNext(st) {
+    st.rngState = (st.rngState + 0x6D2B79F5) | 0;
+    let t = Math.imul(st.rngState ^ (st.rngState >>> 15), 1 | st.rngState);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  function hasAdjPair(g) {
+    for (let i = 0; i < 25; i++) if (g[i] === 0) for (const n of NB[i]) if (n > i && g[n] === 0) return true;
+    return false;
+  }
+  function adjPairCount(g) {
+    let c = 0;
+    for (let i = 0; i < 25; i++) if (g[i] === 0) for (const n of NB[i]) if (n > i && g[n] === 0) c++;
+    return c;
+  }
+  function spawnPiece(st) {
+    st.turnRerolls = st.turnRerolls || 0;
+    if (!hasAdjPair(st.grid)) return { kind: "single", num1: 1 + Math.floor(rngNext(st) * 6), num2: null, direction: 0 };
+    if (rngNext(st) < 2 / 3) {
+      const n1 = 1 + Math.floor(rngNext(st) * 6);
+      const rest = [1, 2, 3, 4, 5, 6].filter(v => v !== n1);
+      const n2 = rest[Math.floor(rngNext(st) * 5)];
+      return { kind: "double", num1: n1, num2: n2, direction: rngNext(st) < 0.5 ? 0 : 1 };
+    }
+    return { kind: "single", num1: 1 + Math.floor(rngNext(st) * 6), num2: null, direction: 0 };
+  }
+  function cloneState(st) {
+    return {
+      grid: st.grid.slice(), tags: st.tags.slice(), tagCounter: st.tagCounter,
+      score: st.score, turn: st.turn, turnRerolls: st.turnRerolls,
+      rerollsLeft: st.rerollsLeft, seed: st.seed, rngState: st.rngState,
+      piece: st.piece ? { ...st.piece } : null, gameOver: st.gameOver,
+      stats: { ...st.stats },
+    };
+  }
+  function newGame(seed, rerolls) {
+    const sd = (seed === null || seed === undefined || seed === "") ? (Date.now() % 100000000) : Number(seed);
+    G = {
+      grid: new Array(25).fill(0), tags: new Array(25).fill(0), tagCounter: 100,
+      score: 0, turn: 0, turnRerolls: 0, rerollsLeft: rerolls || 3,
+      seed: sd, rngState: (sd >>> 0) || 1, piece: null, gameOver: false,
+      stats: { totalMerges: 0, starMerges: 0, maxTile: 0, totalCellsPlaced: 0 },
+    };
+    G.piece = spawnPiece(G);
+    snapshots = []; points = [[0, 0, ""]]; lastEvents = []; lastAnalysis = null;
+  }
+  function grid2d(g) { const out = []; for (let y = 0; y < 5; y++) out.push(g.slice(y * 5, y * 5 + 5)); return out; }
+
+  // 在克隆状态上落子并结算，返回 {st, events, scoreDelta, blasts, cleared}；不生成下一手牌
+  function applyPlacement(st, placements) {
+    let grid = st.grid.slice(), tags = st.tags.slice(), tagCounter = st.tagCounter;
+    let score = st.score, events = [];
+    const placed = [];
+    for (const p of placements) {
+      tagCounter += 1;
+      grid[p.idx] = p.num; tags[p.idx] = tagCounter;
+      placed.push({ cell: idx2lab(p.idx), num: p.num, tag: tagCounter });
+    }
+    events.push({ type: "placed", cells: placed });
+    let scoreDelta = 0, blasts = 0, cleared = 0;
+    const totalMerges0 = st.stats.totalMerges, starMerges0 = st.stats.starMerges;
+    let merges = 0, starMerges = 0, maxTile = st.stats.maxTile;
+    for (const p of placements) maxTile = Math.max(maxTile, p.num);
+    while (true) {
+      let mergedAny = false;
+      for (const start of COLMAJOR) {
+        const src = grid[start];
+        if (!src) continue;
+        const group = [start], seen = new Set([start]);
+        for (let h = 0; h < group.length; h++) for (const nb of NB[group[h]]) {
+          if (!seen.has(nb) && grid[nb] === src) { seen.add(nb); group.push(nb); }
+        }
+        if (group.length < 3) continue;
+        const count = group.length, delta = src * count;
+        scoreDelta += delta;
+        let target = group[0];
+        for (const gi of group) if (tags[gi] > tags[target]) target = gi;
+        merges += 1;
+        for (const gi of group) if (gi !== target) { grid[gi] = 0; tags[gi] = 0; }
+        if (src < 7) {
+          tagCounter += 1;
+          grid[target] = src + 1; tags[target] = tagCounter;
+          maxTile = Math.max(maxTile, src + 1);
+          events.push({ type: "merge", chain_step: merges, source_num: src, new_num: src + 1, cells: group.map(idx2lab), target: idx2lab(target), target_tag: tagCounter, score_delta: delta });
+        } else {
+          starMerges += 1; blasts += 1;
+          const blastList = [];
+          for (const b of AREA[target]) if (grid[b] !== 0) { blastList.push({ cell: idx2lab(b), num: grid[b] }); grid[b] = 0; tags[b] = 0; cleared += 1; }
+          events.push({ type: "explosion", chain_step: merges, star_cells: group.map(idx2lab), center: idx2lab(target), blast_cleared: blastList, blast_cleared_count: blastList.length, total_removed_count: (count - 1) + blastList.length, score_delta: delta });
+        }
+        mergedAny = true;
+        break;
+      }
+      if (!mergedAny) break;
+    }
+    const nst = cloneState(st);
+    nst.grid = grid; nst.tags = tags; nst.tagCounter = tagCounter; nst.score = score + scoreDelta;
+    nst.stats = { ...st.stats, totalMerges: totalMerges0 + merges, starMerges: starMerges0 + starMerges, maxTile, totalCellsPlaced: st.stats.totalCellsPlaced + placements.length };
+    return { st: nst, events, scoreDelta, blasts, cleared };
+  }
+
+  function placementsOf(st) {
+    const pc = st.piece, out = [];
+    if (!pc) return out;
+    const empties = [];
+    for (let i = 0; i < 25; i++) if (st.grid[i] === 0) empties.push(i);
+    if (pc.kind === "single") {
+      for (const i of empties) out.push({ kind: "single", first: i, second: -1, nums: [pc.num1] });
+    } else {
+      for (const i of empties) for (const n of NB[i]) if (n > i && st.grid[n] === 0) {
+        out.push({ kind: "pair", first: i, second: n, nums: [pc.num1, pc.num2] });
+        out.push({ kind: "pair", first: n, second: i, nums: [pc.num2, pc.num1] });
+      }
+    }
+    return out;
+  }
+  function orderedPlacements(act) {
+    // act: {kind:"single",first} | {kind:"pair",first,second}，nums 按 first/second 对应当前手牌
+    const pc = G.piece;
+    if (act.kind === "single") return [{ idx: act.first, num: pc.num1 }];
+    const raw = [{ idx: act.first, num: pc.num1 }, { idx: act.second, num: pc.num2 }];
+    const fx = act.first % 5, fy = Math.floor(act.first / 5), sx = act.second % 5, sy = Math.floor(act.second / 5);
+    if (fy === sy) raw.sort((a, b) => (a.idx % 5) - (b.idx % 5)); else raw.sort((a, b) => Math.floor(a.idx / 5) - Math.floor(b.idx / 5));
+    return raw;
+  }
+  function validate(act) {
+    if (!G || G.gameOver || !G.piece) return "游戏已结束或尚未开局";
+    if (act.kind === "reroll") return G.rerollsLeft > 0 ? null : "重抽次数已用完";
+    const cells = act.kind === "single" ? [act.first] : [act.first, act.second];
+    for (const c of cells) if (G.grid[c] !== 0) return "格子已有数字";
+    if (act.kind === "pair") {
+      const ax = act.first % 5, ay = Math.floor(act.first / 5), bx = act.second % 5, by = Math.floor(act.second / 5);
+      if (Math.abs(ax - bx) + Math.abs(ay - by) !== 1) return "双块必须放在上下或左右相邻的两个空格";
+    }
+    return null;
+  }
+  function parseAction(s) {
+    s = String(s).trim();
+    if (s === "reroll" || s === "reroll()") return { kind: "reroll" };
+    const m2 = s.match(/place_pair\(([A-E][1-5]),\s*([A-E][1-5])\)/);
+    if (m2) return { kind: "pair", first: lab2idx(m2[1]), second: lab2idx(m2[2]) };
+    const m1 = s.match(/place\(([A-E][1-5])\)/);
+    if (m1) return { kind: "single", first: lab2idx(m1[1]) };
+    const labs = s.match(/[A-E][1-5]/g) || [];
+    if (labs.length === 2) return { kind: "pair", first: lab2idx(labs[0]), second: lab2idx(labs[1]) };
+    if (labs.length === 1) return { kind: "single", first: lab2idx(labs[0]) };
+    throw new Error("无法识别的动作: " + s);
+  }
+  function fmtAction(act) {
+    return act.kind === "reroll" ? "reroll()" : act.kind === "single" ? `place(${idx2lab(act.first)})` : `place_pair(${idx2lab(act.first)}, ${idx2lab(act.second)})`;
+  }
+  function doAction(act) {
+    const err = validate(act);
+    if (err) return { ok: false, error: err };
+    snapshots.push(cloneState(G));
+    lastEvents = [];
+    if (act.kind === "reroll") {
+      G.rerollsLeft -= 1; G.turnRerolls += 1; G.stats.rerollsUsed = (G.stats.rerollsUsed || 0) + 1;
+      const old = { ...G.piece };
+      G.piece = spawnPiece(G);
+      lastEvents = [{ type: "reroll", old_piece: old, new_piece: { ...G.piece }, rerolls_left: G.rerollsLeft }];
+      lastAnalysis = { reroll: true };
+      return { ok: true };
+    }
+    const res = applyPlacement(G, orderedPlacements(act));
+    // 保留 rngState（apply 不消耗随机数，clone 已带入）；stats 合并
+    G.grid = res.st.grid; G.tags = res.st.tags; G.tagCounter = res.st.tagCounter;
+    G.score = res.st.score; G.stats = res.st.stats;
+    lastEvents = res.events.slice();
+    G.turn += 1; G.turnRerolls = 0;
+    if (!G.grid.includes(0)) { G.gameOver = true; G.piece = null; lastEvents.push({ type: "game_over", final_score: G.score, turns: G.turn }); }
+    else {
+      G.piece = spawnPiece(G);
+      lastEvents.push({ type: "next_piece", piece: { ...G.piece } });
+    }
+    const kinds = [...new Set(lastEvents.filter(e => ["merge", "explosion", "reroll"].includes(e.type)).map(e => ({ merge: "M", explosion: "B", reroll: "R" }[e.type])))].join("");
+    if (!points.length || points[points.length - 1][0] !== G.turn) points.push([G.turn, G.score, kinds]);
+    lastAnalysis = null;
+    return { ok: true };
+  }
+
+  // ---- 局势健康打分（移植自 engine/policies.py HeuristicAfterstatePolicy 的 _evaluate_board_health）----
+  function healthOf(grid) {
+    let empty = 0; const cells = [];
+    for (let i = 0; i < 25; i++) if (grid[i] === 0) { empty++; cells.push(i); }
+    if (empty === 0) return -100000;
+    const adjEmpty = adjPairCount(grid);
+    let score = empty * 38 + adjEmpty * 3.5;
+    if (empty <= 6) score -= (7 - empty) * (7 - empty) * 22;
+    let openSame = 0, deadSame = 0, bridges = 0, ladder = 0, frag = 0, tileVal = 0, centerG = 0, cluster = 0;
+    const byVal = Array.from({ length: 8 }, () => []);
+    for (let i = 0; i < 25; i++) {
+      const v = grid[i], x = i % 5, y = Math.floor(i / 5);
+      if (v === 0) {
+        const cnt = {};
+        for (const nb of NB[i]) if (grid[nb]) cnt[grid[nb]] = (cnt[grid[nb]] || 0) + 1;
+        for (const nv in cnt) if (cnt[nv] >= 2) bridges += 1 + Number(nv) * 0.4;
+        continue;
+      }
+      byVal[v].push([x, y]);
+      tileVal += v * v * 2.5;
+      const dc = Math.abs(x - 2) + Math.abs(y - 2);
+      if (v >= 5) centerG += (4 - dc) * (v - 4) * 2;
+      const nbs = NB[i];
+      const emptyNb = nbs.filter(nb => grid[nb] === 0).length;
+      let hasSame = false, hasLadder = false;
+      for (const nb of nbs) {
+        const nv = grid[nb];
+        if (nv === 0) continue;
+        if (nv === v) {
+          hasSame = true;
+          const forward = (nb % 5 > x) || (Math.floor(nb / 5) > y);
+          if (forward) {
+            const nbEmpty = emptyNb + NB[nb].filter(q => grid[q] === 0).length;
+            if (nbEmpty > 0) openSame++; else deadSame++;
+          }
+        } else if (Math.abs(nv - v) === 1 && v < 7 && nv < 7) {
+          hasLadder = true;
+          const forward = (nb % 5 > x) || (Math.floor(nb / 5) > y);
+          if (forward) ladder += 1 + Math.max(v, nv) * 0.7;
+        }
+      }
+      if (!hasSame && !hasLadder) frag += 3 + (emptyNb === 0 ? 6 : 0);
+      if (v === 7) {
+        let occ = 0;
+        for (const b of AREA[i]) if (grid[b] !== 0) occ++;
+        score += (occ - 1) * 4.5;
+      }
+    }
+    for (let v = 1; v <= 7; v++) {
+      const pts = byVal[v];
+      for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+        const d = Math.abs(pts[i][0] - pts[j][0]) + Math.abs(pts[i][1] - pts[j][1]);
+        if (d <= 2) cluster += (3 - d) * (1.2 + v * 0.3);
+      }
+    }
+    return score + openSame * 12 - deadSame * 6 + bridges * 9 + ladder * 5 + tileVal + centerG + cluster - frag;
+  }
+  function emptyOf(g) { let c = 0; for (const v of g) if (!v) c++; return c; }
+
+  const POLICIES = {
+    heuristic: "手工规则（局势健康打分）",
+    greedy: "贪心规则（只看眼前分）",
+    random: "纯随机（下限对照）",
+  };
+  function simOf(act) {
+    const pls = orderedPlacements(act);
+    return applyPlacement(G, pls);
+  }
+  function selectPolicy(key) {
+    const acts = placementsOf(G);
+    if (!acts.length) return null;
+    if (key === "random") return acts[Math.floor(Math.random() * acts.length)];
+    if (key === "greedy") {
+      let best = acts[0], bk = null;
+      for (const a of acts) {
+        const r = simOf(a), ea = emptyOf(r.st.grid);
+        const dc = Math.abs((a.first % 5) - 2) + Math.abs(Math.floor(a.first / 5) - 2);
+        const k = [r.scoreDelta, ea, -dc];
+        if (!bk || k[0] > bk[0] || (k[0] === bk[0] && (k[1] > bk[1] || (k[1] === bk[1] && k[2] > bk[2])))) { bk = k; best = a; }
+      }
+      return best;
+    }
+    // heuristic（含策略性重抽，移植自 HeuristicAfterstatePolicy）
+    let best = acts[0], bestVal = -Infinity, bestSim = null, bestDelta = 0;
+    for (const a of acts) {
+      const r = simOf(a);
+      const val = healthOf(r.st.grid) + r.scoreDelta * 6;
+      if (val > bestVal) { bestVal = val; best = a; bestSim = r; bestDelta = r.scoreDelta; }
+    }
+    if (G.rerollsLeft > 0 && bestSim) {
+      const emptyNow = emptyOf(G.grid), emptyAfter = emptyOf(bestSim.st.grid);
+      const doReroll =
+        (emptyAfter <= 2 && bestDelta === 0) ||
+        (emptyNow <= 6 && bestDelta === 0 && hasAdjPair(G.grid)) ||
+        (G.piece.kind === "double" && emptyNow <= 8 && bestDelta === 0 && (healthOf(G.grid) - bestVal) > 65);
+      if (emptyNow < 11 && !(bestDelta > 0 && emptyAfter >= 5) && doReroll) return { kind: "reroll" };
+    }
+    return best;
+  }
+
+  function publicState() {
+    if (!G) return { ok: false, error: "尚未开局" };
+    const legal = placementsOf(G).map(fmtAction);
+    if (G.piece && G.rerollsLeft > 0) legal.push("reroll()");
+    return {
+      ok: true,
+      state: {
+        seed: G.seed, initial_rerolls: 3, turn: G.turn, turn_rerolls: G.turnRerolls,
+        score: G.score, rerolls_left: G.rerollsLeft, game_over: G.gameOver,
+        grid: grid2d(G.grid), current_piece: G.piece ? { kind: G.piece.kind, num1: G.piece.num1, num2: G.piece.num2, direction: G.piece.direction || 0 } : null,
+        empty_count: emptyOf(G.grid), adjacent_empty_pairs: adjPairCount(G.grid),
+        stats: {
+          turns: G.turn, rerolls_used: G.stats.rerollsUsed || 0, rerolls_left: G.rerollsLeft,
+          total_cells_placed: G.stats.totalCellsPlaced || 0, total_merges: G.stats.totalMerges || 0,
+          star_merges: G.stats.starMerges || 0, max_tile_reached: G.stats.maxTile || 0,
+        },
+      },
+      legal, trace: "", events: lastEvents, analysis: lastAnalysis,
+      points, policies: POLICIES, batch_policies: [],
+    };
+  }
+  function candidates() {
+    const acts = placementsOf(G);
+    const rows = [];
+    for (const a of acts) {
+      const r = simOf(a);
+      const key = r.st.grid.join(",") + "|" + r.scoreDelta;
+      rows.push({
+        action: fmtAction(a), delta: r.scoreDelta, blasts: r.blasts,
+        empty_after: emptyOf(r.st.grid), stars_after: r.st.grid.filter(v => v === 7).length,
+        outlook: null, score: healthOf(r.st.grid) + r.scoreDelta * 6, _key: key,
+      });
+    }
+    rows.sort((x, y) => y.score - x.score);
+    const seen = new Set(), out = [];
+    for (const r of rows) { if (!seen.has(r._key)) { seen.add(r._key); out.push(r); } if (out.length >= 6) break; }
+    return out.map(({ _key, ...rest }) => rest);
+  }
+
+  window.localApi = function (path, body) {
+    body = body || {};
+    if (path === "/api/state") return publicState();
+    if (path === "/api/new") {
+      newGame(body.seed === undefined ? null : body.seed, body.rerolls || 3);
+      return publicState();
+    }
+    if (!G) return { ok: false, error: "尚未开局" };
+    if (path === "/api/action") {
+      const act = parseAction(body.action);
+      const r = doAction(act);
+      return r.ok ? publicState() : { ok: false, error: r.error };
+    }
+    if (path === "/api/step") {
+      const sel = selectPolicy(body.policy in POLICIES ? body.policy : "heuristic");
+      if (!sel) return { ok: false, error: "无合法动作" };
+      const r = doAction(sel);
+      return r.ok ? publicState() : { ok: false, error: r.error };
+    }
+    if (path === "/api/autoplay") {
+      const n = Math.min(Number(body.steps || 20), 500);
+      for (let i = 0; i < n && !G.gameOver; i++) { const sel = selectPolicy(body.policy in POLICIES ? body.policy : "heuristic"); if (!sel || !doAction(sel).ok) break; }
+      return publicState();
+    }
+    if (path === "/api/undo") {
+      if (snapshots.length) {
+        G = snapshots.pop();
+        while (points.length > 1 && points[points.length - 1][0] >= G.turn) points.pop();
+        lastEvents = []; lastAnalysis = null;
+      }
+      return publicState();
+    }
+    if (path === "/api/preview") {
+      const act = parseAction(body.action);
+      if (act.kind === "reroll") return { ok: false, error: "重抽不能预览" };
+      const err = validate(act);
+      if (err) return { ok: true, action_ok: false, error_message: err, score_delta: 0, events: [], grid: grid2d(G.grid), outlook: null };
+      const r = simOf(act);
+      return { ok: true, action_ok: true, error_message: "", score_delta: r.scoreDelta, events: r.events, grid: grid2d(r.st.grid), outlook: null };
+    }
+    if (path === "/api/candidates") return { ok: true, candidates: candidates() };
+    if (path === "/api/deep-compare") return { ok: true, candidates: [] };
+    return { ok: false, error: "not found: " + path };
+  };
+})();
