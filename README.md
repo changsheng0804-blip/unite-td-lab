@@ -2,9 +2,22 @@
 
 [中文版](README.zh-CN.md)
 
-This repository has two parts. **Part 1 is a playable game.**
-**Part 2 is a research topic that uses the game to ask what AI is good at.**
-You can use Part 1 without reading Part 2.
+This repository is the story of one small board, learned in four steps:
+
+1. **Rules first.** A greedy player that only grabs points in front of it
+   dies within a few dozen moves.
+2. **Hand-tuned, then evolved rules** learned to cluster matching tiles and
+   save stars for the right moment (≈2150 points).
+3. **Self-play learning.** Instead of copying human scores, the AI played
+   millions of games against itself and learned judgment from real endings
+   (≈3309 at the same search depth).
+4. **Refinement without retraining.** Better search, pruning, and reroll
+   timing on the *same* learned weights took it to **5052.9** (deepest
+   search, blind deals).
+
+You can watch that final AI play — or play the board yourself — right in
+your browser (link in Part 1). **Part 1 is a playable game; Part 2 is the
+research the game made possible.** You can use Part 1 without reading Part 2.
 
 ---
 

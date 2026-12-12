@@ -5,13 +5,18 @@
 
 ## 一句话简介（GitHub About / 对外一句话）
 
-EN: 5x5 merge-puzzle game (UNITE!) — self-play TD-learning agent research
-(V3.1 Mode 4: 5052.9 mean on blind seeds 1001–1100) with a playable
-in-browser demo running the same C core compiled to WebAssembly.
+主线（所有对外文案的叙事骨架）：一方小棋盘，把 AI 从“只看眼前分”练到“会提前布局”——
+规则 → 进化 → 自对弈学判断力 → 零重训微调。数字只挂在每一步后面，不堆术语。
 
-中文：5×5 合并棋盘游戏（UNITE!）的自对弈 TD 学习 AI 研究
-（V3.1 深算版盲测均分 5052.9，种子 1001–1100），附浏览器内可直接游玩的演示
-（与本地版相同的 C 内核编译为 WebAssembly）。
+EN: A tiny 5x5 merging puzzle that taught an AI to plan ahead: greedy rules
+die in dozens of moves (~100), hand-evolved rules reach ~2150, self-play
+learning ~3309, and zero-retraining refinement on the same weights 5052.9
+(deepest search, blind deals). Playable in your browser — you vs. the same
+C brain, compiled to WebAssembly.
+
+中文：一局 5×5 的小棋盘，把 AI 从“只看眼前分、几十回合就死”一路练到“会提前布局”：
+手写规则约 2150 → 自对弈学习约 3309 → 同一套权重零重训微调 5052.9（深算版、盲测牌）。
+这个 AI 就在浏览器里：点开能看它下，也能自己跟它下同一方棋盘。
 
 ## 数字口径（每个分数必须带选手+模式+种子集）
 
