@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可视化测试台 · 小样 v5 驾驶舱</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;overflow:hidden}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue",sans-serif;
+    background:
+      radial-gradient(900px 620px at 22% 12%,rgba(255,255,255,.85),transparent 60%),
+      radial-gradient(700px 520px at 88% 88%,rgba(190,198,220,.35),transparent 60%),
+      linear-gradient(160deg,#e9eaef 0%,#dde0e8 55%,#e6e7ec 100%);
+    color:#1d1d1f;-webkit-font-smoothing:antialiased;
+  }
+  #stage{position:absolute;left:50%;top:50%;width:1224px;height:572px;display:flex;flex-direction:column;transform:translate(-50%,-50%)}
+  button,select,input{font:inherit;font-size:13px;color:#1d1d1f;background:rgba(255,255,255,.75);
+    border:1px solid rgba(0,0,0,.12);border-radius:9px;padding:7px 13px;cursor:pointer;
+    box-shadow:0 1px 2px rgba(0,0,0,.05)}
+  button:hover{border-color:rgba(0,0,0,.22)}
+  .solid{background:#0071e3;border-color:#0071e3;color:#fff;font-weight:600;box-shadow:0 2px 8px rgba(0,113,227,.35)}
+  .ghost{background:transparent;border:0;box-shadow:none;color:#424245;border-radius:8px}
+  .ghost:hover{background:rgba(0,0,0,.05)}
+  header{height:52px;flex:none;display:flex;align-items:center;gap:14px;padding:0 18px;
+    background:rgba(246,246,248,.82);backdrop-filter:blur(20px) saturate(1.6);border-bottom:1px solid rgba(0,0,0,.09)}
+  header h1{font-size:15px;font-weight:600;margin:0;white-space:nowrap}
+  .seg{display:flex;background:rgba(0,0,0,.07);border-radius:10px;padding:2px;gap:2px}
+  .seg button{border:0;box-shadow:none;background:transparent;padding:5px 16px;border-radius:8px;color:#424245;flex:1}
+  .seg button.on{background:#fff;color:#1d1d1f;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+  .sp{flex:1}
+  .seed-tag{font-size:13px;color:#6e6e73}.seed-tag b{color:#1d1d1f;font-variant-numeric:tabular-nums}
+  /* 驾驶舱三栏：左状态 / 中棋盘 / 右分析 */
+  main{flex:1;min-height:0;display:grid;grid-template-columns:232px minmax(0,1fr) 392px;gap:12px;padding:16px}
+  .card{background:rgba(255,255,255,.78);backdrop-filter:blur(20px) saturate(1.5);
+    border:1px solid rgba(255,255,255,.65);border-radius:18px;box-shadow:0 10px 32px rgba(30,32,48,.10)}
+  /* 左栏：状态 */
+  .rail{min-width:0;min-height:0;padding:18px;display:flex;flex-direction:column}
+  .railttl{font-size:13px;font-weight:600;color:#6e6e73}
+  .bigscore{font-size:32px;font-weight:800;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+  .bigscore small{font-size:13px;font-weight:400;color:#6e6e73}
+  .statrows{margin-top:14px;border-top:1px solid rgba(0,0,0,.08)}
+  .statrows .r{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:13px}
+  .statrows .r b{font-variant-numeric:tabular-nums;font-weight:600}
+  .statrows .r .danger{color:#d70015;font-weight:700}
+  .nextbox{margin-top:16px;display:flex;align-items:center;gap:12px}
+  .nextbox .tile{width:54px;height:54px;flex:none;font-size:24px}
+  .nextbox .k{font-size:13px;color:#6e6e73}
+  .nextbox .v{font-size:13px;color:#424245}
+  .rail .field{margin-top:16px}
+  .rail .field label{display:block;font-size:13px;color:#6e6e73;margin-bottom:5px}
+  .rail .field select{width:100%}
+  .chk{font-size:13px;color:#424245;display:flex;gap:6px;align-items:center;margin-top:12px}
+  .raildemo{margin-top:auto}
+  .railmanual{display:none;margin-top:16px}
+  body.manual .railmanual{display:block}
+  body.manual .raildemo{display:none}
+  .railmanual button{width:100%;padding:10px}
+  .stylebox{margin-top:auto;padding-top:14px;border-top:1px solid rgba(0,0,0,.08)}
+  .stylebox .k{font-size:13px;color:#6e6e73;margin-bottom:7px}
+  /* 中栏：棋盘 + 下方传输条 */
+  .centercol{min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 12px 8px}
+  #boardgrid{display:grid;grid-template-columns:22px repeat(5,1fr);gap:7px;width:388px;flex:none}
+  #boardgrid .coord{font-size:13px;color:#86868b;display:flex;align-items:center;justify-content:center}
+  /* 盘面凹槽（坐标在盘外对齐，盘面只包棋子） */
+  .well{padding:14px;border-radius:22px;
+    background:linear-gradient(165deg,#efede6 0%,#e3e0d5 55%,#d8d4c7 100%);
+    border:1px solid rgba(60,55,40,.18);
+    box-shadow:inset 0 2px 10px rgba(80,70,45,.22),inset 0 -1px 0 rgba(255,255,255,.7),0 1px 0 rgba(255,255,255,.8)}
+  .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+  .tile{aspect-ratio:1;border-radius:15px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+    font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.28);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.20),0 3px 7px rgba(50,45,30,.30)}
+  .tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0) 48%)}
+  /* 新版（哑光立体，默认） */
+  .t1{background:linear-gradient(160deg,#4a6fd6,#2f4fb0 55%,#233f92)}
+  .t2{background:linear-gradient(160deg,#4cc38a,#2f9e63 55%,#1f7d4c)}
+  .t3{background:linear-gradient(160deg,#6fd3e8,#3bbcd8 55%,#2799b5)}
+  .t4{background:linear-gradient(160deg,#e08a70,#c9644c 55%,#a84c38)}
+  .t5{background:linear-gradient(160deg,#a884d6,#855cb8 55%,#6b459e)}
+  .t6{background:linear-gradient(160deg,#e5b15c,#cb913a 55%,#ab742a)}
+  .t8{background:linear-gradient(160deg,#6db1cd,#488fab 55%,#36708d)}
+  .star{background:radial-gradient(circle at 35% 30%,#ffe98a,#f2c93c 55%,#d69e16);color:#8a6400;font-size:31px;text-shadow:0 0 7px rgba(255,220,90,.95),0 1px 0 rgba(255,255,255,.5)}
+  /* 原版（亮面糖果色，Gemini/原页面那套） */
+  body.style-orig .well{background:linear-gradient(165deg,#f6ecd4 0%,#ecdfc0 60%,#e0cfa8 100%);border-color:rgba(120,100,50,.35);
+    box-shadow:inset 0 2px 12px rgba(110,90,40,.28),inset 0 -1px 0 rgba(255,255,255,.75),0 1px 0 rgba(255,255,255,.8)}
+  body.style-orig .tile{border-radius:18px;
+    box-shadow:inset 0 2px 3px rgba(255,255,255,.55),inset 0 -6px 0 rgba(0,0,0,.16),inset 0 -12px 14px rgba(0,0,0,.10),0 4px 9px rgba(60,50,20,.35)}
+  body.style-orig .tile::after{background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0) 46%)}
+  /* 原版棋子（按原页面截图）：顶部亮、中段饱和、底部深一档的"果冻唇" */
+  body.style-orig .t1{background:linear-gradient(180deg,#7db0f4 0%,#4f8de6 42%,#3a6fd0 78%,#2f5cb8 100%)}
+  body.style-orig .t2{background:linear-gradient(180deg,#9fe3cb 0%,#5fc7a8 42%,#45ad8f 78%,#378e76 100%)}
+  body.style-orig .t3{background:linear-gradient(180deg,#a5dd6d 0%,#74c33e 42%,#5da92e 78%,#4c8c24 100%)}
+  body.style-orig .t4{background:linear-gradient(180deg,#f8bd63 0%,#f09a35 42%,#dd7f1f 78%,#bf6917 100%)}
+  body.style-orig .t5{background:linear-gradient(180deg,#c48cf2 0%,#a55eea 42%,#8f46d8 78%,#7736ba 100%)}
+  body.style-orig .t6{background:linear-gradient(180deg,#f58cab 0%,#ec6592 42%,#dd4c79 78%,#c23c64 100%)}
+  body.style-orig .star{background:linear-gradient(180deg,#ffdf7a 0%,#f7bd2e 42%,#eaa916 78%,#cf8f0c 100%);color:#fff;font-size:34px;
+    text-shadow:0 2px 3px rgba(120,80,0,.45),0 0 8px rgba(255,235,160,.7)}
+  .tile.empty{background:rgba(90,80,55,.10);border:1.5px dashed rgba(90,80,55,.35);box-shadow:inset 0 2px 6px rgba(80,70,45,.18);color:transparent;text-shadow:none}
+  .tile.empty::after{display:none}
+  body.manual .tile.empty{cursor:pointer}
+  body.manual .tile.empty:hover{border-color:#0071e3;background:rgba(0,113,227,.08)}
+  .tile.preview{outline:2.5px dashed #bf5af2;outline-offset:2px}
+  @keyframes pop{0%{transform:scale(.72)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+  .tile.pop{animation:pop .35s ease}
+  .tile.lastmove{outline:2.5px solid #0071e3;outline-offset:2px}
+  .below{width:388px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(0,0,0,.08)}
+  #speedSeg{flex:none}#speedSeg button{flex:none}
+  .chartstage{position:relative}
+  .chart-scrub{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+  #playhead{position:absolute;top:0;bottom:0;width:2px;background:#0071e3;pointer-events:none}
+  .below button{white-space:nowrap;flex:none}
+  .hint{font-size:13px;color:#6e6e73}.hint b{color:#1d1d1f}
+  .transport{display:flex;flex-direction:column;gap:10px}
+  .transport .row1{display:flex;align-items:center;gap:8px}
+  input[type=range]{flex:1;min-width:0;accent-color:#0071e3;height:22px}
+  .tlabel{font-size:13px;color:#6e6e73;font-variant-numeric:tabular-nums;white-space:nowrap}
+  body.manual .transport{display:none}
+  .manualbar{display:none;align-items:center;gap:12px}
+  body.manual .manualbar{display:flex}
+  /* 右栏：分析 */
+  .analysis{min-width:0;min-height:0;padding:14px 20px 10px;display:flex;flex-direction:column}
+  .analysis>*{flex:none}
+  .analysis h2{font-size:20px;font-weight:700;margin:0;letter-spacing:-.01em}
+  .analysis .sub{font-size:13px;color:#6e6e73;margin-top:3px}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px;border:1px solid rgba(0,0,0,.08);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.55)}
+  .metrics>div{padding:7px 12px;border-right:1px solid rgba(0,0,0,.08)}
+  .metrics>div:last-child{border-right:0}
+  .metrics .k{font-size:13px;color:#6e6e73}
+  .metrics .v{font-size:18px;font-weight:700;margin-top:2px;line-height:1.15}
+  .metrics .v.danger{color:#d70015}
+  .secttl{font-size:13px;font-weight:600;color:#424245;margin:18px 0 8px}
+  .event{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;white-space:nowrap;
+    padding:9px 12px;margin-bottom:6px;border-radius:11px;background:rgba(255,255,255,.55)}
+  .event .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
+  .event b{font-variant-numeric:tabular-nums}
+  .event .tag{font-size:13px;color:#6e6e73}
+  .event:hover{border-color:#0071e3}
+  .reason{background:rgba(0,113,227,.07);border:1px solid rgba(0,113,227,.16);border-radius:12px;
+    padding:8px 12px;font-size:13px;line-height:1.45;margin-top:2px}
+  .reason .k{color:#6e6e73;margin-right:6px}
+  body.playing .reason{display:none}
+  .cand{display:none}
+  .cand .item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;margin-bottom:6px;
+    border:1px solid rgba(0,0,0,.09);border-radius:11px;background:rgba(255,255,255,.55);font-size:13px}
+  .cand .item b{font-variant-numeric:tabular-nums;font-weight:600}
+  .cand .item button{padding:4px 11px}
+  body.manual .cand{display:block}
+  body.manual .demo-ctl,body.manual .chartwrap,body.manual .events{display:none}
+  .chartwrap{display:flex;flex-direction:column}
+  .chartmeta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#6e6e73;margin-top:6px;font-variant-numeric:tabular-nums}
+  .chartmeta b{color:#1d1d1f}
+  .chartmeta .lg{white-space:nowrap}
+  .chartmeta .lg .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 4px 0 10px;vertical-align:1px}
+  .chartwrap svg{flex:none;height:56px;margin-top:6px}
+  .controls{margin-top:auto;padding-top:8px;border-top:1px solid rgba(0,0,0,.08)}
+  .controls .row{display:flex;gap:8px}
+  .controls .row button{flex:1}
+  details.debug{margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08)}
+  details.debug summary{cursor:pointer;font-size:13px;color:#6e6e73;list-style:none}
+  details.debug summary::-webkit-details-marker{display:none}
+  details.debug summary:hover{color:#1d1d1f}
+  .debug .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+  .debug label{display:block;font-size:13px;color:#6e6e73;margin-bottom:5px}
+  .debug select,.debug input{width:100%}
+  .note{font-size:13px;color:#86868b;line-height:1.5;margin:10px 0 0}
+</style>
+</head>
+<body class="style-orig">
+<div id="stage">
+<header>
+  <h1>可视化测试台</h1>
+  <div class="seg" role="tablist" aria-label="模式">
+    <button id="segDemo" class="on">自动演示</button>
+    <button id="segManual">手动下棋</button>
+  </div>
+  <div class="sp"></div>
+  <button>开新局</button>
+  <button class="ghost">玩法</button>
+</header>
+
+<main>
+  <!-- 左栏：状态（驾驶舱左翼） -->
+  <aside class="card rail">
+    <div class="railttl">本局状态</div>
+    <div class="bigscore"><span id="scoreNum">916</span> <small>分</small></div>
+    <div class="statrows">
+      <div class="r"><span>回合</span><b>第 <span id="turnNum">122</span> 回合</b></div>
+      <div class="r"><span>空格</span><b class="danger" id="emptyNum">3</b></div>
+      <div class="r"><span>场上星星</span><b><span id="starNum">2</span> 颗</b></div>
+      <div class="r"><span>危险等级</span><b class="danger">高</b></div>
+    </div>
+    <div class="nextbox">
+      <div class="tile t6">6</div>
+      <div><div class="k">下一块</div><div class="v" id="nextHint">AI 正在思考…</div></div>
+    </div>
+
+    <div class="raildemo">
+      <div class="field">
+        <label for="policySel">策略版本</label>
+        <select id="policySel"><option>自对弈 AI · V3.1 流畅版（推荐）</option><option>自对弈 AI · V2 稳健版</option></select>
+      </div>
+      <label class="chk"><input type="checkbox" id="slowChk" checked> 遇大事事件自动慢放</label>
+    </div>
+    <div class="railmanual">
+      <div class="k" style="font-size:13px;color:#6e6e73;margin-bottom:7px">落错直接撤销，不需要确认步</div>
+      <button id="undoBtn2">撤销一步</button>
+    </div>
+
+  </aside>
+
+  <!-- 中栏：棋盘（驾驶舱正前方） -->
+  <section class="card centercol" data-primary-canvas>
+    <div id="boardgrid"></div>
+    <div class="below">
+      <div class="transport">
+        <div class="row1">
+          <button class="solid" id="playBtn">暂停</button>
+          <button id="back5">−5 步</button>
+          <button id="fwd1">+1 步</button>
+          <div class="seg" id="speedSeg" aria-label="速度">
+            <button data-speed="1">1×</button><button data-speed="2" class="on">2×</button><button data-speed="4">4×</button><button data-speed="8">8×</button>
+          </div>
+          <span class="tlabel"><span id="curTurn">122</span> / 122</span>
+        </div>
+      </div>
+      <div class="manualbar">
+        <span class="hint">下一块：<b>6</b> · 点空格直接落子</span>
+        <div class="sp"></div>
+        <button id="undoBtn">撤销一步</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 右栏：分析（驾驶舱右翼） -->
+  <section class="card analysis">
+    <h2 id="anaTitle">回放分析</h2>
+    <div class="sub" id="anaSub">拖动下方走势图或点事件跳转 · 理由在暂停时显示</div>
+
+    <div class="events">
+      <div class="secttl">关键时刻（点任意一条跳到该回合）</div>
+      <button class="event" data-turn="31"><span><span class="dot" style="background:#ca8a04"></span><b>第 31 回合</b> · 合并 +54</span><span class="tag">单步最高</span></button>
+      <button class="event" data-turn="95"><span><span class="dot" style="background:#e5484d"></span><b>第 95 回合</b> · 星爆</span><span class="tag">星爆</span></button>
+      <button class="event" data-turn="108"><span><span class="dot" style="background:#0071e3"></span><b>第 108 回合</b> · 放着星不碰</span><span class="tag">留星</span></button>
+      <div class="reason"><span class="k">本步理由（暂停时显示）</span><span id="reasonText">播放中…暂停看本步理由。</span></div>
+    </div>
+
+    <div class="cand">
+      <div class="secttl" style="margin-top:16px">AI 推荐落点（点「预览」只看效果，点空格直接落子）</div>
+      <div class="item"><span><b>D4</b> · 放 6 → 合并 +18</span><button data-preview="D4">预览</button></div>
+      <div class="item"><span><b>C5</b> · 放 6 → 贴成团 +12</span><button data-preview="C5">预览</button></div>
+      <div class="item"><span><b>B5</b> · 放 6 → 留空地 · 危险 +4</span><button data-preview="B5">预览</button></div>
+      <p class="note" id="candNote">没有确认步：看中哪个空位直接点它落子，落错点「撤销一步」。</p>
+    </div>
+
+    <div class="chartwrap">
+      <div class="chartmeta">
+        <span>总分 <b id="scoreMeta">916</b> · 单步最高 +<span id="bestGain">54</span></span>
+        <span class="lg"><span class="dot" style="background:#e5484d"></span>星爆<span class="dot" style="background:#ca8a04"></span>合并</span>
+      </div>
+      <div class="chartstage">
+      <svg viewBox="0 0 640 96" width="100%" role="img" aria-label="得分趋势图（可拖动跳转）" preserveAspectRatio="none">
+        <line x1="0" y1="82" x2="640" y2="82" stroke="rgba(0,0,0,.10)"/>
+        <rect x="60" y="72" width="7" height="10" fill="#c9a227"/><rect x="155" y="52" width="7" height="30" fill="#e5484d"/>
+        <rect x="300" y="62" width="7" height="20" fill="#c9a227"/><rect x="470" y="46" width="7" height="36" fill="#e5484d"/>
+        <rect x="560" y="68" width="7" height="14" fill="#c9a227"/>
+        <circle cx="158" cy="45" r="4" fill="#e5484d"/><circle cx="473" cy="39" r="4" fill="#e5484d"/>
+        <polyline points="20,78 155,58 300,64 470,50 630,52" fill="none" stroke="#0071e3" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+      <div id="playhead"></div>
+      <input type="range" id="chartScrub" class="chart-scrub" min="1" max="122" value="80" aria-label="拖动走势图跳转回合">
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+<script>
+  const stage=document.getElementById('stage');
+  function fit(){const s=Math.min(innerWidth/1224,innerHeight/572);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
+  addEventListener('resize',fit); fit();
+
+  const cls={1:'t1',2:'t2',3:'t3',4:'t4',5:'t5',6:'t6',8:'t8','★':'star'};
+  const pos={D4:[3,3],C5:[4,2],B5:[4,1]};
+  const boardEl=document.getElementById('boardgrid');
+  const COLS='ABCDE';
+  const cellName=(r,c)=>COLS[c]+(r+1);
+  const cloneCells=b=>b.map(row=>row.slice());
+  // 预生成整局快照（种子固定，可复现）：演示播放/拖动/跳转都渲染对应快照
+  function mulberry(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const rnd=mulberry(31738);
+  const neighborsOf=(b,r,c)=>[[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([x,y])=>x>=0&&x<5&&y>=0&&y<5).map(([x,y])=>({r:x,c:y,v:b[x][y]}));
+  const snapshots={};
+  const allEvents=[];
+  (function generate(){
+    let b=[[2,1,'',5,''],['',4,'',6,3],[6,'',5,'',''],[3,'★',6,'',4],['',6,3,'',2]];
+    let score=180;
+    snapshots[1]={cells:cloneCells(b),score,placed:null,piece:null,event:null};
+    for(let turn=2;turn<=122;turn++){
+      let empties=[];
+      for(let r=0;r<5;r++)for(let c=0;c<5;c++)if(b[r][c]==='')empties.push([r,c]);
+      if(!empties.length){
+        // 满盘时强制合并一对相邻同数腾位
+        outer: for(let r=0;r<5;r++)for(let c=0;c<5;c++){
+          for(const n of neighborsOf(b,r,c)){
+            if(n.v===b[r][c]&&n.v!=='★'){const nv=b[r][c]<6?b[r][c]+1:b[r][c];b[r][c]=nv;b[n.r][n.c]='';score+=nv*3;snapshots[turn]={cells:cloneCells(b),score,placed:[r,c],piece:nv,event:{turn,type:'合并',gain:nv*3,pos:cellName(r,c),piece:nv}};allEvents.push(snapshots[turn].event);break outer;}
+          }
+        }
+        if(!snapshots[turn]){const fr=Math.floor(rnd()*5),fc=Math.floor(rnd()*5);b[fr][fc]='';snapshots[turn]={cells:cloneCells(b),score,placed:null,piece:null,event:null};}
+        continue;
+      }
+      const piece=1+Math.floor(rnd()*6);
+      let best=null,bestKey=-1;
+      for(const [r,c] of empties){
+        const same=neighborsOf(b,r,c).filter(n=>n.v===piece).length;
+        const key=same*2+rnd()*0.9;
+        if(key>bestKey){bestKey=key;best=[r,c];}
+      }
+      let [r,c]=best;
+      b[r][c]=piece;score+=1;
+      let ev=null;
+      const sameNbs=neighborsOf(b,r,c).filter(n=>n.v===piece);
+      const adjStars=neighborsOf(b,r,c).filter(n=>n.v==='★');
+      if(adjStars.length&&rnd()<0.30){
+        const gain=20*adjStars.length;score+=gain;
+        adjStars.forEach(n=>{b[n.r][n.c]='';});
+        ev={turn,type:'星爆',gain,pos:cellName(r,c),piece};
+      }else if(sameNbs.length>=2||(sameNbs.length===1&&rnd()<0.20)){
+        const gain=6+piece*2*sameNbs.length;
+        score+=gain;
+        sameNbs.forEach(n=>{b[n.r][n.c]='';});
+        if(piece===6){b[r][c]='★';ev={turn,type:'星爆',gain,pos:cellName(r,c),piece};}
+        else{b[r][c]=piece+1;ev={turn,type:'合并',gain,pos:cellName(r,c),piece};}
+      }else if(empties.length<=6){
+        // 空格偏少时主动消除一块邻位腾位（模拟爆开），保证棋盘永远有空格可下
+        const nbs=neighborsOf(b,r,c).filter(n=>n.v!==''&&n.v!=='★');
+        if(nbs.length){
+          const nb=nbs[Math.floor(rnd()*nbs.length)];
+          const gain=2+nb.v;score+=gain;b[nb.r][nb.c]='';
+          ev={turn,type:'星爆',gain,pos:cellName(r,c),piece};
+        }
+      }else if(rnd()<0.035){
+        b[r][c]='★';ev={turn,type:'星爆',gain:30,pos:cellName(r,c),piece};
+      }
+      snapshots[turn]={cells:cloneCells(b),score,placed:[r,c],piece,event:ev};
+      if(ev)allEvents.push(ev);
+    }
+  })();
+  // 关键时刻清单：取收益最高的 3 个事件，按回合顺序展示
+  const topEvents=allEvents.slice().sort((a,b)=>b.gain-a.gain).slice(0,3).sort((a,b)=>a.turn-b.turn);
+  const bgEl=document.getElementById('bestGain');if(bgEl&&allEvents.length)bgEl.textContent=Math.max(...allEvents.map(e=>e.gain));
+  const evBtns=document.querySelectorAll('.event');
+  topEvents.forEach((ev,i)=>{
+    const btn=evBtns[i];if(!btn)return;
+    btn.dataset.turn=ev.turn;
+    const dotColor=ev.type==='星爆'?'#e5484d':'#ca8a04';
+    btn.innerHTML=`<span><span class="dot" style="background:${dotColor}"></span><b>第 ${ev.turn} 回合</b> · ${ev.type} +${ev.gain}</span><span class="tag">${ev.type==='星爆'?'星爆':'合并 +'}</span>`;
+  });
+  const reasonMap={};
+  allEvents.forEach(ev=>{
+    reasonMap[ev.turn]=ev.type==='星爆'
+      ?`第 ${ev.turn} 回合：AI 把 ${ev.piece} 放在 ${ev.pos} 引爆星爆，+${ev.gain}。这是本局的关键转折。`
+      :`第 ${ev.turn} 回合：AI 把 ${ev.piece} 放在 ${ev.pos} 贴成团，合并 +${ev.gain}（翻成 ${ev.piece+1}）。`;
+  });
+
+  let cells=cloneCells(snapshots[80].cells);
+  let lastMove=null;
+  function renderBoard(showCells,placedPos,animatePop=true){
+    const b=showCells||cells;
+    let h='<div class="coord"></div>'+['A','B','C','D','E'].map(c=>`<div class="coord">${c}</div>`).join('');
+    cells.forEach((r,i)=>{h+=`<div class="coord" style="grid-row:${i+2}">${i+1}</div>`;});
+    let tiles='';
+    b.forEach((r,i)=>{r.forEach((v,j)=>{tiles+=`<div class="tile ${v===''?('empty'):cls[v]}" data-r="${i}" data-c="${j}">${v===''?'·':v}</div>`;});});
+    h+=`<div class="well" style="grid-column:2/7;grid-row:2/7"><div class="tiles">${tiles}</div></div>`;
+    boardEl.innerHTML=h;
+    const mark=placedPos||lastMove;
+    if(mark){
+      const el=boardEl.querySelector(`[data-r="${mark[0]}"][data-c="${mark[1]}"]`);
+      if(el){el.classList.add('lastmove');if(animatePop)el.classList.add('pop');}
+    }
+    boardEl.querySelectorAll('.tile.empty').forEach(t=>{
+      t.onclick=()=>{
+        if(!document.body.classList.contains('manual'))return;
+        const r=+t.dataset.r,c=+t.dataset.c;
+        cells[r][c]=6; lastMove=[r,c]; renderBoard(cells,lastMove);
+        document.getElementById('candNote').textContent=`已落子到 ${cellName(r,c)}，不满意点「撤销一步」。`;
+      };
+    });
+  }
+
+  const segD=document.getElementById('segDemo'),segM=document.getElementById('segManual');
+  function setMode(manual){
+    document.body.classList.toggle('manual',manual);
+    segD.classList.toggle('on',!manual); segM.classList.toggle('on',manual);
+    document.getElementById('anaTitle').textContent=manual?'落子决策':'回放分析';
+    document.getElementById('anaSub').textContent=manual?'点空格直接落子 · 候选仅供预览参考':'拖动下方走势图或点事件跳转 · 理由在暂停时显示';
+    document.getElementById('nextHint').textContent=manual?'点空格直接落子':'AI 正在思考…';
+    if(manual){stopPlay();cells=cloneCells(snapshots[currentTurn].cells);lastMove=null;renderBoard(cells,null);refreshCandidates();}
+  }
+  segD.onclick=()=>setMode(false); segM.onclick=()=>setMode(true);
+  function refreshCandidates(){
+    const empties=[];
+    for(let r=0;r<5;r++)for(let c=0;c<5;c++)if(cells[r][c]==='')empties.push([r,c]);
+    document.querySelectorAll('.cand .item').forEach((item,i)=>{
+      const btn=item.querySelector('[data-preview]');const span=item.querySelector('span');
+      if(i<empties.length){
+        const [r,c]=empties[i];const name=cellName(r,c);
+        pos[name]=[r,c];btn.dataset.preview=name;btn.style.visibility='visible';
+        span.innerHTML=`<b>${name}</b> · 放 6 → 可落子（空格 ${empties.length} 个）`;
+      }else{btn.style.visibility='hidden';span.innerHTML='—';}
+    });
+  }
+
+  const reasonText=document.getElementById('reasonText'),scrub=document.getElementById('chartScrub');
+  const slowChk=document.getElementById('slowChk');
+  let currentTurn=80;
+  function renderSnapshot(t){
+    const s=snapshots[t];if(!s)return;
+    currentTurn=t;
+    renderBoard(s.cells,s.placed,!(playing&&speed>=4));
+    document.getElementById('scoreNum').textContent=s.score;
+    document.getElementById('scoreMeta').textContent=s.score;
+    document.getElementById('emptyNum').textContent=s.cells.flat().filter(v=>v==='').length;
+    document.getElementById('starNum').textContent=s.cells.flat().filter(v=>v==='★').length;
+
+    document.getElementById('turnNum').textContent=t;
+    document.getElementById('curTurn').textContent=t;
+    scrub.value=t;
+    const ph=document.getElementById('playhead');
+    if(ph)ph.style.left=`calc(${((t-1)/121*100).toFixed(2)}% - 1px)`;
+  }
+  function showReason(turn){
+    const s=snapshots[turn];
+    reasonText.textContent=reasonMap[turn]
+      ||(s&&s.placed?`第 ${turn} 回合：AI 把 ${s.piece} 放在 ${cellName(s.placed[0],s.placed[1])}，无合并，普通一步。`:`第 ${turn} 回合。`);
+    renderSnapshot(turn);
+  }
+  document.querySelectorAll('.event').forEach(btn=>{
+    btn.onclick=()=>{stopPlay();showReason(+btn.dataset.turn);};
+  });
+  scrub.addEventListener('input',()=>{stopPlay();showReason(+scrub.value);});
+  document.getElementById('back5').onclick=()=>{stopPlay();showReason(Math.max(1,currentTurn-5));};
+  document.getElementById('fwd1').onclick=()=>{stopPlay();showReason(Math.min(122,currentTurn+1));};
+
+  let playing=false,timer=null,speed=2;
+  const playBtn=document.getElementById('playBtn');
+  function stopPlay(){playing=false;clearInterval(timer);playBtn.textContent='播放';document.body.classList.remove('playing');}
+  function startPlay(){
+    playing=true;playBtn.textContent='暂停';document.body.classList.add('playing');
+    reasonText.textContent='播放中…暂停或点关键时刻看本步理由。';
+    clearInterval(timer);
+    const delay=Math.max(130,650/speed);
+    timer=setInterval(()=>{
+      const step=speed>=8?2:1;
+      let t=Math.min(122,currentTurn+step);
+      if(slowChk.checked){
+        for(let k=currentTurn+1;k<=t;k++){
+          const ev=snapshots[k]&&snapshots[k].event;
+          if(ev&&ev.gain>=24){stopPlay();showReason(k);return;}
+        }
+      }
+      renderSnapshot(t);
+      if(t===122){stopPlay();showReason(122);}
+    },delay);
+  }
+  playBtn.onclick=()=>{playing?stopPlay():startPlay();};
+  document.querySelectorAll('#speedSeg button').forEach(b=>{
+    b.onclick=()=>{
+      document.querySelectorAll('#speedSeg button').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');speed=+b.dataset.speed;
+      if(playing)startPlay();
+    };
+  });
+  slowChk.addEventListener('change',e=>{
+    reasonText.textContent=e.target.checked?'已开启：遇到合并/星爆会自动停住看理由，普通回合继续快进。':'已关闭：全程匀速播放，不在任何回合停留。';
+  });
+
+  document.querySelectorAll('[data-preview]').forEach(btn=>{
+    btn.onclick=()=>{
+      boardEl.querySelectorAll('.preview').forEach(el=>el.classList.remove('preview'));
+      const [r,c]=pos[btn.dataset.preview];
+      const el=boardEl.querySelector(`[data-r="${r}"][data-c="${c}"]`);
+      if(el)el.classList.add('preview');
+      document.getElementById('candNote').textContent=`正在预览 ${btn.dataset.preview} 的效果（虚线紫框）——点那个空格就落子，不落忽略它。`;
+    };
+  });
+  function doUndo(){
+    if(!lastMove){document.getElementById('candNote').textContent='还没有落子，无可撤销。';return;}
+    const [r,c]=lastMove;cells[r][c]='';lastMove=null;renderBoard();
+    document.getElementById('candNote').textContent='已撤销。落错直接回退，不需要确认步。';
+  }
+  document.getElementById('undoBtn').onclick=doUndo;
+  document.getElementById('undoBtn2').onclick=doUndo;
+
+  renderSnapshot(80);
+  if(location.hash==='#manual'){setMode(true);}
+  else{startPlay();}
+</script>
+</body>
+</html>
