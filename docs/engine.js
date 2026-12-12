@@ -289,7 +289,7 @@
     greedy: "贪心规则（只看眼前分）",
     random: "纯随机（下限对照）",
   };
-  // ---- V3.1 WASM 接入（td_v31.c 编译产物，权重运行时加载，换权重只换文件）----
+  // ---- V3.1 WASM 接入（优先走 Web Worker 不阻塞主线程；不可用时回退主线程）----
   const V31_FILES = [
     "S2_T1_V3_A2_g99_l70_2ply120k_final.bin",
     "S2_T2_V3_B2_g995_l70_2ply120k_best.bin",
@@ -297,16 +297,59 @@
     "S2_T4_V3_C2_g99_l75_2ply120k_best.bin",
   ];
   let v31Module = null, v31Ready = null;
+  let v31Worker = null, v31WorkerFailed = false, workerReqId = 0;
+  const workerPending = new Map();
   function notifyV31(state, msg) {
     if (typeof window.onV31Status === "function") {
       try { window.onV31Status(state, msg || ""); } catch (e) {}
     }
+  }
+  function getV31Worker() {
+    if (v31Worker) return v31Worker;
+    if (v31WorkerFailed || typeof Worker !== "function") return null;
+    if (typeof location !== "undefined" && location.protocol === "file:") { v31WorkerFailed = true; return null; }
+    try {
+      const w = new Worker("v31-worker.js");
+      w.onmessage = ev => {
+        const d = ev.data || {};
+        if (d.type === "status") { notifyV31(d.state, d.msg); return; }
+        if (d.type === "result") {
+          const p = workerPending.get(d.id);
+          if (!p) return;
+          workerPending.delete(d.id);
+          if (d.ok) p.resolve(d.action); else p.reject(new Error(d.error || "V3.1 推理失败"));
+        }
+      };
+      w.onerror = () => {
+        v31WorkerFailed = true;
+        v31Worker = null;
+        for (const p of workerPending.values()) p.reject(new Error("WORKER_FALLBACK"));
+        workerPending.clear();
+      };
+      v31Worker = w;
+      return w;
+    } catch (e) {
+      v31WorkerFailed = true;
+      return null;
+    }
+  }
+  function loadMainWasmScript() {
+    if (typeof createModule === "function") return Promise.resolve();
+    if (typeof document === "undefined") return Promise.reject(new Error("WASM 模块未加载"));
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "wasm/tdv31.js";
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error("WASM 脚本加载失败"));
+      document.head.appendChild(s);
+    });
   }
   async function ensureV31() {
     if (v31Module) return v31Module;
     if (!v31Ready) {
       notifyV31("loading", "正在加载 V3.1 权重…");
       v31Ready = (async () => {
+        await loadMainWasmScript();
         if (typeof createModule !== "function") throw new Error("WASM 模块未加载");
         const [mod, ...bufs] = await Promise.all([
           createModule({ locateFile: f => "wasm/" + f }),
@@ -342,21 +385,46 @@
     }
     return v31Ready;
   }
-  async function selectV31(searchMode) {
+  async function selectV31Main(snap, searchMode) {
     const mod = await ensureV31();
     const gp = mod._malloc(25), tp = mod._malloc(100), o1 = mod._malloc(4), o2 = mod._malloc(4);
     try {
-      mod.HEAP8.set(G.grid, gp);
-      mod.HEAP32.set(G.tags, tp >> 2);  // TypedArray.set 偏移按元素计，字节指针要右移两位
-      const pc = G.piece;
-      const res = mod._td_select_action_v31(gp, tp, G.tagCounter + 1, emptyOf(G.grid),
-        pc.kind === "double" ? 1 : 0, pc.num1, pc.num2 || 0, G.rerollsLeft,
+      mod.HEAP8.set(snap.grid, gp);
+      mod.HEAP32.set(snap.tags, tp >> 2);  // TypedArray.set 偏移按元素计，字节指针要右移两位
+      const res = mod._td_select_action_v31(gp, tp, snap.nextTag, snap.emptyCount,
+        snap.isDouble ? 1 : 0, snap.num1, snap.num2 || 0, snap.rerollsLeft,
         searchMode, 0.992, 50.0, 80.0, 120.0, 9, o1, o2);
       if (res === 2) return { kind: "reroll" };
       const i1 = mod.HEAP32[o1 >> 2], i2 = mod.HEAP32[o2 >> 2];
-      if (res === 0 || pc.kind === "single") return { kind: "single", first: i1 };
+      if (res === 0 || !snap.isDouble) return { kind: "single", first: i1 };
       return { kind: "pair", first: i1, second: i2 };
     } finally { mod._free(gp); mod._free(tp); mod._free(o1); mod._free(o2); }
+  }
+  async function selectV31(searchMode) {
+    const pc = G.piece;
+    const snap = {
+      grid: G.grid.slice(),
+      tags: G.tags.slice(),
+      nextTag: G.tagCounter + 1,
+      emptyCount: emptyOf(G.grid),
+      isDouble: pc.kind === "double",
+      num1: pc.num1,
+      num2: pc.num2 || 0,
+      rerollsLeft: G.rerollsLeft,
+    };
+    const w = getV31Worker();
+    if (w) {
+      try {
+        return await new Promise((resolve, reject) => {
+          const id = ++workerReqId;
+          workerPending.set(id, { resolve, reject });
+          w.postMessage({ cmd: "select", id, ...snap, searchMode });
+        });
+      } catch (err) {
+        if (err && err.message !== "WORKER_FALLBACK") throw err;
+      }
+    }
+    return selectV31Main(snap, searchMode);
   }
   function simOf(act) {
     const pls = orderedPlacements(act);
@@ -434,10 +502,16 @@
   }
 
   async function candidatesWithPick() {
+    if (!G || !G.piece) return { list: [], reroll: false };
+    const snapTurn = G.turn, snapRerolls = G.turnRerolls, snapSeed = G.seed;
     const list = candidates();
     let pick = null, reroll = false;
     try {
       const sel = await selectV31(2);
+      // 若 Worker 推理期间盘面已变（玩家抢先落子或重抽），忽略过时推荐
+      if (!G || G.turn !== snapTurn || G.turnRerolls !== snapRerolls || G.seed !== snapSeed) {
+        return { list: [], reroll: false };
+      }
       if (sel.kind === "reroll") reroll = true; else pick = fmtAction(sel);
     } catch (e) { /* WASM 不可用时无标记，界面回退到第一名 */ }
     let found = false;
@@ -478,7 +552,11 @@
       return sel;
     }
     if (path === "/api/step") {
+      const snapTurn = G.turn, snapRerolls = G.turnRerolls, snapSeed = G.seed;
       const sel = await pick(body.policy);
+      if (!G || G.turn !== snapTurn || G.turnRerolls !== snapRerolls || G.seed !== snapSeed) {
+        return { ok: false, error: "盘面已变化，跳过过时步" };
+      }
       if (sel && sel.error) return { ok: false, error: sel.error };
       if (!sel) return { ok: false, error: "无合法动作" };
       const r = doAction(sel);

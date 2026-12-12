@@ -32,7 +32,9 @@
 #include <math.h>
 
 #define STAR_NUM 7
+#ifndef TT_BITS
 #define TT_BITS 20
+#endif
 #define TT_SIZE (1 << TT_BITS)
 #define TT_MASK (TT_SIZE - 1)
 #define MAX_ENSEMBLE 4

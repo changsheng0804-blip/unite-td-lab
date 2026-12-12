@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可视化测试台</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;overflow:hidden}
+  body{
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Helvetica Neue",sans-serif;
+    background:
+      radial-gradient(900px 620px at 22% 12%,rgba(255,255,255,.85),transparent 60%),
+      radial-gradient(700px 520px at 88% 88%,rgba(190,198,220,.35),transparent 60%),
+      linear-gradient(160deg,#e9eaef 0%,#dde0e8 55%,#e6e7ec 100%);
+    color:#1d1d1f;-webkit-font-smoothing:antialiased;
+  }
+  body.animating button,body.animating select,body.animating td.cell{pointer-events:none}
+  #stage{position:absolute;left:50%;top:50%;width:1224px;height:572px;display:flex;flex-direction:column;transform:translate(-50%,-50%)}
+  button,select,input{font:inherit;font-size:13px;color:#1d1d1f;background:rgba(255,255,255,.78);
+    border:1px solid rgba(0,0,0,.12);border-radius:9px;padding:7px 13px;cursor:pointer;
+    box-shadow:0 1px 2px rgba(0,0,0,.05)}
+  button:hover{border-color:rgba(0,0,0,.22)}
+  button:disabled{opacity:.45;cursor:default}
+  button.secondary,a.header-link{background:transparent;border:1px solid transparent;box-shadow:none;color:#424245;border-radius:8px;
+    text-decoration:none;padding:6px 10px;font-size:13px;display:inline-flex;align-items:center}
+  button.secondary:hover,a.header-link:hover{background:rgba(0,0,0,.05)}
+  #autoBtn{background:#0071e3;border-color:#0071e3;color:#fff;font-weight:600;box-shadow:0 2px 8px rgba(0,113,227,.35)}
+  input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  button:focus,td.cell:focus{outline:none}
+  button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,td.cell:focus-visible{outline:2px solid #0071e3;outline-offset:1px}
+  header{height:52px;flex:none;display:flex;align-items:center;gap:12px;padding:0 18px;
+    background:rgba(246,246,248,.82);backdrop-filter:blur(20px) saturate(1.6);border-bottom:1px solid rgba(0,0,0,.09)}
+  header h1{font-size:15px;font-weight:600;margin:0;white-space:nowrap}
+  .seg{display:flex;background:rgba(0,0,0,.07);border-radius:10px;padding:2px;gap:2px}
+  .seg button{border:0;box-shadow:none;background:transparent;padding:5px 16px;border-radius:8px;color:#424245}
+  .seg button.active,.seg button.on{background:#fff;color:#1d1d1f;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+  .sp{flex:1}
+  /* 驾驶舱三栏 */
+  main{flex:1;min-height:0;display:grid;grid-template-columns:232px minmax(0,1fr) 392px;gap:12px;padding:16px}
+  .card{background:rgba(255,255,255,.78);backdrop-filter:blur(20px) saturate(1.5);
+    border:1px solid rgba(255,255,255,.65);border-radius:18px;box-shadow:0 10px 32px rgba(30,32,48,.10)}
+  /* 左栏：状态 */
+  .rail{min-width:0;min-height:0;padding:14px 18px;display:flex;flex-direction:column}
+  .railttl{font-size:13px;font-weight:600;color:#6e6e73}
+  .railhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .railhead #newBtn{padding:5px 12px;font-size:13px}
+  .score-hero{position:relative;margin-top:4px}
+  .score-num-wrap{position:relative;display:inline-block}
+  .score-num{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;color:#1d1d1f}
+  .score-unit{font-size:13px;color:#6e6e73}
+  .score-float{position:absolute;right:-52px;top:4px;color:#b7791f;font-weight:800;font-size:16px;
+    animation:floatUp 1.1s ease-out forwards;pointer-events:none;white-space:nowrap}
+  @keyframes floatUp{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-26px)}}
+  .statrows{margin-top:12px;border-top:1px solid rgba(0,0,0,.08)}
+  .statrows .r{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:13px}
+  .statrows .r .k{color:#6e6e73;flex:none}
+  .statrows .r b{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+  .statrows .r .danger{color:#d70015;font-weight:700}
+  .statrows .r .warn{color:#b7791f;font-weight:700}
+  .health-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px;background:#86868b}
+  .detail-line{font-size:12.5px;color:#6e6e73;padding:5px 0;border-bottom:1px solid rgba(0,0,0,.08);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .seedfoot{margin-top:auto;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);font-size:12.5px;color:#86868b;
+    font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .seedfoot b{color:#424245;font-weight:600}
+  .seedfoot .seed-btn{border:0;background:transparent;box-shadow:none;padding:2px 6px;font-size:12px;color:#6e6e73;border-radius:6px}
+  .seedfoot .seed-btn:hover{background:rgba(0,0,0,.06);color:#1d1d1f}
+  .seed-editor{display:none;margin-top:6px;gap:5px;align-items:center}
+  .seed-editor.open{display:flex}
+  .seed-editor input{width:92px;padding:4px 8px;font-size:12px;cursor:text}
+  .seed-editor button{padding:4px 8px;font-size:12px}
+  .piece-dock{margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .piece-dock .piece-hint{flex:none;text-align:center;min-height:18px}
+  body:not(.manual) .piece-hint,body:not(.manual) .pt i{display:none}
+  .demo-settings{display:flex;align-items:center;gap:12px;margin-top:10px}
+  .demo-settings select{flex:1;min-width:0}
+  .demo-settings .chk{margin-top:0;flex:none}
+  .charthead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px}
+  .charthead .secttl{margin:0;white-space:nowrap}
+  .chart-actions{display:flex;align-items:center;gap:4px;flex:none}
+  .chart-actions button{padding:3px 8px;font-size:12px;white-space:nowrap}
+  #revExit{display:none;background:rgba(0,113,227,.10);color:#0071e3;border-color:rgba(0,113,227,.28);font-weight:600}
+  body.reviewing #revExit{display:inline-flex;align-items:center}
+  .piece{display:flex;gap:6px;align-items:flex-start}
+  .pt{display:inline-flex;flex-direction:column;align-items:center;gap:2px}
+  .pt .tile{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    font-size:26px;font-weight:800;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.35);position:relative;overflow:hidden;
+    box-shadow:inset 0 2px 3px rgba(255,255,255,.55),inset 0 -6px 0 rgba(0,0,0,.16),inset 0 -12px 14px rgba(0,0,0,.10),0 4px 9px rgba(60,50,20,.35)}
+  .pt i{font-style:normal;font-size:11px;line-height:1.1;color:#6e6e73;font-weight:700}
+  .piece-new .tile{animation:dropIn .38s ease}
+  @keyframes dropIn{from{opacity:0;transform:translateY(-12px) scale(.8)}to{opacity:1;transform:none}}
+  .piece-hint{font-size:13px;color:#86868b;flex:1;min-width:0;line-height:1.45}
+  .chk{font-size:13px;color:#424245;display:flex;gap:6px;align-items:center;margin-top:8px}
+  /* 中栏：棋盘 + 播放条 */
+  .centercol{min-width:0;min-height:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 12px 8px}
+  .board-wrap{position:relative;padding:8px 14px;border-radius:22px;width:fit-content;max-width:100%;
+    background:linear-gradient(165deg,#f6ecd4 0%,#ecdfc0 60%,#e0cfa8 100%);
+    border:1px solid rgba(120,100,50,.35);
+    box-shadow:inset 0 2px 12px rgba(110,90,40,.28),inset 0 -1px 0 rgba(255,255,255,.75),0 1px 0 rgba(255,255,255,.8)}
+  table.board{border-collapse:separate;border-spacing:5px;margin:0 auto}
+  table.board.shake{animation:shake .5s ease}
+  @keyframes shake{0%,100%{transform:none}20%{transform:translate(-4px,2px) rotate(-.4deg)}40%{transform:translate(4px,-2px) rotate(.4deg)}60%{transform:translate(-3px,-1px)}80%{transform:translate(3px,1px)}}
+  table.board th{color:#8a7a52;font-size:13px;font-weight:600;text-align:center}
+  td.cell{width:48px;height:48px;text-align:center;vertical-align:middle;position:relative;
+    font-size:25px;font-weight:800;color:#fff;border-radius:16px;overflow:hidden;
+    border:2px solid transparent;text-shadow:0 2px 3px rgba(0,0,0,.35);
+    box-shadow:inset 0 2px 3px rgba(255,255,255,.55),inset 0 -6px 0 rgba(0,0,0,.16),inset 0 -12px 14px rgba(0,0,0,.10),0 4px 9px rgba(60,50,20,.35);
+    cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+  td.cell::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0) 46%)}
+  td.cell.empty{background:rgba(255,255,255,.35);border:1.5px dashed rgba(110,95,55,.4);box-shadow:inset 0 2px 7px rgba(110,90,40,.18);text-shadow:none}
+  td.cell.empty::after{display:none}
+  td.cell.legal.empty{border-color:rgba(0,113,227,.75)}
+  td.cell.compat{outline:2px dashed rgba(183,121,31,.85);outline-offset:-6px}
+  td.cell.selected{outline:3px solid #0071e3;outline-offset:-5px}
+  td.cell.selected::after{content:"1";position:absolute;top:-2px;right:-2px;width:18px;height:18px;border-radius:50%;
+    background:#0071e3;color:#fff;font-size:12px;font-weight:800;line-height:18px;text-align:center;z-index:3}
+  /* 原版棋子配色（亮面果冻 + 底部唇） */
+  td.cell.v1,.pt .tile.v1{background:linear-gradient(180deg,#7db0f4 0%,#4f8de6 42%,#3a6fd0 78%,#2f5cb8 100%)}
+  td.cell.v2,.pt .tile.v2{background:linear-gradient(180deg,#9fe3cb 0%,#5fc7a8 42%,#45ad8f 78%,#378e76 100%)}
+  td.cell.v3,.pt .tile.v3{background:linear-gradient(180deg,#a5dd6d 0%,#74c33e 42%,#5da92e 78%,#4c8c24 100%)}
+  td.cell.v4,.pt .tile.v4{background:linear-gradient(180deg,#f8bd63 0%,#f09a35 42%,#dd7f1f 78%,#bf6917 100%)}
+  td.cell.v5,.pt .tile.v5{background:linear-gradient(180deg,#c48cf2 0%,#a55eea 42%,#8f46d8 78%,#7736ba 100%)}
+  td.cell.v6,.pt .tile.v6{background:linear-gradient(180deg,#f58cab 0%,#ec6592 42%,#dd4c79 78%,#c23c64 100%)}
+  td.cell.star,.pt .tile.star{background:linear-gradient(180deg,#ffdf7a 0%,#f7bd2e 42%,#eaa916 78%,#cf8f0c 100%);color:#fff;font-size:32px;
+    text-shadow:0 2px 3px rgba(120,80,0,.45),0 0 8px rgba(255,235,160,.7)}
+  td.cell.pop{animation:popIn .4s ease}
+  @keyframes popIn{0%{transform:scale(.72);opacity:.4}60%{transform:scale(1.07)}100%{transform:scale(1);opacity:1}}
+  td.cell.merge{animation:mergePulse .6s ease}
+  @keyframes mergePulse{0%{transform:scale(1)}40%{transform:scale(1.18);box-shadow:inset 0 2px 3px rgba(255,255,255,.55),inset 0 -6px 0 rgba(0,0,0,.16),0 0 0 8px rgba(255,211,77,.5)}100%{transform:scale(1)}}
+  td.cell.ghost{border:2px solid rgba(183,121,31,.95);animation:ghostFade .65s ease forwards}
+  @keyframes ghostFade{0%{opacity:1;transform:scale(1.08)}45%{opacity:1;transform:scale(1)}100%{opacity:.38;transform:scale(.9)}}
+  td.cell.burst{animation:burstPulse .8s ease forwards}
+  @keyframes burstPulse{0%{transform:scale(1)}35%{transform:scale(1.35);box-shadow:inset 0 2px 3px rgba(255,255,255,.55),0 0 0 12px rgba(255,170,40,.55)}100%{transform:scale(.85);opacity:.3;box-shadow:inset 0 2px 3px rgba(255,255,255,.55),0 0 0 20px rgba(255,170,40,0)}}
+  td.cell.boom{animation:boomFlash .9s ease forwards}
+  @keyframes boomFlash{0%{filter:brightness(2.1)}100%{filter:brightness(.75)}}
+  td.cell.danger{box-shadow:inset 0 0 0 3px rgba(255,84,60,.95),0 0 12px rgba(255,84,60,.5);animation:dangerPulse .4s ease infinite alternate}
+  @keyframes dangerPulse{from{filter:brightness(1)}to{filter:brightness(1.3)}}
+  td.cell.preview{outline:2px dashed #fff;outline-offset:-2px;opacity:.92}
+  td.cell.impact-clear{border:2px dashed rgba(255,90,70,.95)!important;filter:saturate(.45) brightness(.85)}
+  td.cell.impact-clear::after{content:"✕";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#d92d20;font-size:24px;font-weight:800;z-index:3;background:none}
+  td.cell.impact-up{box-shadow:0 0 0 3px rgba(20,160,80,.9),0 0 14px rgba(20,160,80,.5)!important}
+  td.cell.impact-blast{box-shadow:inset 0 0 0 3px rgba(255,84,60,.95),0 0 14px rgba(255,80,60,.55)!important;filter:brightness(1.12)}
+  #phaseLabel{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:5;
+    background:rgba(255,255,255,.92);color:#8a5a00;font-size:13px;font-weight:700;
+    padding:3px 12px;border-radius:999px;border:1px solid rgba(183,121,31,.4);opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+  #blastZone{position:absolute;display:none;z-index:4;pointer-events:none;border:3px solid rgba(215,25,32,.9);border-radius:10px;
+    background:rgba(255,60,40,.12);box-shadow:0 0 18px rgba(255,80,60,.45),inset 0 0 18px rgba(255,80,60,.25);animation:dangerPulse .35s ease infinite alternate}
+  .go-overlay{position:absolute;inset:14px 16px;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;
+    background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-radius:20px;box-shadow:0 8px 28px rgba(30,32,48,.16)}
+  .go-overlay.show{display:flex}
+  .go-overlay h2{margin:0;font-size:22px}
+  .go-overlay .final-score{font-size:52px;font-weight:800;color:#b7791f;line-height:1;font-variant-numeric:tabular-nums}
+  .go-overlay .final-stats{font-size:13px;color:#424245}
+  .go-overlay .final-btns{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap;justify-content:center}
+  .reroll-round{display:flex;flex-direction:row;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;flex:none;
+    background:linear-gradient(180deg,#ffd94d,#f2b705);border:1px solid rgba(160,110,0,.45);color:#6b4d00;font-weight:700;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 7px rgba(190,140,10,.4)}
+  .reroll-round:hover:not(:disabled){filter:brightness(1.05);border-color:rgba(160,110,0,.65)}
+  .reroll-round svg{width:16px;height:16px}
+  .reroll-round .rcount{font-size:13px;color:#6b4d00;font-variant-numeric:tabular-nums;font-weight:700}
+  /* 中栏下方：播放条（手动时换成提示行） */
+  .below{width:512px;max-width:100%;margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08)}
+  .transport{display:flex;align-items:center;gap:6px}
+  .transport button{flex:none;white-space:nowrap}
+  .transport .seg{flex:none;background:rgba(0,0,0,.08);border-radius:11px;padding:3px;margin-left:auto}
+  .transport .seg button{flex:none;padding:5px 9px;border-radius:8px;outline:none;font-variant-numeric:tabular-nums}
+  .transport .seg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);font-weight:700;color:#1d1d1f}
+  .manual-only{display:none}
+  body.manual .manual-only{display:inline-flex;align-items:center}
+  body.manual .demo-only{display:none!important}
+  #rerollBtn{margin-left:auto}
+  .hintline{font-size:13px;color:#6e6e73}.hintline b{color:#1d1d1f}
+  .msg{font-size:13px;color:#d70015;min-height:16px}
+  /* 右栏：分析 */
+  .analysis{min-width:0;min-height:0;padding:16px 20px 12px;display:flex;flex-direction:column}
+  .analysis>*{flex:none}
+  .analysis h2{font-size:20px;font-weight:700;margin:0;letter-spacing:-.01em}
+  .analysis .sub{font-size:13px;color:#6e6e73;margin-top:3px}
+  .secttl{font-size:13px;font-weight:600;color:#424245;margin:12px 0 6px}
+  .event{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;white-space:nowrap;
+    padding:7px 12px;margin-bottom:5px;border-radius:11px;background:rgba(255,255,255,.55)}
+  .event .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
+  .event b{font-variant-numeric:tabular-nums}
+  .event .tag{font-size:13px;font-weight:700;color:#424245;font-variant-numeric:tabular-nums}
+  .event:hover{border-color:#0071e3}
+  .event.cur{border-color:#0071e3;background:rgba(0,113,227,.08)}
+  .reason{background:rgba(0,113,227,.07);border:1px solid rgba(0,113,227,.16);border-radius:12px;
+    padding:8px 12px;font-size:13px;line-height:1.45;margin-top:6px;color:#1d1d1f}
+  .reason .k{color:#6e6e73;margin-right:6px}
+  body.playing .reason{display:none}
+  #outlookLine{margin-top:3px;color:#424245}
+  #outlookLine b{color:#b7791f}
+  #lastEventText{font-weight:600}
+  .chartstage{position:relative;margin-top:4px}
+  canvas#chart{width:100%;height:82px;display:block;background:transparent;border:0}
+  .chart-scrub{position:absolute;top:0;bottom:0;left:14px;width:calc(100% - 28px);height:100%;opacity:0;cursor:ew-resize;margin:0;padding:0}
+  #playhead{position:absolute;top:16px;bottom:14px;width:2px;background:#0071e3;pointer-events:none;display:none;border-radius:1px}
+  body.manual .chartwrap,body.manual .events{display:none}
+  /* 手动候选 */
+  #candDetails{display:none}
+  body.manual #candDetails{display:block;margin-top:14px}
+  #candDetails summary{cursor:pointer;list-style:none}
+  #candDetails summary::-webkit-details-marker{display:none}
+  #candStrip{margin-top:8px}
+  .chip-row{display:flex;flex-direction:column;gap:6px}
+  .cand-chip{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;
+    border-radius:12px;padding:8px 12px;background:rgba(255,255,255,.65)}
+  .cand-row{display:flex;align-items:center;gap:10px;width:100%}
+  .cand-sub{font-size:12px;color:#86868b;font-variant-numeric:tabular-nums;padding-left:2px}
+  .cand-sub.danger-txt{color:#d70015;font-weight:600}
+  .cand-chip:hover{border-color:#0071e3}
+  .cand-chip.recommended{border-color:#b7791f;background:#fdf6e3}
+  .cand-pos2{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:#1d1d1f;font-variant-numeric:tabular-nums}
+  .cand-chip.recommended .cand-pos2{color:#8a5a00}
+  .cand-eff{margin-left:auto;font-size:13px;font-weight:700;color:#424245;white-space:nowrap}
+  .cand-chip.recommended .cand-eff{color:#8a5a00}
+  .mini{width:27px;height:27px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex:none;
+    color:#fff;font-size:14px;font-weight:800;font-style:normal;text-shadow:0 1px 2px rgba(0,0,0,.35);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.16),0 2px 4px rgba(60,50,20,.3)}
+  .mini.v1{background:linear-gradient(180deg,#7db0f4,#4f8de6 45%,#3a6fd0)}
+  .mini.v2{background:linear-gradient(180deg,#9fe3cb,#5fc7a8 45%,#45ad8f)}
+  .mini.v3{background:linear-gradient(180deg,#a5dd6d,#74c33e 45%,#5da92e)}
+  .mini.v4{background:linear-gradient(180deg,#f8bd63,#f09a35 45%,#dd7f1f)}
+  .mini.v5{background:linear-gradient(180deg,#c48cf2,#a55eea 45%,#8f46d8)}
+  .mini.v6{background:linear-gradient(180deg,#f58cab,#ec6592 45%,#dd4c79)}
+  .mini.star{background:linear-gradient(180deg,#ffdf7a,#f7bd2e 45%,#eaa916)}
+  .mini-arr{color:#86868b;font-weight:400}
+  #candDetail{font-size:13px;line-height:1.5;color:#6e6e73;min-height:20px;margin-bottom:8px}
+  .hint{font-size:13px;color:#86868b;line-height:1.5}
+  body.manual .ana-demo{display:none!important}
+  body.manual .ana-manual{display:block!important}
+  body:not(.manual) .ana-manual{display:none!important}
+  #rulesPanel{display:none;position:fixed;top:60px;right:16px;width:min(430px,calc(100vw - 24px));max-height:calc(100dvh - 80px);
+    overflow-y:auto;z-index:60;background:rgba(255,255,255,.97);border:1px solid rgba(0,0,0,.12);border-radius:14px;
+    box-shadow:0 14px 36px rgba(30,32,48,.18);padding:14px 16px}
+  #rulesPanel .rules-title{margin:0 0 6px;font-size:14px;font-weight:700;color:#1d1d1f}
+  /* 窄屏与移动端响应式单栏布局（棋盘置顶、触控友好） */
+  @media (max-width:899px),(max-height:479px),(orientation:portrait){
+    html,body{height:auto;min-height:100%;overflow-y:auto;overflow-x:hidden}
+    #stage{position:static;left:auto;top:auto;width:100%;height:auto;min-height:100dvh;transform:none!important}
+    header{height:auto;min-height:52px;padding:8px 12px;gap:8px;flex-wrap:wrap}
+    header h1{font-size:15px}
+    .seg button{padding:7px 12px}
+    main{display:flex;flex-direction:column;padding:10px;gap:10px;flex:none}
+    #leftPanel{order:1;padding:12px 10px 10px}
+    #healthPanel{order:2;padding:14px 14px 12px}
+    #railPanel{order:3;padding:14px}
+    .board-wrap{padding:6px 8px;border-radius:18px}
+    table.board{border-spacing:4px}
+    td.cell{width:clamp(46px,14.5vw,56px);height:clamp(46px,14.5vw,56px);font-size:clamp(22px,6.2vw,26px);border-radius:14px}
+    td.cell.star{font-size:clamp(26px,7vw,32px)}
+    .below{width:100%;margin-top:10px;padding-top:10px}
+    .transport{flex-wrap:wrap;gap:6px}
+    .transport button{min-height:38px}
+    .transport .seg{margin-left:0}
+    .transport .seg button{min-height:34px;padding:5px 10px}
+    .rail .statrows{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+    .detail-line{white-space:normal}
+    .seedfoot{margin-top:10px}
+    canvas#chart{height:96px}
+    #rulesPanel{top:56px;left:12px;right:12px;width:auto}
+  }
+  /* 尊重系统减弱动效设置 */
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+<header>
+  <h1>可视化测试台</h1>
+  <div class="seg" role="tablist" aria-label="模式">
+    <button id="modeManual" class="mode-btn" role="tab" aria-selected="false">手动下棋</button>
+    <button id="modeDemo" class="mode-btn" role="tab" aria-selected="true">自动演示</button>
+  </div>
+  <!--@@HEADER_EXTRA@@-->
+  <div class="sp"></div>
+  <button id="soundBtn" class="secondary" title="开关音效" aria-label="开关音效"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></button>
+  <button id="rulesBtn" class="secondary" title="玩法说明">玩法</button>
+  <a class="header-link" href="https://github.com/changsheng0804-blip/unite-td-lab" target="_blank" rel="noopener noreferrer" title="查看项目原理与源码">源码</a>
+</header>
+
+<main>
+  <!-- 左栏：状态 -->
+  <aside class="card rail" id="railPanel">
+    <div class="railhead">
+      <span class="railttl">本局状态</span>
+      <button id="newBtn" title="放弃当前对局，换一副新牌">开新局</button>
+    </div>
+    <div class="score-hero" id="scoreHero">
+      <span class="score-num-wrap"><span class="score-num" id="scoreNum">0</span></span>
+      <span class="score-unit">分</span>
+    </div>
+    <div class="statrows">
+      <div class="r"><span class="k">回合</span><b>第 <span id="turnNum">0</span> 回合</b></div>
+      <div class="r"><span class="k">空格</span><b class="danger-num" id="emptyNum">25</b></div>
+      <div class="r"><span class="k">危险等级</span><b><i class="health-dot" id="healthDot"></i><span id="healthLevel">—</span></b></div>
+      <div class="r"><span class="k">场上星星</span><b id="hStars">-</b></div>
+      <div class="r"><span class="k">最大空地</span><b id="hSpace">-</b></div>
+      <div class="r"><span class="k">快合并的组合</span><b id="hCoverage">-</b></div>
+    </div>
+    <div class="detail-line" id="detailLine"></div>
+    <div class="seedfoot">
+      <span>本局种子 <b id="seedEcho">—</b></span>
+      <span>
+        <button id="seedEditBtn" class="seed-btn" title="输入指定种子复现同一副牌">换种子</button>
+        <button id="seedShareBtn" class="seed-btn" title="复制带当前种子的链接">分享</button>
+      </span>
+    </div>
+    <div class="seed-editor" id="seedEditor">
+      <input id="seedInput" type="number" placeholder="种子号" aria-label="指定种子号">
+      <button id="seedGoBtn">按此种子开局</button>
+    </div>
+    <input id="speed" type="number" value="3" min="1" max="30" style="display:none">
+  </aside>
+
+  <!-- 中栏：棋盘 -->
+  <section class="card centercol" id="leftPanel">
+    <div class="board-wrap" id="boardWrap">
+      <table class="board" id="board" aria-label="5x5 棋盘"></table>
+      <div id="blastZone"></div>
+      <div id="phaseLabel"></div>
+      <div class="go-overlay" id="gameOver">
+        <h2>本局结束</h2>
+        <div class="final-score" id="finalScore">0</div>
+        <div class="final-stats" id="finalStats"></div>
+        <div class="final-btns">
+          <button id="againSameBtn">用同一副牌再来一局</button>
+          <button id="againNewBtn" class="secondary">换一局新牌</button>
+        </div>
+      </div>
+    </div>
+    <div class="piece-dock">
+      <div class="piece" id="piece"></div>
+      <div class="piece-hint" id="pieceHint"></div>
+    </div>
+    <div class="below">
+      <div class="transport">
+        <button id="autoBtn" class="demo-only">连续走</button>
+        <button id="stepBtn" class="secondary demo-only">走一步</button>
+        <button id="undoBtn" class="secondary" title="撤销上一步（回到上一回合，可继续改下）">撤销</button>
+        <div class="seg demo-only" id="speedSeg" aria-label="速度">
+          <button data-speedval="1">1×</button><button data-speedval="2">2×</button><button data-speedval="3" class="on">3×</button><button data-speedval="6">6×</button><button data-speedval="10">10×</button>
+        </div>
+        <span class="hintline manual-only" id="manualHint">点空格直接落子</span>
+        <button id="cancelSelBtn" class="secondary manual-only" style="display:none">取消选择</button>
+        <span class="msg manual-only" id="status" aria-live="polite"></span>
+        <button id="rerollBtn" class="reroll-round manual-only" title="重抽一次，换掉当前手牌">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>
+          </svg>
+          <span class="rcount" id="rerollCount">重抽 · 剩3</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 右栏：分析 -->
+  <section class="card analysis" id="healthPanel">
+    <h2><span class="ana-demo">回放分析</span><span class="ana-manual" style="display:none">落子决策</span></h2>
+    <div class="sub ana-demo">拖动下方走势图或点事件跳转 · 解读在暂停时显示</div>
+    <div class="sub ana-manual" style="display:none">点空格直接落子 · 候选仅供预览参考</div>
+    <div class="demo-settings demo-only">
+      <select id="policy" aria-label="策略版本"></select>
+      <label class="chk"><input type="checkbox" id="pauseOnEvent"> 遇大事件暂停</label>
+    </div>
+
+    <div class="events">
+      <div class="secttl">关键时刻（点任意一条跳到该回合）</div>
+      <div id="eventList"><div class="hint">走几步后这里会列出合并/星爆事件。</div></div>
+      <div class="reason"><span class="k">局势解读（暂停时显示）</span><span id="lastEventText"></span><div id="outlookLine">走一步后这里显示当前盘面解读。</div></div>
+    </div>
+
+    <details id="candDetails" open>
+      <summary class="secttl" style="margin-top:4px">参考候选（点候选或直接点空格落子）</summary>
+      <div id="candStrip">
+        <div id="candDetail"></div>
+        <div class="chip-row" id="candChips"></div>
+      </div>
+    </details>
+
+    <div class="chartwrap">
+      <div class="charthead">
+        <div class="secttl">得分走势</div>
+        <div class="chart-actions">
+          <button id="revExit" title="退出回看，返回当前最新局面">返回当前</button>
+          <button id="revBack" class="secondary" title="回看5步前的局面（不改变对局）">−5 步</button>
+        </div>
+      </div>
+      <div class="chartstage">
+        <canvas id="chart" width="640" height="200"></canvas>
+        <div id="playhead"></div>
+        <input type="range" id="chartScrub" class="chart-scrub" min="0" max="0" value="0" aria-label="拖动走势图跳转回合">
+      </div>
+    </div>
+    <!--@@BATCH_EXTRA@@-->
+  </section>
+</main>
+</div>
+
+<div id="rulesPanel" role="dialog" aria-label="玩法说明">
+  <p class="rules-title">玩法说明（30 秒看懂）</p>
+  <div style="font-size:13px;line-height:1.65;color:#424245">
+    <p style="margin:5px 0">· <b>怎么下</b>：每回合来 1 个单块或 1 对双块，点空格放下；双块先点 ① 号数字的格子、再点相邻的 ② 号。</p>
+    <p style="margin:5px 0">· <b>合并得分</b>：相同数字上下左右连成 <b>3 个以上</b>自动合并变大 1 号（落在最后放的那格），得分 = 数字 × 个数，如 3 个 2 → 变 3，得 +6，还可能连锁。</p>
+    <p style="margin:5px 0">· <b>星星</b>：6 合并成 ★；3 颗 ★ 连一起爆炸，<b>清掉周围 3×3 一圈</b>腾位（被炸的不计分）。</p>
+    <p style="margin:5px 0">· <b>结束</b>：结算完空格为 0 就结束；有空格就一定有地方放。</p>
+    <p style="margin:5px 0">· <b>重抽</b>：每局 3 次，换掉当前手牌，不占格、不扣回合。</p>
+    <p style="margin:5px 0">· <b>小窍门</b>：留连续空地、同数贴成团、星星留在中间——爆炸清的格子最多。支持方向键选格、Enter 落子、⌘/Ctrl+Z 撤销。</p>
+  </div>
+</div>
+
+<!--@@SCRIPTS_EXTRA@@-->
+<script>
+let S = null, selected = null, autoTimer = null, autoRunId = 0, animating = false;
+let dispGrid = null, dispGhosts = {}, dispHL = {}, dispScore = null, dispShake = false;
+let dispDanger = new Set(), hoverPair = null;
+let lastPieceKey = null, lastScore = 0;
+let candToken = 0, hoverTimer = null, lastCandSig = null; const previewCache = {};
+let mode = localStorage.getItem("uiMode") || "demo";
+const $ = id => document.getElementById(id);
+const COLS = "ABCDE";
+const fmtTile = v => v === 7 ? "★" : String(v);
+const tileCls = v => v === 7 ? "star" : "v" + v;
+const lab2xy = lab => [COLS.indexOf(lab[0]), Number(lab[1]) - 1];
+const xy2lab = (x,y) => COLS[x] + (y+1);
+const cloneGrid = g => g.map(r => r.slice());
+const wait = ms => new Promise(r => setTimeout(r, ms));
+<!--@@STATUS_HOOK@@-->
+
+// ---------- 音效（WebAudio 合成，首次点击时创建） ----------
+let AC = null, muted = false;
+function audioCtx() {
+  if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+  if (AC.state === "suspended") AC.resume();
+  return AC;
+}
+function tone(freq, dur, type = "sine", vol = .15, slideTo = null, delay = 0) {
+  if (muted) return;
+  try {
+    const ac = audioCtx(), t = ac.currentTime + delay;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(slideTo,1), t + dur);
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(g).connect(ac.destination);
+    o.start(t); o.stop(t + dur + .02);
+  } catch(e) {}
+}
+function noiseBurst(dur, vol, freqFrom, freqTo, delay = 0) {
+  if (muted) return;
+  try {
+    const ac = audioCtx(), t = ac.currentTime + delay;
+    const len = Math.floor(ac.sampleRate * dur);
+    const buf = ac.createBuffer(1, len, ac.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    const src = ac.createBufferSource(); src.buffer = buf;
+    const f = ac.createBiquadFilter(); f.type = "lowpass";
+    f.frequency.setValueAtTime(freqFrom, t);
+    f.frequency.exponentialRampToValueAtTime(Math.max(freqTo,1), t + dur);
+    const g = ac.createGain();
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    src.connect(f).connect(g).connect(ac.destination);
+    src.start(t); src.stop(t + dur);
+  } catch(e) {}
+}
+const sfxPlace = () => tone(540, .09, "triangle", .12, 300);
+const sfxMerge = (chain = 0) => { const b = 620 * Math.pow(1.12, chain); tone(b, .13, "sine", .16); tone(b * 1.5, .2, "sine", .13, null, .07); };
+const sfxBoom = () => { noiseBurst(.5, .3, 3000, 120); tone(130, .5, "sine", .28, 38); tone(880, .25, "sine", .1, null, .05); };
+const sfxReroll = () => noiseBurst(.18, .12, 600, 2400);
+const sfxWarn = () => { tone(180, .32, "sawtooth", .08, 340); };
+const sfxError = () => tone(140, .16, "square", .08);
+
+async function api(path, body) {
+<!--@@API_IMPL@@-->
+  if (!d.ok) throw new Error(d.error || "出错");
+  return d;
+}
+
+function legalCells() {
+  const set = new Set();
+  (S.legal || []).forEach(a => { const m = a.match(/[A-E][1-5]/g); if (m) m.forEach(c => set.add(c)); });
+  return set;
+}
+
+function compatCells() {
+  const set = new Set();
+  if (!selected) return set;
+  const [sx, sy] = lab2xy(selected);
+  [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy]) => {
+    const x = sx+dx, y = sy+dy;
+    if (x>=0 && x<5 && y>=0 && y<5 && S.state.grid[y][x] === 0) set.add(xy2lab(x,y));
+  });
+  return set;
+}
+
+function render() {
+  if (!S || !S.ok) return;
+  const st = S.state, piece = st.current_piece;
+  const grid = dispGrid || st.grid;
+  const isStage = !!dispGrid;
+  if (!isStage) captureSnapshot();
+  if (!isStage) hoverPair = null;
+  $("scoreNum").textContent = dispScore !== null ? dispScore : st.score;
+  { const se = $("seedEcho"); if (se) se.textContent = st.seed ?? "—"; }
+  $("turnNum").textContent = st.turn;
+  const dispEmpty = isStage ? grid.reduce((a, row) => a + row.filter(v => v === 0).length, 0) : st.empty_count;
+  $("emptyNum").textContent = dispEmpty;
+  $("emptyNum").classList.toggle("danger", dispEmpty <= 4);
+  $("emptyNum").classList.toggle("warn", dispEmpty > 4 && dispEmpty <= 7);
+  $("rerollCount").textContent = `重抽 · 剩${st.rerolls_left}`;
+  const stats = st.stats || {};
+  const maxTileStr = stats.max_tile_reached ? fmtTile(stats.max_tile_reached) : "0";
+  $("detailLine").textContent =
+    `相邻空格 ${st.adjacent_empty_pairs} · 星爆 ${stats.star_merges || 0} · 最高 ${maxTileStr}`;
+  const pkey = piece ? `${st.turn}:${piece.kind}:${piece.num1}-${piece.num2}` : "over";
+  const pieceNew = !isStage && pkey !== lastPieceKey;
+  if (!isStage) lastPieceKey = pkey;
+  if (!piece) { $("piece").innerHTML = ""; $("pieceHint").textContent = "游戏结束 — 点「开新局」再来"; }
+  else {
+    const tile = (n, idx = "") =>
+      `<span class="pt"><span class="tile ${tileCls(n)}">${fmtTile(n)}</span>${idx ? `<i>${idx}</i>` : ""}</span>`;
+    $("piece").innerHTML = piece.kind === "single"
+      ? tile(piece.num1)
+      : tile(piece.num1, "①") + tile(piece.num2, "②");
+    $("piece").classList.toggle("piece-new", pieceNew);
+    $("pieceHint").textContent = selected ? "再点金框空格"
+      : mode === "demo" ? ""
+      : piece.kind === "single" ? "点空格放下" : "";
+  }
+  const mh = $("manualHint");
+  if (mh) mh.textContent = st.game_over ? "本局已结束" : (selected ? "再点相邻金框空格" : "点空格直接落子");
+  const legal = legalCells(), compat = compatCells();
+  const pvSrc = hoverPair;
+  let html = "<tr><th></th>" + COLS.split("").map(c => `<th scope="col">${c}</th>`).join("") + "</tr>";
+  for (let y = 0; y < 5; y++) {
+    html += `<tr><th scope="row">${y+1}</th>`;
+    for (let x = 0; x < 5; x++) {
+      const lab = xy2lab(x,y);
+      const ghost = dispGhosts[lab];
+      const pv = pvSrc && piece && lab === pvSrc[0] ? piece.num1
+               : pvSrc && piece && lab === pvSrc[1] ? piece.num2 : null;
+      const v = ghost !== undefined ? ghost : (pv !== null ? pv : grid[y][x]);
+      let cls = "cell";
+      if (ghost !== undefined) cls += " " + tileCls(ghost) + " ghost" + (dispShake ? " boom" : "");
+      else if (v === 0) cls += " empty"; else cls += " " + tileCls(v);
+      if (dispHL[lab]) cls += " " + dispHL[lab];
+      if (pv !== null) cls += " preview";
+      if (dispDanger.has(lab)) cls += " danger";
+      if (ghost === undefined && pv === null && legal.has(lab)) cls += " legal";
+      if (compat.has(lab)) cls += " compat";
+      if (selected === lab) cls += " selected";
+      const valDesc = v === 0 ? "空位" : (v === 7 ? "星星" : `数字 ${v}`);
+      const extraDesc = selected === lab ? "，已选为第一格" : compat.has(lab) ? "，可放第二格" : "";
+      html += `<td class="${cls}" data-cell="${lab}" role="button" tabindex="0" aria-label="${lab} ${valDesc}${extraDesc}">${v === 0 ? "" : fmtTile(v)}</td>`;
+    }
+    html += "</tr>";
+  }
+  const boardEl = $("board");
+  boardEl.innerHTML = html;
+  boardEl.classList.toggle("shake", !!dispShake);
+  document.querySelectorAll("td.cell").forEach(td => {
+    td.onclick = () => cellClick(td.dataset.cell);
+    td.onkeydown = ev => {
+      const [cx, cy] = lab2xy(td.dataset.cell);
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); cellClick(td.dataset.cell); return; }
+      const move = { ArrowLeft: [-1,0], ArrowRight: [1,0], ArrowUp: [0,-1], ArrowDown: [0,1] }[ev.key];
+      if (move) {
+        ev.preventDefault();
+        const nx = Math.max(0, Math.min(4, cx + move[0])), ny = Math.max(0, Math.min(4, cy + move[1]));
+        const nextEl = document.querySelector(`td.cell[data-cell="${xy2lab(nx, ny)}"]`);
+        if (nextEl) nextEl.focus();
+      }
+    };
+    td.onmouseenter = () => {
+      if (animating || !S.state.current_piece) return;
+      if (S.state.current_piece.kind === "single") {
+        const lab0 = td.dataset.cell, [lx0, ly0] = lab2xy(lab0);
+        if (S.state.grid[ly0][lx0] !== 0) return;
+        hoverPair = [lab0];
+        td.classList.add("preview", tileCls(S.state.current_piece.num1));
+        td.textContent = fmtTile(S.state.current_piece.num1);
+        fetchHoverInfo(lab0);
+        return;
+      }
+      if (!selected || S.state.current_piece.kind !== "double") return;
+      const lab = td.dataset.cell, [lx, ly] = lab2xy(lab), [sx, sy] = lab2xy(selected);
+      if (S.state.grid[ly][lx] !== 0 || Math.abs(lx - sx) + Math.abs(ly - sy) !== 1) return;
+      const pc = S.state.current_piece;
+      hoverPair = [selected, lab];
+      const c1 = document.querySelector(`[data-cell="${selected}"]`);
+      if (c1) { c1.classList.add("preview", tileCls(pc.num1)); c1.textContent = fmtTile(pc.num1); }
+      td.classList.add("preview", tileCls(pc.num2)); td.textContent = fmtTile(pc.num2);
+      fetchHoverInfo(`${selected} ${lab}`);
+    };
+    td.onmouseleave = () => {
+      if (!hoverPair || !S.state.current_piece) { clearImpact(); return; }
+      hoverPair = null;
+      cleanBoardPreview();
+    };
+  });
+  $("rerollBtn").disabled = !piece || st.rerolls_left <= 0;
+  $("cancelSelBtn").style.display = selected ? "" : "none";
+  const go = $("gameOver");
+  if (!isStage && st.game_over) {
+    $("finalScore").textContent = st.score;
+    $("finalStats").textContent =
+      `第 ${st.turn} 回合 · 星爆 ${stats.star_merges || 0} 次 · 最高块 ${maxTileStr} · 合并 ${stats.total_merges || 0} 次`;
+    go.classList.add("show");
+  } else if (!isStage) {
+    go.classList.remove("show");
+  }
+  renderHealth();
+  drawChart();
+}
+
+function renderHealth() {
+  if (dispGrid) return;
+  const an = S.analysis;
+  const el = $("outlookLine");
+  const le = $("lastEventText");
+  if (le) {
+    let cap = "";
+    for (const ev of (S.events || [])) {
+      if (ev.type === "explosion") cap = `星爆 +${ev.score_delta} 分`;
+      else if (ev.type === "merge") cap = `合并 ${fmtTile(ev.source_num)}→${fmtTile(ev.new_num)} +${ev.score_delta} 分`;
+      else if (ev.type === "reroll") cap = "重抽了一次";
+    }
+    le.textContent = cap;
+  }
+  const g = S.state.grid;
+  const cells = [];
+  for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) if (g[y][x] === 0) cells.push([x, y]);
+  const seen = new Set();
+  let largest = 0, singles = 0;
+  for (const [sx, sy] of cells) {
+    const k0 = sx + "," + sy;
+    if (seen.has(k0)) continue;
+    let size = 0; const stack = [[sx, sy]]; seen.add(k0);
+    while (stack.length) {
+      const [x, y] = stack.pop(); size++;
+      [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy]) => {
+        const nx = x+dx, ny = y+dy, kk = nx+","+ny;
+        if (nx>=0 && nx<5 && ny>=0 && ny<5 && g[ny][nx] === 0 && !seen.has(kk)) { seen.add(kk); stack.push([nx, ny]); }
+      });
+    }
+    largest = Math.max(largest, size);
+    if (size === 1) singles++;
+  }
+  const cov = new Set();
+  const hasEmptyNb = (x, y) => [[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy]) => {
+    const nx = x+dx, ny = y+dy;
+    return nx>=0 && nx<5 && ny>=0 && ny<5 && g[ny][nx] === 0;
+  });
+  for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) {
+    const v = g[y][x];
+    if (!v) continue;
+    for (const [dx, dy] of [[1,0],[0,1]]) {
+      const nx = x+dx, ny = y+dy;
+      if (nx < 5 && ny < 5 && g[ny][nx] === v && (hasEmptyNb(x, y) || hasEmptyNb(nx, ny))) cov.add(v);
+    }
+  }
+  const covList = [...cov].sort((a, b) => a - b).map(fmtTile).join("、");
+  if (el) {
+    if (an && an.reroll) el.textContent = "刚才重抽了一次，换掉当前手牌。";
+    else if (S.state.turn === 0) el.textContent = "走一步后这里显示当前盘面解读。";
+    else el.textContent = cov.size
+      ? `已有 ${covList} 贴成团且旁边留了空位，再来同数就能凑满 3 个合并。`
+      : "暂时没有贴成团的同数，优先把相同数字放相邻。";
+  }
+  const stars = [];
+  for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) if (g[y][x] === 7) stars.push([x, y]);
+  let starText = stars.length === 0 ? "暂无" : stars.length + " 颗";
+  if (stars.length >= 2) {
+    let dmin = 99;
+    for (let i = 0; i < stars.length; i++) for (let j = i+1; j < stars.length; j++)
+      dmin = Math.min(dmin, Math.abs(stars[i][0]-stars[j][0]) + Math.abs(stars[i][1]-stars[j][1]));
+    starText += dmin === 1 ? "，已贴成团" : dmin === 2 ? "，隔着一格" : "，散开";
+  }
+  const empty = cells.length;
+  const level = (empty <= 4 || largest <= 1) ? ["危险", "#ff5470"]
+              : (empty <= 7 || largest <= 2 || singles >= 3) ? ["吃紧", "#ffb84d"] : ["宽松", "#7fc93f"];
+  $("healthDot").style.background = level[1];
+  $("healthLevel").textContent = level[0] + "（空格 " + empty + "）";
+  $("hCoverage").textContent = cov.size ? covList : "暂无";
+  $("hStars").textContent = starText;
+  $("hSpace").textContent = empty === 0 ? "无空格" : largest + " 格连片";
+}
+
+function scoreFloat(delta) {
+  if (delta <= 0) return;
+  const el = document.createElement("span");
+  el.className = "score-float";
+  el.textContent = "+" + delta;
+  document.querySelector(".score-num-wrap").appendChild(el);
+  setTimeout(() => el.remove(), 1150);
+}
+
+function showZone(centerLab) {
+  const [cx, cy] = lab2xy(centerLab);
+  const x0 = Math.max(cx - 1, 0), x1 = Math.min(cx + 1, 4);
+  const y0 = Math.max(cy - 1, 0), y1 = Math.min(cy + 1, 4);
+  const tl = document.querySelector(`[data-cell="${xy2lab(x0, y0)}"]`);
+  const br = document.querySelector(`[data-cell="${xy2lab(x1, y1)}"]`);
+  const zone = $("blastZone"), wrap = $("boardWrap");
+  if (!tl || !br || !zone || !wrap) return;
+  const wr = wrap.getBoundingClientRect(), tr = tl.getBoundingClientRect(), brk = br.getBoundingClientRect();
+  const scale = (wrap.offsetWidth ? wr.width / wrap.offsetWidth : 1) || 1;
+  zone.style.left = ((tr.left - wr.left) / scale - 3) + "px";
+  zone.style.top = ((tr.top - wr.top) / scale - 3) + "px";
+  zone.style.width = ((brk.right - tr.left) / scale + 6) + "px";
+  zone.style.height = ((brk.bottom - tr.top) / scale + 6) + "px";
+  zone.style.display = "block";
+}
+
+async function animateSteps(prevGrid, prevScore, events) {
+  const stages = [];
+  let grid = cloneGrid(prevGrid), score = prevScore, chainIdx = 0;
+  for (const ev of events) {
+    if (ev.type === "placed") {
+      const hl = {};
+      for (const c of ev.cells) { const [x,y] = lab2xy(c.cell); grid[y][x] = c.num; hl[c.cell] = "pop"; }
+      stages.push({grid: cloneGrid(grid), ghosts: {}, hl, score, delay: 430, phase: "", sfx: () => sfxPlace()});
+    } else if (ev.type === "merge") {
+      const ghosts = {}, hl = {};
+      for (const lab of ev.cells) {
+        const [x,y] = lab2xy(lab);
+        if (lab !== ev.target) { ghosts[lab] = ev.source_num; grid[y][x] = 0; }
+      }
+      const [tx,ty] = lab2xy(ev.target);
+      grid[ty][tx] = ev.new_num; hl[ev.target] = "merge";
+      score += ev.score_delta || 0;
+      stages.push({grid: cloneGrid(grid), ghosts, hl, score, delay: 720, phase: "合并升级", sfx: () => sfxMerge(chainIdx++)});
+    } else if (ev.type === "explosion") {
+      const [cx, cy] = lab2xy(ev.center);
+      const danger = new Set();
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const x = cx + dx, y = cy + dy;
+        if (x >= 0 && x < 5 && y >= 0 && y < 5 && grid[y][x] !== 0) danger.add(xy2lab(x, y));
+      }
+      (ev.star_cells || []).forEach(l => danger.add(l));
+      (ev.blast_cleared || []).forEach(b => danger.add(b.cell));
+      stages.push({grid: cloneGrid(grid), ghosts: {}, hl: {}, score, delay: 780, danger, zoneCenter: ev.center, phase: "⚠ 星爆范围", sfx: () => sfxWarn()});
+      const ghosts = {}, hl = {};
+      for (const lab of ev.star_cells) { const [x,y] = lab2xy(lab); ghosts[lab] = 7; grid[y][x] = 0; }
+      for (const b of (ev.blast_cleared || [])) { const [x,y] = lab2xy(b.cell); ghosts[b.cell] = b.num; grid[y][x] = 0; }
+      hl[ev.center] = "burst";
+      score += ev.score_delta || 0;
+      stages.push({grid: cloneGrid(grid), ghosts, hl, score, delay: 950, shake: true, phase: "星爆！", sfx: () => sfxBoom()});
+    } else if (ev.type === "reroll") {
+      stages.push({grid: cloneGrid(grid), ghosts: {}, hl: {}, score, delay: 60, phase: "", sfx: () => sfxReroll()});
+    }
+  }
+  if (!stages.length) { render(); return; }
+  const total = stages.reduce((a,s) => a + s.delay, 0);
+  const scale = total > 4200 ? 4200 / total : 1;
+  animating = true;
+  document.body.classList.add("animating");
+  for (const stg of stages) {
+    dispGrid = stg.grid; dispGhosts = stg.ghosts; dispHL = stg.hl;
+    dispScore = stg.score; dispShake = !!stg.shake; dispDanger = stg.danger || new Set();
+    const pl = $("phaseLabel");
+    pl.textContent = stg.phase || ""; pl.style.opacity = stg.phase ? 1 : 0;
+    if (stg.zoneCenter) showZone(stg.zoneCenter); else $("blastZone").style.display = "none";
+    if (stg.sfx) stg.sfx();
+    render();
+    if (stg.zoneCenter) showZone(stg.zoneCenter);
+    await wait(stg.delay * scale);
+  }
+  dispGrid = null; dispGhosts = {}; dispHL = {}; dispScore = null; dispShake = false; dispDanger = new Set();
+  $("blastZone").style.display = "none"; $("phaseLabel").style.opacity = 0;
+  animating = false;
+  document.body.classList.remove("animating");
+  render();
+  if (S.state.score > prevScore) scoreFloat(S.state.score - prevScore);
+}
+
+async function doRequest(promiseFn) {
+  if (reviewing) exitReview();
+  if (animating) return;
+  clearImpact();
+  const prevGrid = S && S.state ? cloneGrid(S.state.grid) : null;
+  const prevScore = S && S.state ? S.state.score : 0;
+  S = await promiseFn();
+  if (!autoTimer && prevGrid && S.events && S.events.length) {
+    await animateSteps(prevGrid, prevScore, S.events);
+  } else {
+    const before = lastScore;
+    render();
+    if (S.state && S.state.score > before) scoreFloat(S.state.score - before);
+  }
+  if (S.state) lastScore = S.state.score;
+  refreshCandidates();
+}
+
+function clearSelection() {
+  selected = null; hoverPair = null;
+  clearImpact();
+  if (S) render();
+}
+$("cancelSelBtn").onclick = () => clearSelection();
+$("leftPanel").addEventListener("click", ev => {
+  if (ev.target.closest("td.cell") || ev.target.closest("button")) return;
+  if (selected) clearSelection();
+});
+$("boardWrap").addEventListener("contextmenu", ev => { ev.preventDefault(); if (selected) clearSelection(); });
+
+async function cellClick(lab) {
+  if (reviewing) exitReview();
+  if (!S || !S.state.current_piece || animating) return;
+  if (mode !== "manual") { setMode("manual"); stopAuto(); }
+  clearTimeout(hoverTimer); cleanBoardPreview();
+  const piece = S.state.current_piece;
+  $("status").textContent = "";
+  const [lx, ly] = lab2xy(lab);
+  const isEmpty = S.state.grid[ly][lx] === 0;
+  const adjacent = (a, b) => {
+    const [ax, ay] = lab2xy(a), [bx, by] = lab2xy(b);
+    return Math.abs(ax - bx) + Math.abs(ay - by) === 1;
+  };
+  try {
+    if (piece.kind === "single") {
+      if (!isEmpty) { $("status").textContent = "这个格子已有数字，点空格"; sfxError(); return; }
+      selected = null; hoverPair = null;
+      await doRequest(() => api("/api/action", {action: lab}));
+      return;
+    }
+    if (!selected) {
+      if (!isEmpty) { $("status").textContent = "这个格子已有数字，点空格"; sfxError(); return; }
+      selected = lab; render(); return;
+    }
+    if (lab === selected) { selected = null; hoverPair = null; render(); return; }
+    if (isEmpty && adjacent(selected, lab)) {
+      const a = `${selected} ${lab}`;
+      selected = null; hoverPair = null;
+      await doRequest(() => api("/api/action", {action: a}));
+      return;
+    }
+    if (isEmpty) { selected = lab; hoverPair = null; render(); return; }
+    $("status").textContent = "这个格子已有数字，换空格"; sfxError();
+  } catch(e) { $("status").textContent = e.message; sfxError(); }
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    const p = $("rulesPanel");
+    if (p && p.style.display === "block") { p.style.display = "none"; return; }
+    hoverPair = null; selected = null; clearImpact(); if (S) render();
+    return;
+  }
+  const tag = e.target && e.target.tagName;
+  const typing = ["INPUT", "SELECT", "TEXTAREA"].includes(tag);
+  if (!typing && ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" || e.key === "u" || e.key === "U")) {
+    e.preventDefault(); $("undoBtn").click();
+  }
+});
+
+$("modeManual").onclick = () => { setMode("manual"); stopAuto(); };
+$("modeDemo").onclick = () => setMode("demo");
+
+function fmtAct2(a) {
+  const m = a.match(/place_pair\(([A-E][1-5]), ([A-E][1-5])\)/);
+  if (m) return `①${m[1]} ②${m[2]}`;
+  const s2 = a.match(/place\(([A-E][1-5])\)/);
+  return s2 ? s2[1] : a;
+}
+
+async function refreshCandidates() {
+  if (mode !== "manual") return;
+  if (!S || !S.state || !S.state.current_piece || S.state.game_over) {
+    const ch = $("candChips"); if (ch) ch.innerHTML = "";
+    const cd = $("candDetail"); if (cd) cd.textContent = (S && S.state && S.state.game_over) ? "本局已结束，点「开新局」再来一局。" : "";
+    return;
+  }
+  const tk = ++candToken;
+  try {
+    const d = await api("/api/candidates", {});
+    if (tk !== candToken || !d.candidates || !d.candidates.length) return;
+    const chips = $("candChips");
+    if (!chips) return;
+    const pcSig = S.state.current_piece ? S.state.current_piece.kind + S.state.current_piece.num1 + "-" + (S.state.current_piece.num2 || 0) : "-";
+    const sig = S.state.turn + "|" + pcSig + "|" + S.state.grid.flat().join(",") + "|" + JSON.stringify(d.candidates.slice(0, 4).map(c => [c.action, c.delta, c.blasts, c.empty_after, !!c.v31_pick]));
+    if (sig === lastCandSig) return;
+    lastCandSig = sig;
+    const cd0 = $("candDetail");
+    if (cd0) cd0.textContent = "";
+    chips.innerHTML = "";
+    const anyPick = d.candidates.some(x => x.v31_pick);
+    if (d.v31_reroll && cd0) cd0.textContent = "V3.1 这一步建议重抽（点右下角重抽按钮换一张牌）。";
+    d.candidates.slice(0, 4).forEach((c, ci) => {
+      const isRec = !!c.v31_pick || (!anyPick && ci === 0);
+      const btn = document.createElement("button");
+      btn.className = "cand-chip" + (isRec ? " recommended" : "");
+      const cells = c.action.match(/[A-E][1-5]/g) || [];
+      const pcNow = S.state.current_piece;
+      const nums = cells.length === 2 ? [pcNow.num1, pcNow.num2] : [pcNow.num1];
+      const minis = nums.map(n => `<i class="mini ${tileCls(n)}">${fmtTile(n)}</i>`).join('<span class="mini-arr">→</span>');
+      const posTxt = cells.join(" → ");
+      const effTxt = c.blasts ? "会炸星" : (c.delta > 0 ? "+" + c.delta + "分" : "不加分");
+      const o = c.outlook;
+      const curStars = S.state.grid.flat().filter(v => v === 7).length;
+      const subParts = [];
+      if (o && o.merge_pct > 0) subParts.push(`下步合并 ${Math.round(o.merge_pct)}%`);
+      if (o && o.avg_best_delta > 0) subParts.push(`平均最佳 +${o.avg_best_delta}`);
+      if (c.stars_after > curStars) subParts.push(`★ +${c.stars_after - curStars}`);
+      const subHtml = subParts.length ? `<span class="cand-sub">${subParts.join(" · ")}</span>` : "";
+      const deathHtml = (o && o.death_pct > 0) ? `<span class="cand-sub danger-txt">死路风险 ${Math.round(o.death_pct)}%</span>` : "";
+      btn.innerHTML = `<span class="cand-row"><span class="cand-pos2">${minis}<span>${posTxt}</span></span><span class="cand-eff">${isRec ? "★推荐 " : ""}${effTxt}</span></span>${subHtml}${deathHtml}`;
+      btn.onmouseenter = () => {
+        cells.forEach((lab, i) => {
+          const el = document.querySelector(`[data-cell="${lab}"]`);
+          if (el) { el.classList.add("preview", tileCls(nums[i])); el.textContent = fmtTile(nums[i]); }
+        });
+        const cd = $("candDetail");
+        if (cd) cd.textContent = `${fmtAct2(c.action)}：预计 ${c.delta>0 ? "+"+c.delta+" 分" : "不加分"}${c.blasts ? " · 会炸星" : ""}`;
+        fetchHoverInfo(c.action);
+      };
+      btn.onmouseleave = () => {
+        cleanBoardPreview();
+        const cd = $("candDetail");
+        if (cd) cd.textContent = "";
+      };
+      btn.onclick = () => chipPlace(c.action);
+      chips.appendChild(btn);
+    });
+  } catch(e) {}
+}
+
+async function chipPlace(actionStr) {
+  if (mode !== "manual") { setMode("manual"); stopAuto(); }
+  clearTimeout(hoverTimer); cleanBoardPreview();
+  for (let i = 0; i < 60 && animating; i++) await new Promise(r => setTimeout(r, 120));
+  selected = null; hoverPair = null;
+  try { await doRequest(() => api("/api/action", {action: actionStr})); }
+  catch(e) { $("status").textContent = e.message; sfxError(); }
+}
+
+let impactTouched = [];
+function clearImpact() {
+  for (const rec of [...impactTouched].reverse()) {
+    rec.el.classList.remove(...rec.added);
+    rec.removed.forEach(c => rec.el.classList.add(c));
+    rec.el.textContent = rec.text;
+  }
+  impactTouched = [];
+  const z = $("blastZone"); if (z) z.style.display = "none";
+}
+function cleanBoardPreview() {
+  clearImpact();
+  if (!S || !S.state) return;
+  document.querySelectorAll("td.cell.preview").forEach(el => {
+    const [x, y] = lab2xy(el.dataset.cell), rv = S.state.grid[y][x];
+    el.classList.remove("preview");
+    [...el.classList].filter(c => /^(v\d|star)$/.test(c)).forEach(c => el.classList.remove(c));
+    if (rv !== 0) el.classList.add(tileCls(rv));
+    el.textContent = rv === 0 ? "" : fmtTile(rv);
+  });
+}
+function applyImpact(pv) {
+  clearImpact();
+  if (!pv || !pv.action_ok || !S.state) return;
+  const touch = (el, addCls, newText, swapCls) => {
+    if (!el) return;
+    const rec = {el, added: addCls.slice(), removed: [], text: el.textContent};
+    addCls.forEach(c => el.classList.add(c));
+    if (swapCls) {
+      el.classList.remove(swapCls[0]);
+      el.classList.add(swapCls[1]);
+      rec.removed.push(swapCls[0]);
+      rec.added.push(swapCls[1]);
+    }
+    if (newText !== null && newText !== undefined) el.textContent = newText;
+    impactTouched.push(rec);
+  };
+  for (const ev of (pv.events || [])) {
+    if (ev.type === "merge") {
+      for (const lab of ev.cells) if (lab !== ev.target) {
+        const el = document.querySelector(`[data-cell="${lab}"]`);
+        if (el) touch(el, ["impact-clear"], null, null);
+      }
+      const tel = document.querySelector(`[data-cell="${ev.target}"]`);
+      if (tel) {
+        const [tx, ty] = lab2xy(ev.target);
+        const oldV = S.state.grid[ty][tx];
+        const swap = oldV && oldV !== ev.new_num ? [tileCls(oldV), tileCls(ev.new_num)] : null;
+        touch(tel, ["impact-up"], fmtTile(ev.new_num), swap);
+      }
+    } else if (ev.type === "explosion") {
+      const labs = new Set([...(ev.star_cells || []), ...(ev.blast_cleared || []).map(b => b.cell)]);
+      labs.forEach(lab => {
+        const el = document.querySelector(`[data-cell="${lab}"]`);
+        if (el) touch(el, ["impact-blast"], null, null);
+      });
+      const [cx, cy] = lab2xy(ev.center);
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const x = cx+dx, y = cy+dy;
+        if (x>=0 && x<5 && y>=0 && y<5 && S.state.grid[y][x] !== 0) {
+          const lab = xy2lab(x, y);
+          if (!labs.has(lab)) {
+            const el = document.querySelector(`[data-cell="${lab}"]`);
+            if (el) touch(el, ["danger"], null, null);
+          }
+        }
+      }
+      showZone(ev.center);
+    }
+  }
+}
+
+function fetchHoverInfo(actionStr) {
+  const el = mode === "manual" ? $("candDetail") : null;
+  if (!S.state) return;
+  const pcNow = S.state.current_piece;
+  const key = actionStr + "@" + S.state.turn + ":" + S.state.score + ":" + (pcNow ? pcNow.kind + pcNow.num1 + "-" + (pcNow.num2 || 0) : "-") + ":" + S.state.grid.flat().join(",");
+  const show = pv => {
+    if (key !== actionStr + "@" + S.state.turn + ":" + S.state.score + ":" + (S.state.current_piece ? S.state.current_piece.kind + S.state.current_piece.num1 + "-" + (S.state.current_piece.num2 || 0) : "-") + ":" + S.state.grid.flat().join(",")) return;
+    if (!pv.action_ok) { if (el) el.textContent = `放不下：${pv.error_message || "不合法"}`; return; }
+    applyImpact(pv);
+    if (!el) return;
+    const evs = pv.events || [];
+    const merges = evs.filter(e => e.type === "merge");
+    const booms = evs.filter(e => e.type === "explosion");
+    let t = `${fmtAct2(actionStr)}：${pv.score_delta>0 ? "+"+pv.score_delta+" 分" : "不加分"}`;
+    merges.forEach(m => { t += ` · 合并 ${fmtTile(m.source_num)}→${fmtTile(m.new_num)}`; });
+    booms.forEach(x => { t += ` · 星爆清${x.blast_cleared_count}格`; });
+    el.textContent = t;
+  };
+  if (previewCache[key]) { show(previewCache[key]); return; }
+  clearTimeout(hoverTimer);
+  hoverTimer = setTimeout(async () => {
+    try { const pv = await api("/api/preview", {action: actionStr}); previewCache[key] = pv; show(pv); } catch(e) {}
+  }, 120);
+}
+
+function drawChart() {
+  const cv = $("chart");
+  if (!cv) return;
+  const dpr = window.devicePixelRatio || 1;
+  if (cv.clientWidth > 0) { cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr); }
+  const ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0,0,W,H);
+  const pts = (S && S.points) || [];
+  ctx.fillStyle = "#6e6e73"; ctx.font = `${12*dpr}px sans-serif`;
+  if (pts.length < 2) { ctx.fillText("走几步后显示得分曲线", 14*dpr, H/2 + 4*dpr); return; }
+  const deltas = pts.map((p,i) => i === 0 ? 0 : p[1] - pts[i-1][1]);
+  const maxD = Math.max(...deltas, 1);
+  const maxS = Math.max(...pts.map(p=>p[1]), 1);
+  const maxT = Math.max(...pts.map(p=>p[0]), 1);
+  const padL = 14*dpr, padR = 14*dpr, padT = 18*dpr, padB = 16*dpr;
+  const cw = W - padL - padR, ch = H - padT - padB;
+  const xOf = t => padL + cw * t / maxT;
+  const yOf = sc => padT + ch * (1 - sc / maxS);
+
+  let blastCnt = 0;
+  pts.forEach(([, , k]) => { if (k && k.includes("B")) blastCnt++; });
+  const NB = 90, bucket = Math.max(1, Math.ceil(maxT / NB));
+  const bins = new Map();
+  pts.forEach(([t, , k], i) => {
+    const d = deltas[i]; if (d <= 0) return;
+    const bi = Math.floor(t / bucket), b = bins.get(bi) || {d: 0, blast: false, merge: false, t0: t};
+    b.d = Math.max(b.d, d); b.t0 = Math.min(b.t0, t);
+    if (k && k.includes("B")) b.blast = true; else if (k && k.includes("M")) b.merge = true;
+    bins.set(bi, b);
+  });
+  const bw = Math.max(3*dpr, cw / Math.max(1, Math.ceil(maxT / bucket)));
+  bins.forEach(b => {
+    const bh = (ch * 0.48) * b.d / maxD;
+    ctx.fillStyle = b.blast ? "rgba(255,84,112,0.85)" : b.merge ? "rgba(255,211,77,0.65)" : "rgba(77,163,255,0.4)";
+    ctx.fillRect(xOf(b.t0) - bw/2, padT + ch - bh, Math.max(2*dpr, bw-1*dpr), bh);
+  });
+  ctx.fillStyle = "#6e6e73"; ctx.font = `${11*dpr}px sans-serif`;
+  ctx.textAlign = "left";
+  for (let q = 0; q <= 3; q++) {
+    const t = Math.round(maxT * q / 4);
+    ctx.fillText(`${t}`, xOf(t), H - 3*dpr);
+  }
+  ctx.textAlign = "right";
+  ctx.fillText(`${maxT} 回合`, W - padR, H - 3*dpr);
+  ctx.textAlign = "left";
+
+  ctx.beginPath();
+  pts.forEach(([t, sc], i) => {
+    const x = xOf(t), y = yOf(sc);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.strokeStyle = "#0071e3";
+  ctx.lineWidth = 2 * dpr;
+  ctx.stroke();
+
+  pts.forEach(([t, sc, k]) => {
+    if (k && k.includes("B")) {
+      ctx.beginPath();
+      ctx.arc(xOf(t), yOf(sc), 3.2*dpr, 0, Math.PI * 2);
+      ctx.fillStyle = "#ff5470";
+      ctx.fill();
+    }
+  });
+
+  const curS = pts[pts.length - 1][1];
+  ctx.fillStyle = "#1d1d1f"; ctx.font = `${11.5*dpr}px sans-serif`;
+  ctx.fillText(`总分 ${curS} · 星爆 ${blastCnt} · 最高 +${maxD}`, 14*dpr, 12*dpr);
+}
+
+function fillPolicies() {
+  const names = S.policies || {};
+  $("policy").innerHTML = Object.entries(names).map(([k,v]) => `<option value="${k}">${v}</option>`).join("");
+  const bpEl = $("batchPolicy"); if (bpEl) bpEl.innerHTML = (S.batch_policies || []).map(k => `<option value="${k}">${names[k] || k}</option>`).join("");
+  $("policy").value = names.v31_m2 ? "v31_m2" : (names.v31 ? "v31" : (Object.keys(names)[0] || ""));
+}
+
+function setMode(m) {
+  if (m === "manual" && reviewing) exitReview();
+  mode = m;
+  localStorage.setItem("uiMode", m);
+  document.body.classList.toggle("manual", m === "manual");
+  $("modeManual").classList.toggle("active", m === "manual");
+  $("modeDemo").classList.toggle("active", m === "demo");
+  $("modeManual").setAttribute("aria-selected", m === "manual" ? "true" : "false");
+  $("modeDemo").setAttribute("aria-selected", m === "demo" ? "true" : "false");
+  if (typeof S !== "undefined" && S) { render(); if (m === "manual") refreshCandidates(); }
+}
+const SVG_SND_ON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>';
+const SVG_SND_OFF = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9 6 6M22 9l-6 6"/></svg>';
+$("soundBtn").onclick = () => {
+  muted = !muted;
+  $("soundBtn").innerHTML = muted ? SVG_SND_OFF : SVG_SND_ON;
+  if (!muted) sfxPlace();
+};
+$("rulesBtn").onclick = ev => {
+  ev.stopPropagation();
+  const p = $("rulesPanel");
+  p.style.display = p.style.display === "block" ? "none" : "block";
+};
+document.addEventListener("click", ev => {
+  const p = $("rulesPanel");
+  if (p && p.style.display === "block" && !p.contains(ev.target)) p.style.display = "none";
+});
+
+async function startNew(seedVal) {
+  stopAuto(); selected = null; hoverPair = null; lastPieceKey = null; lastScore = 0; lastCandSig = null;
+  snapshots = {}; eventByTurn = {}; reviewing = false; reviewTurn = null; liveS = null; maxTurnSeen = 0;
+  document.body.classList.remove("reviewing"); buildEventList();
+  S = await api("/api/new", {seed: seedVal});
+  if (S && S.state && S.state.seed != null) {
+    const si = $("seedInput"); if (si) si.value = S.state.seed;
+  }
+  render();
+  refreshCandidates();
+}
+$("newBtn").onclick = async () => {
+  const seed = 10000 + Math.floor(Math.random() * 90000);
+  await startNew(seed);
+};
+$("againSameBtn").onclick = async () => {
+  const seed = (S && S.state && S.state.seed != null) ? S.state.seed : 1001;
+  await startNew(seed);
+};
+$("againNewBtn").onclick = async () => {
+  const seed = 10000 + Math.floor(Math.random() * 90000);
+  await startNew(seed);
+};
+$("seedEditBtn").onclick = () => {
+  const ed = $("seedEditor");
+  ed.classList.toggle("open");
+  if (ed.classList.contains("open")) {
+    $("seedInput").value = S && S.state && S.state.seed != null ? S.state.seed : 1001;
+    $("seedInput").focus();
+    $("seedInput").select();
+  }
+};
+$("seedGoBtn").onclick = async () => {
+  const raw = $("seedInput").value.trim();
+  const sd = raw === "" ? null : Number(raw);
+  if (sd !== null && !Number.isFinite(sd)) return;
+  $("seedEditor").classList.remove("open");
+  await startNew(sd);
+};
+$("seedInput").addEventListener("keydown", ev => { if (ev.key === "Enter") $("seedGoBtn").click(); });
+$("seedShareBtn").onclick = async () => {
+  const sd = S && S.state && S.state.seed != null ? S.state.seed : 1001;
+  const u = new URL(location.href);
+  u.searchParams.set("seed", String(sd));
+  const btn = $("seedShareBtn");
+  try {
+    await navigator.clipboard.writeText(u.toString());
+    btn.textContent = "已复制";
+  } catch (e) {
+    history.replaceState(null, "", u.toString());
+    btn.textContent = "已写入地址栏";
+  }
+  setTimeout(() => { btn.textContent = "分享"; }, 1600);
+};
+$("undoBtn").onclick = async () => {
+  if (reviewing) exitReview();
+  stopAuto();
+  selected = null; hoverPair = null;
+  S = await api("/api/undo", {});
+  lastPieceKey = null; lastCandSig = null;
+  lastScore = S && S.state ? S.state.score : 0;
+  render();
+  refreshCandidates();
+};
+$("rerollBtn").onclick = async () => { selected = null; try { await doRequest(() => api("/api/action", {action: "reroll"})); } catch(e) { $("status").textContent = e.message; sfxError(); } };
+$("stepBtn").onclick = async () => { try { await doRequest(() => api("/api/step", {policy: $("policy").value})); } catch(e) { $("status").textContent = e.message; sfxError(); } };
+
+function stopAuto() {
+  autoRunId++;
+  if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+  $("autoBtn").textContent = "连续走";
+  document.body.classList.remove("playing");
+}
+function runAutoLoop(runId) {
+  const stepDelay = () => Math.max(80, 1000 / Number($("speed").value || 3));
+  const tick = async () => {
+    autoTimer = null;
+    if (runId !== autoRunId) return;
+    if (animating) { autoTimer = setTimeout(tick, 100); return; }
+    const t0 = performance.now();
+    try {
+      const nextS = await api("/api/step", {policy: $("policy").value});
+      S = nextS;
+      (S.events || []).forEach(ev => {
+        if (ev.type === "merge") sfxMerge(0);
+        else if (ev.type === "explosion") sfxBoom();
+      });
+      const bigEv = (S.events || []).some(ev => ev.type === "explosion")
+        || (S.events || []).filter(ev => ev.type === "merge").length >= 2;
+      render();
+      lastScore = S.state.score;
+      if (runId !== autoRunId) return;
+      if (bigEv && $("pauseOnEvent").checked) { stopAuto(); $("status").textContent = "已暂停（大事件）— 点「连续走」继续"; return; }
+      if (!S.state || S.state.game_over) { stopAuto(); return; }
+      const waitMs = Math.max(16, stepDelay() - (performance.now() - t0));
+      autoTimer = setTimeout(tick, waitMs);
+    } catch(e) {
+      if (runId === autoRunId) stopAuto();
+      $("status").textContent = e.message;
+    }
+  };
+  tick();
+}
+$("autoBtn").onclick = () => {
+  if (reviewing) exitReview();
+  if (document.body.classList.contains("playing")) { stopAuto(); return; }
+  const runId = ++autoRunId;
+  $("autoBtn").textContent = "暂停";
+  document.body.classList.add("playing");
+  runAutoLoop(runId);
+};
+<!--@@BATCH_JS@@-->
+
+// ---------- 回看层：快照 + 走势图拖动 + 事件清单（不改后端，纯前端） ----------
+let snapshots = {}, eventByTurn = {}, liveS = null, reviewing = false, reviewTurn = null, maxTurnSeen = 0;
+function captureSnapshot() {
+  if (reviewing || !S || !S.state) return;
+  const t = S.state.turn;
+  Object.keys(snapshots).forEach(k => { if (+k > t) delete snapshots[k]; });
+  Object.keys(eventByTurn).forEach(k => { if (+k > t) delete eventByTurn[k]; });
+  const { points: _pts, legal: _leg, policies: _pol, batch_policies: _bp, observation: _obs, ...slim } = S;
+  snapshots[t] = structuredClone(slim);
+  (S.points || []).forEach((p, i) => {
+    if (i === 0 || eventByTurn[p[0]] || p[0] === t) return;
+    const gain = p[1] - S.points[i - 1][1];
+    if (gain > 0 && p[2] && (p[2].includes("B") || p[2].includes("M"))) {
+      eventByTurn[p[0]] = [{type: p[2].includes("B") ? "explosion" : "merge", score_delta: gain}];
+    }
+  });
+  const curEvs = (S.events || []).filter(ev => ev.type === "merge" || ev.type === "explosion");
+  if (curEvs.length) eventByTurn[t] = curEvs;
+  maxTurnSeen = Math.max(0, t);
+  const sc = $("chartScrub");
+  if (sc) { sc.min = 0; sc.max = maxTurnSeen; sc.value = t; }
+  updatePlayhead(t);
+  buildEventList();
+}
+function updatePlayhead(t) {
+  const ph = $("playhead"); if (!ph) return;
+  if (maxTurnSeen <= 0) { ph.style.display = "none"; return; }
+  ph.style.display = "block";
+  const frac = Math.max(0, Math.min(1, t / maxTurnSeen));
+  ph.style.left = `calc(14px + (100% - 28px) * ${frac.toFixed(6)} - 1px)`;
+}
+function buildEventList() {
+  const box = $("eventList"); if (!box) return;
+  const recs = Object.entries(eventByTurn).map(([t, evs]) => {
+    const gain = evs.reduce((a, e) => a + (e.score_delta || 0), 0);
+    const type = evs.some(e => e.type === "explosion") ? "星爆" : "合并";
+    return {turn: +t, gain, type};
+  }).filter(r => r.gain > 0 && snapshots[r.turn]).sort((a, b) => b.gain - a.gain).slice(0, 3).sort((a, b) => a.turn - b.turn);
+  if (!recs.length) { box.innerHTML = `<div class="hint">走几步后这里会列出合并/星爆事件。</div>`; return; }
+  box.innerHTML = "";
+  recs.forEach(r => {
+    const b = document.createElement("button");
+    b.className = "event" + (reviewing && reviewTurn === r.turn ? " cur" : "");
+    b.innerHTML = `<span><span class="dot" style="background:${r.type === "星爆" ? "#e5484d" : "#ca8a04"}"></span><b>第 ${r.turn} 回合</b> · ${r.type}</span><span class="tag">+${r.gain}</span>`;
+    b.onclick = () => enterReview(r.turn);
+    box.appendChild(b);
+  });
+}
+function enterReview(t) {
+  if (!snapshots[t] || animating) return;
+  stopAuto();
+  if (!reviewing) liveS = S;
+  if (liveS && liveS.state && t === liveS.state.turn) { exitReview(); return; }
+  reviewing = true; reviewTurn = t;
+  document.body.classList.add("reviewing");
+  const rb = $("revExit"); if (rb) rb.textContent = `第 ${t} 回合 · 返回当前`;
+  const snap = structuredClone(snapshots[t]);
+  if (liveS) {
+    if (liveS.points) snap.points = liveS.points;
+    if (liveS.policies) snap.policies = liveS.policies;
+    snap.legal = [];
+  }
+  S = snap;
+  render();
+  const sc = $("chartScrub"); if (sc) sc.value = t;
+  updatePlayhead(t);
+  buildEventList();
+}
+function exitReview() {
+  if (!reviewing) return;
+  reviewing = false; reviewTurn = null;
+  document.body.classList.remove("reviewing");
+  if (liveS) S = liveS;
+  liveS = null;
+  render();
+  buildEventList();
+}
+$("chartScrub").addEventListener("input", ev => enterReview(+ev.target.value));
+$("revExit").onclick = () => exitReview();
+$("revBack").onclick = () => {
+  const cur = reviewing ? reviewTurn : (S && S.state ? S.state.turn : 0);
+  enterReview(Math.max(0, cur - 5));
+};
+
+document.querySelectorAll("#speedSeg button").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll("#speedSeg button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    $("speed").value = b.dataset.speedval;
+    if (document.body.classList.contains("playing") && autoTimer) {
+      clearTimeout(autoTimer);
+      autoTimer = null;
+      runAutoLoop(autoRunId);
+    }
+  };
+});
+
+// 桌面宽屏等比缩放驾驶舱；手机/竖屏/窄屏释放缩放走流式单栏
+(function fitStage() {
+  const st = $("stage"); if (!st) return;
+  const mq = window.matchMedia("(max-width:899px),(max-height:479px),(orientation:portrait)");
+  const fit = () => {
+    if (mq.matches) {
+      st.style.transform = "";
+    } else {
+      const s = Math.min(innerWidth / 1224, innerHeight / 572);
+      st.style.transform = `translate(-50%,-50%) scale(${s})`;
+    }
+    if (S) drawChart();
+  };
+  addEventListener("resize", fit);
+  if (mq.addEventListener) mq.addEventListener("change", fit);
+  fit();
+})();
+
+(async () => {
+  const urlSeedRaw = new URLSearchParams(location.search).get("seed");
+  const urlSeed = urlSeedRaw !== null && urlSeedRaw.trim() !== "" && Number.isFinite(Number(urlSeedRaw)) ? Number(urlSeedRaw) : null;
+  try {
+    if (urlSeed !== null) S = await api("/api/new", {seed: urlSeed});
+    else { S = await api("/api/state"); if (!S.ok) S = await api("/api/new", {seed: 1001}); }
+  } catch(e) {
+    S = await api("/api/new", {seed: urlSeed !== null ? urlSeed : 1001});
+  }
+  fillPolicies();
+  setMode(mode);
+  lastScore = S.state ? S.state.score : 0;
+  render();
+  refreshCandidates();
+})();
+</script>
+</body>
+</html>
