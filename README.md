@@ -35,15 +35,19 @@ The browser demo runs Stage 4 live. You can watch it chain starbursts, or pause 
 
 ---
 
-## How does the AI actually work? (Lightweight machine learning, not an LLM)
+## First, what it is not: no neural network — an experience ledger
 
-It is not a giant neural network or LLM — it uses classic, ultra-fast **reinforcement learning (TD self-play with N-tuple lookup tables)**:
+Most people hear "AI" and picture a large model or deep neural network. **This is neither.** There are no layers of artificial neurons here. What it has is an experience ledger that gets sharper with use — the classic machine-learning style called *reinforcement learning*: learning from real outcomes (reward and penalty) instead of being taught answers:
 
-1. **A compact "intuition notebook"**: The 5×5 board is split into small local shapes (like 2×2 blocks and 4-cell lines), each mapped to a score table (only a few hundred KB total).
-2. **Tens of millions of self-play games** (the first V2 wave alone ran 8M screening + 5M continuation games): patterns that lead to high scores get rewarded; patterns that lead to early death get penalized. Over time, the table becomes sharp board intuition.
-3. **Lookahead search**: On each turn, the AI simulates future random deals several moves ahead and picks the move with the best expected outcome.
+1. **How the ledger works**: the board is cut into many small shapes (2×2 blocks, short lines, and the like), and every shape has a score in the ledger. Reading a position means adding up the relevant shape scores — that sum is its intuition. Four such ledgers total about 1.3 MB.
+2. **How it learned**: it played against itself — the first wave (V2) alone ran 8M screening + 5M continuation games. After each game it settles accounts: patterns along high-scoring games gain points, patterns that led to early death lose them. After millions of games the ledger knows which positions are dangerous and which have a future.
+3. **How it plays**: it scores every candidate move from the ledger (intuition), then simulates the next few deals to pick the safest, most explosive continuation (simulation).
 
-Because it is just fast C table lookups + search (compiled to WebAssembly), it runs smoothly right inside your browser with zero backend required.
+**Why is it stronger than a human at this one game?** Not because it reasons in language, but because of volume, specialization, and tirelessness: it has played over ten million games (a human lifetime is a thousandth of that), and it only ever practiced this board. In the auto demo you can watch it reserve star positions near the center and avoid isolated holes several moves ahead — computed, not lucky.
+
+**Its limits, stated plainly**: it knows only this board and these rules — take it elsewhere and it knows nothing; it cannot explain its reasons (the ledger's numbers have no verbal meaning to it); change the rules and it must relearn from scratch. It is not general intelligence. It is a specialist that practiced one game until the experience became instinct.
+
+Because all of this is just table lookups plus a little simulation, written in C and compiled to WebAssembly, **it runs smoothly in a phone or laptop browser with no server at all**.
 
 ---
 
