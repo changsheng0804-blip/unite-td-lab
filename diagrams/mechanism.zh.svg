@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 720" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
+<rect width="1040" height="720" rx="16" fill="#12151c"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#60a5fa"/></marker><marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff5470"/></marker></defs>
+<text x="150" y="42" font-size="22" fill="#fff" text-anchor="middle" font-weight="bold">例子：手里一张 6</text>
+<rect x="22" y="56" width="252" height="252" rx="10" fill="#0d1016" stroke="#39415a"/>
+<rect x="28" y="62" width="44" height="44" rx="6" fill="#5489c4"/>
+<text x="50.0" y="91.0" font-size="24" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+<rect x="76" y="62" width="44" height="44" rx="6" fill="#5489c4"/>
+<text x="98.0" y="91.0" font-size="24" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+<rect x="124" y="62" width="44" height="44" rx="6" fill="#252c3d"/>
+<rect x="172" y="62" width="44" height="44" rx="6" fill="#252c3d"/>
+<rect x="220" y="62" width="44" height="44" rx="6" fill="#b56fd6"/>
+<text x="242.0" y="91.0" font-size="24" fill="#fff" text-anchor="middle" font-weight="bold">5</text>
+<rect x="28" y="110" width="44" height="44" rx="6" fill="#9bd45f"/>
+<text x="50.0" y="139.0" font-size="24" fill="#fff" text-anchor="middle" font-weight="bold">3</text>
+<rect x="76" y="110" width="44" height="44" rx="6" fill="#252c3d"/>
+<rect x="124" y="110" width="44" height="44" rx="6" fill="#5489c4"/>
+<text x="146.0" y="139.0" font-size="24" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+<rect x="172" y="110" width="44" height="44" rx="6" fill="#f5b81e"/>
+<text x="194.0" y="139.0" font-size="24" fill="#fff" text-anchor="middle" font-weight="bold">★</text>
+<rect x="171" y="109" width="46" height="46" rx="8" fill="none" stroke="#f5b81e" stroke-width="3" stroke-dasharray="6 3"/>
+<rect x="220" y="110" width="44" height="44" rx="6" fill="#ef9a52"/>
+<text x="242.0" y="139.0" font-size="24" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+<rect x="28" y="158" width="44" height="44" rx="6" fill="#ef9a52"/>
+<text x="50.0" y="187.0" font-size="24" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+<rect x="76" y="158" width="44" height="44" rx="6" fill="#ef9a52"/>
+<text x="98.0" y="187.0" font-size="24" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+<rect x="124" y="158" width="44" height="44" rx="6" fill="#e87a9b"/>
+<text x="146.0" y="187.0" font-size="24" fill="#fff" text-anchor="middle" font-weight="bold">6</text>
+<rect x="123" y="157" width="46" height="46" rx="8" fill="none" stroke="#74d97f" stroke-width="3" stroke-dasharray="6 3"/>
+<rect x="172" y="158" width="44" height="44" rx="6" fill="#252c3d"/>
+<rect x="171" y="157" width="46" height="46" rx="8" fill="none" stroke="#ffd34d" stroke-width="3" stroke-dasharray="6 3"/>
+<rect x="220" y="158" width="44" height="44" rx="6" fill="#f5b81e"/>
+<text x="242.0" y="187.0" font-size="24" fill="#fff" text-anchor="middle" font-weight="bold">★</text>
+<rect x="219" y="157" width="46" height="46" rx="8" fill="none" stroke="#f5b81e" stroke-width="3" stroke-dasharray="6 3"/>
+<rect x="28" y="206" width="44" height="44" rx="6" fill="#252c3d"/>
+<rect x="76" y="206" width="44" height="44" rx="6" fill="#b56fd6"/>
+<text x="98.0" y="235.0" font-size="24" fill="#fff" text-anchor="middle" font-weight="bold">5</text>
+<rect x="124" y="206" width="44" height="44" rx="6" fill="#e87a9b"/>
+<text x="146.0" y="235.0" font-size="24" fill="#fff" text-anchor="middle" font-weight="bold">6</text>
+<rect x="123" y="205" width="46" height="46" rx="8" fill="none" stroke="#74d97f" stroke-width="3" stroke-dasharray="6 3"/>
+<rect x="172" y="206" width="44" height="44" rx="6" fill="#9bd45f"/>
+<text x="194.0" y="235.0" font-size="24" fill="#fff" text-anchor="middle" font-weight="bold">3</text>
+<rect x="220" y="206" width="44" height="44" rx="6" fill="#252c3d"/>
+<rect x="28" y="254" width="44" height="44" rx="6" fill="#252c3d"/>
+<rect x="76" y="254" width="44" height="44" rx="6" fill="#ef9a52"/>
+<text x="98.0" y="283.0" font-size="24" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+<rect x="124" y="254" width="44" height="44" rx="6" fill="#6fc7b6"/>
+<text x="146.0" y="283.0" font-size="24" fill="#fff" text-anchor="middle" font-weight="bold">2</text>
+<rect x="172" y="254" width="44" height="44" rx="6" fill="#b56fd6"/>
+<text x="194.0" y="283.0" font-size="24" fill="#fff" text-anchor="middle" font-weight="bold">5</text>
+<rect x="220" y="254" width="44" height="44" rx="6" fill="#5489c4"/>
+<text x="242.0" y="283.0" font-size="24" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+<text x="150" y="322" font-size="19" fill="#ffd34d" text-anchor="middle" font-weight="bold">放这里 D3</text>
+<rect x="128" y="340" width="44" height="44" rx="10" fill="#e87a9b"/><text x="150" y="370" font-size="24" fill="#fff" text-anchor="middle" font-weight="bold">6</text>
+<text x="470" y="42" font-size="22" fill="#fff" text-anchor="middle" font-weight="bold">这一步连锁发生什么</text>
+<rect x="345" y="66" width="260" height="34" rx="10" fill="#1b2030" stroke="#39415a" stroke-width="2"/>
+<circle cx="368" cy="83.0" r="13" fill="#2f6feb"/><text x="368" y="89.0" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+<text x="392" y="85.0" font-size="18" fill="#e8eaf0" text-anchor="start" font-weight="bold">放 6 到 D3</text>
+<line x1="475" y1="102" x2="475" y2="116" stroke="#60a5fa" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="345" y="118" width="260" height="56" rx="10" fill="#1b2030" stroke="#39415a" stroke-width="2"/>
+<circle cx="368" cy="146.0" r="13" fill="#2f6feb"/><text x="368" y="152.0" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold">2</text>
+<text x="392" y="138.0" font-size="16" fill="#e8eaf0" text-anchor="start" font-weight="normal">C3·C4·D3 三个 6 合并</text>
+<text x="392" y="158.0" font-size="16" fill="#e8eaf0" text-anchor="start" font-weight="normal">升级变 ★ 停在 D3</text>
+<line x1="475" y1="176" x2="475" y2="190" stroke="#60a5fa" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="345" y="192" width="260" height="56" rx="10" fill="#1b2030" stroke="#39415a" stroke-width="2"/>
+<circle cx="368" cy="220.0" r="13" fill="#2f6feb"/><text x="368" y="226.0" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold">3</text>
+<text x="392" y="212.0" font-size="16" fill="#e8eaf0" text-anchor="start" font-weight="normal">三颗 ★ 连成一团</text>
+<text x="392" y="232.0" font-size="16" fill="#e8eaf0" text-anchor="start" font-weight="normal">触发星爆</text>
+<line x1="475" y1="250" x2="475" y2="264" stroke="#60a5fa" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="345" y="266" width="260" height="56" rx="10" fill="#2b2a1c" stroke="#ffd34d" stroke-width="2"/>
+<circle cx="368" cy="294.0" r="13" fill="#2f6feb"/><text x="368" y="300.0" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+<text x="392" y="286.0" font-size="16" fill="#e8eaf0" text-anchor="start" font-weight="bold">清掉周围 3×3 一圈</text>
+<text x="392" y="306.0" font-size="16" fill="#e8eaf0" text-anchor="start" font-weight="bold">腾出空位（这步 +39 分）</text>
+<text x="475" y="348" font-size="15" fill="#9aa3b5" text-anchor="middle" font-weight="normal">每个候选落点都这样算一遍，挑总分最高的</text>
+<text x="845" y="42" font-size="22" fill="#fff" text-anchor="middle" font-weight="bold">账本怎么给这一步打分</text>
+<rect x="645" y="62" width="370" height="300" rx="12" fill="#1b2030" stroke="#ffd34d" stroke-width="2"/>
+<text x="665" y="105" font-size="17" fill="#e8eaf0" text-anchor="start" font-weight="normal">中间的 2×2：高数字挤成团</text>
+<rect x="665" y="113" width="150" height="16" rx="8" fill="#74d97f"/>
+<text x="665" y="167" font-size="17" fill="#e8eaf0" text-anchor="start" font-weight="normal">星星一簇：就差一颗就成团</text>
+<rect x="665" y="175" width="230" height="16" rx="8" fill="#f5b81e"/>
+<text x="665" y="229" font-size="17" fill="#e8eaf0" text-anchor="start" font-weight="normal">周围空地：爆完有地方落子</text>
+<rect x="665" y="237" width="110" height="16" rx="8" fill="#60a5fa"/>
+<text x="830" y="297" font-size="14" fill="#9aa3b5" text-anchor="middle" font-weight="normal">（条长短为示意）</text>
+<text x="830" y="329" font-size="19" fill="#ffd34d" text-anchor="middle" font-weight="bold">所以账本推演后</text>
+<text x="830" y="352" font-size="19" fill="#ffd34d" text-anchor="middle" font-weight="bold">选 D3 这一步</text>
+<rect x="28" y="442" width="984" height="258" rx="12" fill="#171b26" stroke="#39415a"/>
+<text x="520" y="476" font-size="21" fill="#fff" text-anchor="middle" font-weight="bold">训练时同一本账本怎么改</text>
+<rect x="54" y="494" width="142" height="142" rx="10" fill="#0d1016" stroke="#39415a"/>
+<rect x="60" y="500" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="86" y="500" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="112" y="500" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="138" y="500" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="164" y="500" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="60" y="526" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="86" y="526" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="112" y="526" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="138" y="526" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="164" y="526" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="60" y="552" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="86" y="552" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="112" y="552" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="138" y="552" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="164" y="552" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="60" y="578" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="86" y="578" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="112" y="578" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="138" y="578" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="164" y="578" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="60" y="604" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="86" y="604" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="112" y="604" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="138" y="604" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="164" y="604" width="22" height="22" rx="6" fill="#252c3d"/>
+<text x="122" y="652" font-size="15" fill="#cfd6e4" text-anchor="middle" font-weight="bold">① 开局：空格多</text>
+<rect x="294" y="494" width="142" height="142" rx="10" fill="#0d1016" stroke="#39415a"/>
+<rect x="300" y="500" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="326" y="500" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="352" y="500" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="378" y="500" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="404" y="500" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="300" y="526" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="326" y="526" width="22" height="22" rx="6" fill="#9bd45f"/>
+<text x="337.0" y="544.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">3</text>
+<rect x="352" y="526" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="378" y="526" width="22" height="22" rx="6" fill="#b56fd6"/>
+<text x="389.0" y="544.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">5</text>
+<rect x="404" y="526" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="300" y="552" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="326" y="552" width="22" height="22" rx="6" fill="#ef9a52"/>
+<text x="337.0" y="570.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+<rect x="352" y="552" width="22" height="22" rx="6" fill="#e87a9b"/>
+<text x="363.0" y="570.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">6</text>
+<rect x="378" y="552" width="22" height="22" rx="6" fill="#e87a9b"/>
+<text x="389.0" y="570.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">6</text>
+<rect x="404" y="552" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="300" y="578" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="326" y="578" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="352" y="578" width="22" height="22" rx="6" fill="#e87a9b"/>
+<text x="363.0" y="596.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">6</text>
+<rect x="378" y="578" width="22" height="22" rx="6" fill="#9bd45f"/>
+<text x="389.0" y="596.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">3</text>
+<rect x="404" y="578" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="300" y="604" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="326" y="604" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="352" y="604" width="22" height="22" rx="6" fill="#6fc7b6"/>
+<text x="363.0" y="622.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">2</text>
+<rect x="378" y="604" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="404" y="604" width="22" height="22" rx="6" fill="#252c3d"/>
+<text x="362" y="652" font-size="15" fill="#cfd6e4" text-anchor="middle" font-weight="bold">② 中局：一串 6 攒在中央</text>
+<rect x="534" y="494" width="142" height="142" rx="10" fill="#0d1016" stroke="#39415a"/>
+<rect x="540" y="500" width="22" height="22" rx="6" fill="#5489c4"/>
+<text x="551.0" y="518.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+<rect x="566" y="500" width="22" height="22" rx="6" fill="#5489c4"/>
+<text x="577.0" y="518.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+<rect x="592" y="500" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="618" y="500" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="644" y="500" width="22" height="22" rx="6" fill="#b56fd6"/>
+<text x="655.0" y="518.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">5</text>
+<rect x="540" y="526" width="22" height="22" rx="6" fill="#9bd45f"/>
+<text x="551.0" y="544.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">3</text>
+<rect x="566" y="526" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="592" y="526" width="22" height="22" rx="6" fill="#5489c4"/>
+<text x="603.0" y="544.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+<rect x="618" y="526" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="644" y="526" width="22" height="22" rx="6" fill="#ef9a52"/>
+<text x="655.0" y="544.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+<rect x="540" y="552" width="22" height="22" rx="6" fill="#ef9a52"/>
+<text x="551.0" y="570.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+<rect x="566" y="552" width="22" height="22" rx="6" fill="#ef9a52"/>
+<text x="577.0" y="570.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+<rect x="592" y="552" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="618" y="552" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="644" y="552" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="540" y="578" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="566" y="578" width="22" height="22" rx="6" fill="#b56fd6"/>
+<text x="577.0" y="596.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">5</text>
+<rect x="592" y="578" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="618" y="578" width="22" height="22" rx="6" fill="#9bd45f"/>
+<text x="629.0" y="596.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">3</text>
+<rect x="644" y="578" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="540" y="604" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="566" y="604" width="22" height="22" rx="6" fill="#ef9a52"/>
+<text x="577.0" y="622.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+<rect x="592" y="604" width="22" height="22" rx="6" fill="#6fc7b6"/>
+<text x="603.0" y="622.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">2</text>
+<rect x="618" y="604" width="22" height="22" rx="6" fill="#b56fd6"/>
+<text x="629.0" y="622.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">5</text>
+<rect x="644" y="604" width="22" height="22" rx="6" fill="#5489c4"/>
+<text x="655.0" y="622.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+<text x="602" y="652" font-size="15" fill="#cfd6e4" text-anchor="middle" font-weight="bold">③ 星爆：清出一片空地</text>
+<rect x="774" y="494" width="142" height="142" rx="10" fill="#0d1016" stroke="#39415a"/>
+<rect x="780" y="500" width="22" height="22" rx="6" fill="#5489c4"/>
+<text x="791.0" y="518.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+<rect x="806" y="500" width="22" height="22" rx="6" fill="#5489c4"/>
+<text x="817.0" y="518.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+<rect x="832" y="500" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="858" y="500" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="884" y="500" width="22" height="22" rx="6" fill="#b56fd6"/>
+<text x="895.0" y="518.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">5</text>
+<rect x="780" y="526" width="22" height="22" rx="6" fill="#9bd45f"/>
+<text x="791.0" y="544.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">3</text>
+<rect x="806" y="526" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="832" y="526" width="22" height="22" rx="6" fill="#5489c4"/>
+<text x="843.0" y="544.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+<rect x="858" y="526" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="884" y="526" width="22" height="22" rx="6" fill="#ef9a52"/>
+<text x="895.0" y="544.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+<rect x="780" y="552" width="22" height="22" rx="6" fill="#ef9a52"/>
+<text x="791.0" y="570.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+<rect x="806" y="552" width="22" height="22" rx="6" fill="#ef9a52"/>
+<text x="817.0" y="570.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+<rect x="832" y="552" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="858" y="552" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="884" y="552" width="22" height="22" rx="6" fill="#f5b81e"/>
+<text x="895.0" y="570.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">★</text>
+<rect x="780" y="578" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="806" y="578" width="22" height="22" rx="6" fill="#b56fd6"/>
+<text x="817.0" y="596.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">5</text>
+<rect x="832" y="578" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="858" y="578" width="22" height="22" rx="6" fill="#9bd45f"/>
+<text x="869.0" y="596.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">3</text>
+<rect x="884" y="578" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="780" y="604" width="22" height="22" rx="6" fill="#252c3d"/>
+<rect x="806" y="604" width="22" height="22" rx="6" fill="#ef9a52"/>
+<text x="817.0" y="622.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+<rect x="832" y="604" width="22" height="22" rx="6" fill="#6fc7b6"/>
+<text x="843.0" y="622.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">2</text>
+<rect x="858" y="604" width="22" height="22" rx="6" fill="#b56fd6"/>
+<text x="869.0" y="622.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">5</text>
+<rect x="884" y="604" width="22" height="22" rx="6" fill="#5489c4"/>
+<text x="895.0" y="622.0" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+<text x="842" y="652" font-size="15" fill="#cfd6e4" text-anchor="middle" font-weight="bold">④ 高分结局</text>
+<line x1="196" y1="566" x2="248" y2="566" stroke="#60a5fa" stroke-width="3" marker-end="url(#arr)"/>
+<line x1="436" y1="566" x2="488" y2="566" stroke="#60a5fa" stroke-width="3" marker-end="url(#arr)"/>
+<line x1="676" y1="566" x2="728" y2="566" stroke="#60a5fa" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M 905 500 L 905 425 L 830 425 L 830 368" fill="none" stroke="#ff5470" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arr)"/>
+<text x="520" y="688" font-size="16" fill="#ff8f7d" text-anchor="middle" font-weight="normal">结局越好，路上走过的格局分越高；早死的扣分。逾千万局后，账本越记越准。</text>
+</svg>
