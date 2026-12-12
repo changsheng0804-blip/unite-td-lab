@@ -16,7 +16,11 @@ A simple-to-learn, hard-to-master 5×5 number-merging puzzle:
 
 Anyone can learn the rules in 10 seconds, but scoring thousands of points is tough because random deals can easily trap key cells. Full rules: [`game/MECHANICS.md`](game/MECHANICS.md). (The original game is called UNITE!.)
 
-**Why this little board is a hard test for AI** — unlike slide-and-spawn games such as 2048, there is no sliding: every turn deals you a specific piece (one tile, or a two-tile domino) and *placement is the whole decision* — which cells, in which order. Merges need three-or-more connected equals and can chain from the tile you just placed; three stars don't just upgrade, they blast a 3×3 hole, so *where* a star forms (center vs. corner) decides what it clears. On top of that: random deals, only 3 rerolls, and isolated leftover holes that kill you ten moves later. Surviving now, setting up the next burst, and saving rerolls for the right moment constantly trade off against each other — which is exactly where hand-written formulas plateau, and why learning judgment from millions of self-played games (next section) was the breakthrough.
+**Why is it harder than 2048?**
+2048 is like pushing a bookshelf: shove everything one way, things slide together and merge on their own. Every move has at most 4 choices, and a wrong push can usually be undone by pushing back.
+This game is like pasting a jigsaw: every turn deals you a tile (or two) numbered 1-6, and you must paste it onto an empty cell right now. A wrong paste blocks a whole patch, and there are dozens of possible pastes — the choice is everything.
+Three extra hurdles: merging needs **three** matching numbers connected together (2048 needs only two), and a single gap breaks the chain; *which cell you fill first* decides where the merged tile ends up, so swapping the order changes the outcome completely; and three stars connected trigger a blast that clears a whole patch — centered it clears a lot, cornered it clears little, so stars have to be raised toward the middle on purpose.
+On top of that: you may reroll only 3 times per game, the next deal is out of your control, and grabbing points now easily chops the empty space into stranded holes that only kill you a dozen moves later. So: ten seconds to learn, like 2048 — but no universal routine to fall back on. Every move is a fresh judgement, and that is exactly what makes it hard.
 
 ---
 
