@@ -854,14 +854,17 @@ async function refreshCandidates() {
     const cd0 = $("candDetail");
     if (cd0) cd0.textContent = "把鼠标停在某个候选上，这里会说明它的影响；点候选直接落子。";
     chips.innerHTML = "";
+    const anyPick = d.candidates.some(x => x.v31_pick);
+    if (d.v31_reroll && $("candDetail")) $("candDetail").textContent = "V3.1 这一步建议重抽（点右下角重抽按钮换一张牌）。";
     d.candidates.slice(0, 4).forEach((c, ci) => {
+      const isRec = !!c.v31_pick || (!anyPick && ci === 0);
       const btn = document.createElement("button");
-      btn.className = "cand-chip" + (ci === 0 ? " recommended" : "");
+      btn.className = "cand-chip" + (isRec ? " recommended" : "");
       const actLab = fmtAct2(c.action);
       const dEmpty = c.empty_after - S.state.empty_count;
       const spaceTxt = dEmpty > 0 ? `腾出${dEmpty}格` : dEmpty < 0 ? `空格${dEmpty}` : "空格不变";
       const effTxt = `${c.delta>0 ? "+"+c.delta+"分" : "即时+0"}${c.blasts ? " · 会炸星" : ""} · ${spaceTxt}`;
-      btn.innerHTML = `<span class="cand-pos">${ci === 0 ? "★推荐 " : ""}${actLab}</span><span class="cand-eff">${effTxt}</span>`;
+      btn.innerHTML = `<span class="cand-pos">${isRec ? "★推荐 " : ""}${actLab}</span><span class="cand-eff">${effTxt}</span>`;
       btn.title = `落点：${actLab}｜影响：${effTxt}`;
       const cells = c.action.match(/[A-E][1-5]/g) || [];
       const pcNow = S.state.current_piece;

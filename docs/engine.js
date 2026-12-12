@@ -397,6 +397,27 @@
     return out.map(({ _key, ...rest }) => rest);
   }
 
+  async function candidatesWithPick() {
+    const list = candidates();
+    let pick = null, reroll = false;
+    try {
+      const sel = await selectV31(2);
+      if (sel.kind === "reroll") reroll = true; else pick = fmtAction(sel);
+    } catch (e) { /* WASM 不可用时无标记，界面回退到第一名 */ }
+    let found = false;
+    for (const c of list) { c.v31_pick = c.action === pick; if (c.v31_pick) found = true; }
+    if (pick && !found) {
+      const acts = placementsOf(G).filter(a => fmtAction(a) === pick);
+      if (acts.length) {
+        const r = simOf(acts[0]);
+        list.push({ action: pick, delta: r.scoreDelta, blasts: r.blasts, empty_after: emptyOf(r.st.grid), stars_after: r.st.grid.filter(v => v === 7).length, outlook: null, score: 0, v31_pick: true });
+        found = true;
+      }
+    }
+    if (found) list.sort((a, b) => (b.v31_pick ? 1 : 0) - (a.v31_pick ? 1 : 0));
+    return { list, reroll };
+  }
+
   window.localApi = async function (path, body) {
     body = body || {};
     if (path === "/api/state") { if (!G) newGame(1001, 3); return publicState(); }
@@ -448,7 +469,7 @@
       const r = simOf(act);
       return { ok: true, action_ok: true, error_message: "", score_delta: r.scoreDelta, events: r.events, grid: grid2d(r.st.grid), outlook: null };
     }
-    if (path === "/api/candidates") return { ok: true, candidates: candidates() };
+    if (path === "/api/candidates") { const r = await candidatesWithPick(); return { ok: true, candidates: r.list, v31_reroll: r.reroll }; }
     if (path === "/api/deep-compare") return { ok: true, candidates: [] };
     return { ok: false, error: "not found: " + path };
   };

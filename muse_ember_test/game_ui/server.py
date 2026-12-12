@@ -476,13 +476,35 @@ class Handler(BaseHTTPRequestHandler):
                 dedup.append((v, fmt, d, b, ns))
                 if len(dedup) >= 6:
                     break
+            # ★推荐 = V3.1 这一步的实际选择（与自动演示同一策略）；算不出则标记为空
+            pick_fmt, pick_reroll = None, False
+            try:
+                pa = V31Policy(search_mode=2).select_action(eng)
+                if pa.kind == "reroll":
+                    pick_reroll = True
+                else:
+                    pick_fmt = pa.format()
+            except Exception:
+                pick_fmt = None
             cands = []
             for v, fmt, d, b, ns in dedup:
                 cands.append({"action": fmt, "score": round(v, 1), "delta": d, "blasts": b,
                               "empty_after": ns.empty_count,
                               "stars_after": sum(1 for x in ns.grid if x == 7),
+                              "v31_pick": fmt == pick_fmt,
                               "outlook": _outlook_for_state(ns, params)})
-            self._send({"ok": True, "candidates": cands})
+            if pick_fmt and not any(c["v31_pick"] for c in cands):
+                for v, fmt, d, b, ns in scored:
+                    if fmt == pick_fmt:
+                        cands.append({"action": fmt, "score": round(v, 1), "delta": d, "blasts": b,
+                                      "empty_after": ns.empty_count,
+                                      "stars_after": sum(1 for x in ns.grid if x == 7),
+                                      "v31_pick": True,
+                                      "outlook": _outlook_for_state(ns, params)})
+                        break
+            if pick_fmt:  # V3.1 选择置顶（UI 只显示前 4 个，保证推荐在内）
+                cands.sort(key=lambda c: 0 if c["v31_pick"] else 1)
+            self._send({"ok": True, "candidates": cands, "v31_reroll": pick_reroll})
         elif self.path == "/api/action":
             _do_action(parse_action(str(body["action"])))
             self._send(_public_state())
