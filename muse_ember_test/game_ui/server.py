@@ -48,6 +48,7 @@ HERE = Path(__file__).resolve().parent
 # ---------------------------------------------------------------- 策略注册表
 _td_lib = None
 _v31_lib = None
+_v41_lib = None
 
 V31_MODELS = [
     "learned_leaf_exp/v3_multistage/champion_weights/S2_T1_V3_A2_g99_l70_2ply120k_final.bin",
@@ -55,6 +56,52 @@ V31_MODELS = [
     "learned_leaf_exp/v3_multistage/champion_weights/S2_T3_V3_C1_g99_l75_2ply120k_final.bin",
     "learned_leaf_exp/v3_multistage/champion_weights/S2_T4_V3_C2_g99_l75_2ply120k_best.bin",
 ]
+
+# V4.1 冠军集成（Hybrid31_ens4_gnorm，val Mode4 5055.1±521.5，见 e029_full_summary）
+V41_MODELS = [
+    "learned_leaf_exp/v4_train/models/phase3b/V41_Score_g990_l70_s2_swa.bin",
+    "learned_leaf_exp/v4_train/models/phase3b/V41_Score_g995_l70_s2_swa.bin",
+    "learned_leaf_exp/v4_train/models/phase3b/V41_Score_g992_l75_s2_swa.bin",
+    "learned_leaf_exp/v4_train/models/phase3b/V41_Surv_g992_l60_s2_swa.bin",
+]
+V41_SCALES = [1.25, 0.625, 1.0, 8.33]
+
+
+def _load_v41_lib():
+    global _v41_lib
+    if _v41_lib is None:
+        lib = ctypes.CDLL(str(ROOT / "learned_leaf_exp/v4_train/libtd_v4_1.dylib"))
+        lib.td_init_tables.argtypes = []
+        lib.td_init_tables.restype = None
+        lib.td_load_weights_slot.argtypes = [ctypes.c_char_p, ctypes.c_int]
+        lib.td_load_weights_slot.restype = ctypes.c_int
+        lib.td_set_slot_scale.argtypes = [ctypes.c_int, ctypes.c_double]
+        lib.td_set_slot_scale.restype = None
+        lib.td_set_ensemble_count.argtypes = [ctypes.c_int]
+        lib.td_set_blend_mode.argtypes = [ctypes.c_int]
+        lib.td_set_prune_margins.argtypes = [ctypes.c_double, ctypes.c_double]
+        lib.td_select_action_v31.argtypes = [
+            ctypes.POINTER(ctypes.c_int8), ctypes.POINTER(ctypes.c_int32),
+            ctypes.c_int32, ctypes.c_int32,
+            ctypes.c_int, ctypes.c_int, ctypes.c_int,
+            ctypes.c_int, ctypes.c_int, ctypes.c_double,
+            ctypes.c_double, ctypes.c_double, ctypes.c_double, ctypes.c_int,
+            ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_int),
+        ]
+        lib.td_select_action_v31.restype = ctypes.c_int
+        lib.td_init_tables()
+        for slot, rel in enumerate(V41_MODELS):
+            rc = lib.td_load_weights_slot(str(ROOT / rel).encode("utf-8"), ctypes.c_int(slot))
+            if rc != 0:
+                raise RuntimeError(f"V4.1 权重加载失败 slot={slot} rc={rc}")
+        # 加载重置 scale=1.0，必须在加载之后再设；顺序与 v4_eval 一致（scales->count 触发最终重建）
+        for slot, sc in enumerate(V41_SCALES):
+            lib.td_set_slot_scale(ctypes.c_int(slot), ctypes.c_double(sc))
+        lib.td_set_ensemble_count(ctypes.c_int(len(V41_MODELS)))
+        lib.td_set_blend_mode(ctypes.c_int(0))
+        lib.td_set_prune_margins(ctypes.c_double(45.0), ctypes.c_double(35.0))
+        _v41_lib = lib
+    return _v41_lib
 
 
 def _load_v31_lib():
@@ -100,6 +147,37 @@ class V31Policy:
 
     def select_action(self, engine):
         lib = _load_v31_lib()
+        piece = engine.current_piece
+        st = FastState.from_engine(engine)
+        grid_arr = (ctypes.c_int8 * 25)(*st.grid)
+        tags_arr = (ctypes.c_int32 * 25)(*st.tags)
+        oi1, oi2 = ctypes.c_int(-1), ctypes.c_int(-1)
+        res = lib.td_select_action_v31(
+            grid_arr, tags_arr, ctypes.c_int32(st.tag_counter + 1), ctypes.c_int32(st.empty_count),
+            ctypes.c_int(1 if piece.kind == "double" else 0), ctypes.c_int(piece.num1),
+            ctypes.c_int(piece.num2 or 0), ctypes.c_int(engine.rerolls_left),
+            ctypes.c_int(self.search_mode), ctypes.c_double(0.992),
+            ctypes.c_double(50.0), ctypes.c_double(80.0), ctypes.c_double(120.0),
+            ctypes.c_int(9), ctypes.byref(oi1), ctypes.byref(oi2))
+        if res == 2:
+            return Action.reroll()
+        p1 = (oi1.value % 5, oi1.value // 5)
+        if res == 0:
+            return Action(kind="place_single", first=p1)
+        return Action(kind="place_pair", first=p1, second=(oi2.value % 5, oi2.value // 5))
+
+
+class V41Policy:
+    """V4.1 冠军集成 Hybrid31_ens4_gnorm（4模型：3 Score + 1 Surv，gamma=0.992 部署，剪枝45/35）。"""
+
+    def __init__(self, search_mode: int = 4):
+        self.search_mode = search_mode
+
+    def reset(self):
+        pass
+
+    def select_action(self, engine):
+        lib = _load_v41_lib()
         piece = engine.current_piece
         st = FastState.from_engine(engine)
         grid_arr = (ctypes.c_int8 * 25)(*st.grid)
@@ -174,6 +252,7 @@ class TDPolicy:
 
 
 POLICIES = {
+    "v41_m4": ("自对弈 AI · V4.1 冠军（深算版）", lambda seed: V41Policy(search_mode=4)),
     "v31_m2": ("自对弈 AI · V3.1 流畅版（推荐）", lambda seed: V31Policy(search_mode=2)),
     "v31_m4": ("自对弈 AI · V3.1 深算版（5000+分）", lambda seed: V31Policy(search_mode=4)),
     "td": ("自对弈 AI · V2（旧版单模型）", lambda seed: TDPolicy()),

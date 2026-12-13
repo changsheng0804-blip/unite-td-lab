@@ -1143,7 +1143,7 @@ function fillPolicies() {
   const names = S.policies || {};
   $("policy").innerHTML = Object.entries(names).map(([k,v]) => `<option value="${k}">${v}</option>`).join("");
   const bpEl = $("batchPolicy"); if (bpEl) bpEl.innerHTML = (S.batch_policies || []).map(k => `<option value="${k}">${names[k] || k}</option>`).join("");
-  $("policy").value = names.v31_m2 ? "v31_m2" : (names.v31 ? "v31" : (Object.keys(names)[0] || ""));
+  $("policy").value = names.v41_m4 ? "v41_m4" : (names.v41 ? "v41" : (names.v31_m2 ? "v31_m2" : (names.v31 ? "v31" : (Object.keys(names)[0] || ""))));
 }
 
 function setMode(m) {

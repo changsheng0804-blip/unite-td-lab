@@ -283,6 +283,7 @@
   function emptyOf(g) { let c = 0; for (const v of g) if (!v) c++; return c; }
 
   const POLICIES = {
+    v41: "自对弈 AI · V4.1 冠军（深算版）",
     v31: "自对弈 AI · V3.1 流畅版（推荐）",
     v31deep: "自对弈 AI · V3.1 深算版",
     heuristic: "手工规则（局势健康打分）",
@@ -296,6 +297,16 @@
     "S2_T3_V3_C1_g99_l75_2ply120k_final.bin",
     "S2_T4_V3_C2_g99_l75_2ply120k_best.bin",
   ];
+  // ---- V4.1 冠军集成 Hybrid31_ens4_gnorm（val Mode4 5055.1）----
+  const V41_FILES = [
+    "V41_Score_g990_l70_s2_swa.bin",
+    "V41_Score_g995_l70_s2_swa.bin",
+    "V41_Score_g992_l75_s2_swa.bin",
+    "V41_Surv_g992_l60_s2_swa.bin",
+  ];
+  const V41_SCALES = [1.25, 0.625, 1.0, 8.33];
+  let v41Module = null, v41Ready = null;
+  let v41Worker = null, v41WorkerFailed = false;
   let v31Module = null, v31Ready = null;
   let v31Worker = null, v31WorkerFailed = false, workerReqId = 0;
   const workerPending = new Map();
@@ -426,6 +437,130 @@
     }
     return selectV31Main(snap, searchMode);
   }
+  // ---- V4.1 冠军（独立 Worker/主线程回退；与 V3.1 共用 workerPending 与状态通知）----
+  function getV41Worker() {
+    if (v41Worker) return v41Worker;
+    if (v41WorkerFailed || typeof Worker !== "function") return null;
+    if (typeof location !== "undefined" && location.protocol === "file:") { v41WorkerFailed = true; return null; }
+    try {
+      const w = new Worker("v41-worker.js");
+      w.onmessage = ev => {
+        const d = ev.data || {};
+        if (d.type === "status") { notifyV31(d.state, d.msg); return; }
+        if (d.type === "result") {
+          const p = workerPending.get(d.id);
+          if (!p) return;
+          workerPending.delete(d.id);
+          if (d.ok) p.resolve(d.action); else p.reject(new Error(d.error || "V4.1 推理失败"));
+        }
+      };
+      w.onerror = () => {
+        v41WorkerFailed = true;
+        v41Worker = null;
+        for (const p of workerPending.values()) p.reject(new Error("WORKER_FALLBACK"));
+        workerPending.clear();
+      };
+      v41Worker = w;
+      return w;
+    } catch (e) {
+      v41WorkerFailed = true;
+      return null;
+    }
+  }
+  function loadMainWasmScript41() {
+    // 两个 WASM 模块都导出全局 createModule：主线程回退时必须重新加载 v41 脚本并捕获工厂，不能复用已加载的 v31 工厂
+    if (typeof document === "undefined") return Promise.reject(new Error("WASM 模块未加载"));
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "wasm/tdv41.js";
+      s.onload = () => resolve(window.createModule);
+      s.onerror = () => reject(new Error("WASM 脚本加载失败"));
+      document.head.appendChild(s);
+    });
+  }
+  async function ensureV41() {
+    if (v41Module) return v41Module;
+    if (!v41Ready) {
+      notifyV31("loading", "正在加载 V4.1 冠军权重…");
+      v41Ready = (async () => {
+        const factory = await loadMainWasmScript41();
+        if (typeof factory !== "function") throw new Error("WASM 模块未加载");
+        const [mod, ...bufs] = await Promise.all([
+          factory({ locateFile: f => "wasm/" + f }),
+          ...V41_FILES.map(async name => {
+            const resp = await fetch("weights/" + name);
+            if (!resp.ok) throw new Error(`权重下载失败(HTTP ${resp.status}): ${name}`);
+            return new Uint8Array(await resp.arrayBuffer());
+          }),
+        ]);
+        mod._td_init_tables();
+        for (let i = 0; i < bufs.length; i++) {
+          const buf = bufs[i];
+          const ptr = mod._malloc(buf.byteLength);
+          try {
+            mod.HEAPU8.set(buf, ptr);
+            const rc = mod._td_load_weights_from_memory(ptr, buf.byteLength, i);
+            if (rc !== 0) throw new Error("权重加载失败(rc=" + rc + "): " + V41_FILES[i]);
+          } finally {
+            mod._free(ptr);
+          }
+        }
+        V41_SCALES.forEach((sc, i) => mod._td_set_slot_scale(i, sc));
+        mod._td_set_ensemble_count(V41_FILES.length);
+        mod._td_set_blend_mode(0);
+        mod._td_set_prune_margins(45.0, 35.0);
+        v41Module = mod;
+        notifyV31("ready", "");
+        return mod;
+      })().catch(err => {
+        v41Ready = null;
+        notifyV31("error", err && err.message ? err.message : "加载失败");
+        throw err;
+      });
+    }
+    return v41Ready;
+  }
+  async function selectV41Main(snap, searchMode) {
+    const mod = await ensureV41();
+    const gp = mod._malloc(25), tp = mod._malloc(100), o1 = mod._malloc(4), o2 = mod._malloc(4);
+    try {
+      mod.HEAP8.set(snap.grid, gp);
+      mod.HEAP32.set(snap.tags, tp >> 2);
+      const res = mod._td_select_action_v31(gp, tp, snap.nextTag, snap.emptyCount,
+        snap.isDouble ? 1 : 0, snap.num1, snap.num2 || 0, snap.rerollsLeft,
+        searchMode, 0.992, 50.0, 80.0, 120.0, 9, o1, o2);
+      if (res === 2) return { kind: "reroll" };
+      const i1 = mod.HEAP32[o1 >> 2], i2 = mod.HEAP32[o2 >> 2];
+      if (res === 0 || !snap.isDouble) return { kind: "single", first: i1 };
+      return { kind: "pair", first: i1, second: i2 };
+    } finally { mod._free(gp); mod._free(tp); mod._free(o1); mod._free(o2); }
+  }
+  async function selectV41(searchMode) {
+    const pc = G.piece;
+    const snap = {
+      grid: G.grid.slice(),
+      tags: G.tags.slice(),
+      nextTag: G.tagCounter + 1,
+      emptyCount: emptyOf(G.grid),
+      isDouble: pc.kind === "double",
+      num1: pc.num1,
+      num2: pc.num2 || 0,
+      rerollsLeft: G.rerollsLeft,
+    };
+    const w = getV41Worker();
+    if (w) {
+      try {
+        return await new Promise((resolve, reject) => {
+          const id = ++workerReqId;
+          workerPending.set(id, { resolve, reject });
+          w.postMessage({ cmd: "select", id, ...snap, searchMode });
+        });
+      } catch (err) {
+        if (err && err.message !== "WORKER_FALLBACK") throw err;
+      }
+    }
+    return selectV41Main(snap, searchMode);
+  }
   function simOf(act) {
     const pls = orderedPlacements(act);
     return applyPlacement(G, pls);
@@ -544,10 +679,11 @@
     async function pick(key) {
       let sel = null;
       try {
-        if (key === "v31") sel = await selectV31(2);
+        if (key === "v41") sel = await selectV41(4);
+        else if (key === "v31") sel = await selectV31(2);
         else if (key === "v31deep") sel = await selectV31(4);
         else sel = selectPolicy(key in POLICIES ? key : "heuristic");
-      } catch (e) { return { error: "V3.1 加载失败: " + e.message }; }
+      } catch (e) { return { error: "AI 加载失败: " + e.message }; }
       if (sel && validate(sel)) sel = selectPolicy("heuristic");  // 兜底：非法动作换手工规则
       return sel;
     }
