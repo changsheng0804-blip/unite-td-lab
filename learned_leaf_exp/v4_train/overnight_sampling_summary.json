@@ -1,0 +1,44 @@
+{
+  "finished_at": "2026-12-12 15:01:51",
+  "wall_min_bench_resume": 0.3,
+  "champion_used": "V41_Hybrid_ens4_gnorm_val_m3",
+  "seed_split": {
+    "train_distill_half": "31001..31140",
+    "probe_bench_half": "31141..31200"
+  },
+  "e019_stopdrop": {
+    "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/learned_leaf_exp/v4_train/datasets/e019_stopdrop_case_control.jsonl",
+    "balanced_states": 306,
+    "balanced_pairs": 153
+  },
+  "e018_distill_pool": {
+    "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/learned_leaf_exp/v4_train/datasets/e018_distill_pool.jsonl",
+    "total_states": 1400,
+    "disagree_states": 340,
+    "pair_flip_states": 25
+  },
+  "tactical_bench_v2": {
+    "path": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/learned_leaf_exp/v4_eval/tactical_bench_v2.json",
+    "n_puzzles": 2,
+    "discrimination": [
+      {
+        "label": "V3.1_champ",
+        "hits": 0,
+        "total": 2,
+        "acc_pct": 0.0
+      },
+      {
+        "label": "V41_Hybrid_ens4_gnorm_val_m3",
+        "hits": 0,
+        "total": 2,
+        "acc_pct": 0.0
+      },
+      {
+        "label": "Weak_old9_400k",
+        "hits": 0,
+        "total": 2,
+        "acc_pct": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "finished_at": "2026-12-12 21:14:39",
+  "total_min": 18.69,
+  "selected_profile": "moderate",
+  "best_va_rot_rmse": 25.74,
+  "train_reports": {
+    "gentle": [
+      "INIT_HOLDOUT (n_tr=8238, n_va=2344, pairs=884) | RMSE_all=24.79 | RMSE_rot=26.17 | PairAcc=87.22%",
+      "EP  1 (lr=0.0150) | TR rmse=22.80(rot=23.49) pair=89.00% | VA rmse=24.63(rot=25.94) pair=87.78% *BEST*",
+      "EP  2 (lr=0.0135) | TR rmse=22.32(rot=22.99) pair=89.07% | VA rmse=24.59(rot=25.90) pair=87.90% *BEST*",
+      "EP  3 (lr=0.0120) | TR rmse=21.97(rot=22.62) pair=89.13% | VA rmse=24.61(rot=25.92) pair=88.24%",
+      "EP  4 (lr=0.0105) | TR rmse=21.72(rot=22.37) pair=89.13% | VA rmse=24.58(rot=25.89) pair=88.01% *BEST*",
+      "EP  5 (lr=0.0090) | TR rmse=21.55(rot=22.22) pair=89.16% | VA rmse=24.60(rot=25.92) pair=88.01%",
+      "EP  6 (lr=0.0075) | TR rmse=21.44(rot=22.12) pair=89.26% | VA rmse=24.59(rot=25.91) pair=87.90%",
+      "Weight drift vs Champion: rms=0.0428, max=0.56",
+      "Saved distilled model to /Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/learned_leaf_exp/v4_train/models/e024_distill/V42_Distill_gentle.bin"
+    ],
+    "moderate": [
+      "INIT_HOLDOUT (n_tr=8238, n_va=2344, pairs=884) | RMSE_all=24.79 | RMSE_rot=26.17 | PairAcc=87.22%",
+      "EP  1 (lr=0.0350) | TR rmse=21.88(rot=22.44) pair=89.26% | VA rmse=24.57(rot=25.81) pair=87.56% *BEST*",
+      "EP  2 (lr=0.0325) | TR rmse=20.76(rot=21.25) pair=89.19% | VA rmse=24.52(rot=25.74) pair=87.44% *BEST*",
+      "EP  3 (lr=0.0300) | TR rmse=19.92(rot=20.35) pair=89.36% | VA rmse=24.57(rot=25.81) pair=87.90%",
+      "EP  4 (lr=0.0275) | TR rmse=19.28(rot=19.68) pair=89.58% | VA rmse=24.52(rot=25.74) pair=88.01%",
+      "EP  5 (lr=0.0250) | TR rmse=18.76(rot=19.17) pair=89.81% | VA rmse=24.55(rot=25.80) pair=88.12%",
+      "EP  6 (lr=0.0225) | TR rmse=18.35(rot=18.75) pair=90.04% | VA rmse=24.52(rot=25.77) pair=88.01%",
+      "EP  7 (lr=0.0200) | TR rmse=18.03(rot=18.43) pair=90.07% | VA rmse=24.53(rot=25.79) pair=88.12%",
+      "EP  8 (lr=0.0175) | TR rmse=17.79(rot=18.20) pair=90.16% | VA rmse=24.51(rot=25.77) pair=88.01%",
+      "Weight drift vs Champion: rms=0.0650, max=1.10",
+      "Saved distilled model to /Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/learned_leaf_exp/v4_train/models/e024_distill/V42_Distill_moderate.bin"
+    ]
+  },
+  "distill_vs_init_tune_m2": {
+    "n_paired": 200,
+    "seed_range": [
+      31001,
+      31200
+    ],
+    "w": 98,
+    "l": 102,
+    "d": 0,
+    "win_rate_excl_draws": 49.0,
+    "mean_diff": -59.2,
+    "mean_diff_ci95": [
+      -602.0,
+      487.9
+    ],
+    "median_diff": -84.0,
+    "median_diff_ci95": [
+      -742.0,
+      311.5
+    ],
+    "paired_sd": 3889.6,
+    "summary_a": {
+      "n": 200,
+      "mean": 3935.5,
+      "sd": 3060.0,
+      "ci95": 424.1,
+      "p10": 791,
+      "p25": 1701,
+      "p50": 3099,
+      "max": 15704,
+      "lt600": 10,
+      "lt600_rate": 5.0,
+      "ge5k": 55,
+      "ge10k": 10,
+      "turns": 474.4,
+      "score_per_turn": 8.3,
+      "blasts": 18.22,
+      "avg_blast_cleared": 5.83,
+      "stranded_ge2": 174,
+      "stranded_ge3": 66,
+      "star2_to_blast_turns": 8.0
+    },
+    "summary_b": {
+      "n": 200,
+      "mean": 3994.7,
+      "sd": 2614.5,
+      "ci95": 362.3,
+      "p10": 939,
+      "p25": 1933,
+      "p50": 3557,
+      "max": 12756,
+      "lt600": 9,
+      "lt600_rate": 4.5,
+      "ge5k": 60,
+      "ge10k": 7,
+      "turns": 482.5,
+      "score_per_turn": 8.28,
+      "blasts": 18.46,
+      "avg_blast_cleared": 5.88,
+      "stranded_ge2": 172,
+      "stranded_ge3": 68,
+      "star2_to_blast_turns": 8.5
+    }
+  }
+}

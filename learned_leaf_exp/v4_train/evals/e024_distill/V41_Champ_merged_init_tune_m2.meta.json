@@ -1,0 +1,50 @@
+{
+  "label": "V41_Champ_merged_init_tune_m2",
+  "split": "tune",
+  "seed_range": [
+    31001,
+    31200
+  ],
+  "timestamp": "2026-12-12T21:07:20",
+  "wall_sec": 472.3,
+  "config": {
+    "lib": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/learned_leaf_exp/v4_train/libtd_v4_2.dylib",
+    "models": [
+      "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/learned_leaf_exp/v4_train/models/e024_distill/V41_Champ_merged_init.bin"
+    ],
+    "slot_scales": null,
+    "gamma": 0.992,
+    "search_mode": 2,
+    "blend_mode": 0,
+    "prune_m4": 45.0,
+    "prune_m5": 35.0,
+    "r_thresh": [
+      50.0,
+      80.0,
+      120.0
+    ],
+    "rmax_emp": 9,
+    "trace": false
+  },
+  "summary": {
+    "n": 200,
+    "mean": 3994.7,
+    "sd": 2614.5,
+    "ci95": 362.3,
+    "p10": 939,
+    "p25": 1933,
+    "p50": 3557,
+    "max": 12756,
+    "lt600": 9,
+    "lt600_rate": 4.5,
+    "ge5k": 60,
+    "ge10k": 7,
+    "turns": 482.5,
+    "score_per_turn": 8.28,
+    "blasts": 18.46,
+    "avg_blast_cleared": 5.88,
+    "stranded_ge2": 172,
+    "stranded_ge3": 68,
+    "star2_to_blast_turns": 8.5
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "label": "P2_B1_g998_tune_m2",
+  "split": "tune",
+  "seed_range": [
+    31001,
+    31200
+  ],
+  "timestamp": "2026-12-11T20:57:08",
+  "wall_sec": 323.6,
+  "config": {
+    "lib": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/learned_leaf_exp/v4_train/libtd_v4.dylib",
+    "models": [
+      "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/learned_leaf_exp/v4_train/models/phase2a/P2_B1_g998_s2_best.bin"
+    ],
+    "gamma": 0.992,
+    "search_mode": 2,
+    "blend_mode": 0,
+    "prune_m4": 45.0,
+    "prune_m5": 35.0,
+    "r_thresh": [
+      50.0,
+      80.0,
+      120.0
+    ],
+    "rmax_emp": 9,
+    "trace": false
+  },
+  "summary": {
+    "n": 200,
+    "mean": 3320.3,
+    "sd": 2535.8,
+    "ci95": 351.4,
+    "p10": 845,
+    "p25": 1485,
+    "p50": 2688,
+    "max": 14358,
+    "lt600": 13,
+    "lt600_rate": 6.5,
+    "ge5k": 41,
+    "ge10k": 4,
+    "turns": 405.7,
+    "score_per_turn": 8.18,
+    "blasts": 15.12,
+    "avg_blast_cleared": 6.0,
+    "stranded_ge2": 171,
+    "stranded_ge3": 36,
+    "star2_to_blast_turns": 8.1
+  }
+}

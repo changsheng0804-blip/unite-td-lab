@@ -1,0 +1,35 @@
+=== Trace Analysis: v31_val_m4_g0992.trace.jsonl (117860 turns) ===
+
+1. Turn Empty-Count Distribution:
+  empty<=4    :   2200 (  1.9%)
+  empty 5..8  :   9394 (  8.0%)
+  empty 9..12 :  37138 ( 31.5%)
+  empty>=13   :  69128 ( 58.7%)
+
+2. Rerolls by Empty Count:
+  empty= 1:  104
+  empty= 2:   29
+  empty= 3:   26
+  empty= 4:   35
+  empty= 5:   48
+  empty= 6:   73
+  empty= 7:  106
+  empty= 8:  106
+  empty= 9:   73
+
+3. §14 Critical Forks (both 6/★ progress & normal merge available): 6848 turns
+  [endgame(<=6)]
+    star_blast   : n=  84 | mean turns_after= 416.5 | median=291.0
+    star_build   : n=  49 | mean turns_after= 316.7 | median=198.0
+    normal_merge : n=  24 | mean turns_after= 187.4 | median=153.0
+    other        : n=   1 | mean turns_after=  59.0 | median= 59.0
+  [tight(7..10)]
+    star_blast   : n= 615 | mean turns_after= 493.7 | median=373.0
+    star_build   : n= 680 | mean turns_after= 438.4 | median=306.0
+    normal_merge : n= 424 | mean turns_after= 428.4 | median=305.5
+    other        : n=  39 | mean turns_after= 391.2 | median=257.0
+  [open(>=11)]
+    star_blast   : n= 690 | mean turns_after= 490.8 | median=367.5
+    star_build   : n=2814 | mean turns_after= 489.5 | median=363.5
+    normal_merge : n=1123 | mean turns_after= 516.4 | median=384.0
+    other        : n= 305 | mean turns_after= 493.9 | median=342.0

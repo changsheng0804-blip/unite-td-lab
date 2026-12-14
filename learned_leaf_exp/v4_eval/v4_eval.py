@@ -45,7 +45,14 @@ def log(msg: str) -> None:
     print(f"[{ts}] {msg}", flush=True)
 
 
-def load_lib(lib_path: Path, model_paths: list[str], blend_mode: int, prune_m4: float, prune_m5: float) -> ctypes.CDLL:
+def load_lib(
+    lib_path: Path,
+    model_paths: list[str],
+    blend_mode: int,
+    prune_m4: float,
+    prune_m5: float,
+    slot_scales: list[float] | None = None,
+) -> ctypes.CDLL:
     lib = ctypes.CDLL(str(lib_path))
     lib.td_init_tables.argtypes = []
     lib.td_load_weights_slot.argtypes = [ctypes.c_char_p, ctypes.c_int]
@@ -68,6 +75,10 @@ def load_lib(lib_path: Path, model_paths: list[str], blend_mode: int, prune_m4: 
         rc = lib.td_load_weights_slot(mp.encode("utf-8"), ctypes.c_int(slot))
         if rc != 0:
             raise RuntimeError(f"Failed to load model {mp} into slot {slot}: rc={rc}")
+    if slot_scales:
+        lib.td_set_slot_scale.argtypes = [ctypes.c_int, ctypes.c_double]
+        for slot, sc in enumerate(slot_scales):
+            lib.td_set_slot_scale(ctypes.c_int(slot), ctypes.c_double(sc))
     lib.td_set_ensemble_count(ctypes.c_int(len(model_paths)))
     lib.td_set_blend_mode(ctypes.c_int(blend_mode))
     lib.td_set_prune_margins(ctypes.c_double(prune_m4), ctypes.c_double(prune_m5))
@@ -213,12 +224,13 @@ def eval_worker(
     seeds: list[int],
     out_file: Path,
     trace_file: Path | None,
+    slot_scales: list[float] | None = None,
 ) -> None:
     from engine import STAR_NUM, UniteEngine
     from engine.fast_sim import FastState
     from engine.models import Action
 
-    lib = load_lib(lib_path, model_paths, blend_mode, prune_m4, prune_m5)
+    lib = load_lib(lib_path, model_paths, blend_mode, prune_m4, prune_m5, slot_scales=slot_scales)
     rows: list[dict[str, Any]] = []
     trace_rows: list[dict[str, Any]] = []
 
@@ -385,15 +397,17 @@ def run_eval(args: argparse.Namespace) -> None:
     log(f"Running V4 eval '{args.label}' | split={args.split} ({len(seeds)} seeds) | mode={args.search_mode} | gamma={args.gamma} | workers={args.workers} | trace={args.trace}")
     t0 = time.perf_counter()
     chunks = [seeds[i::args.workers] for i in range(args.workers)]
-    procs = []
-    part_files: list[Path] = []
-    part_traces: list[Path] = []
+    parts: list[dict[str, Any]] = []
 
     for idx, ch in enumerate(chunks):
         if not ch:
             continue
         pf = out_dir / f"{args.label}_part{idx}.jsonl"
-        part_files.append(pf)
+        tf = (out_dir / f"{args.label}_part{idx}.trace.jsonl") if trace_out is not None else None
+        # stale parts from an earlier interrupted run must not be mistaken for this run's output
+        pf.unlink(missing_ok=True)
+        if tf is not None:
+            tf.unlink(missing_ok=True)
         cmd = [
             sys.executable, str(Path(__file__).resolve()),
             "--eval-worker",
@@ -409,29 +423,50 @@ def run_eval(args: argparse.Namespace) -> None:
             "--seeds-json", json.dumps(ch),
             "--out", str(pf),
         ]
-        if trace_out is not None:
-            tf = out_dir / f"{args.label}_part{idx}.trace.jsonl"
-            part_traces.append(tf)
+        if args.slot_scales_json:
+            cmd.extend(["--slot-scales-json", args.slot_scales_json])
+        if tf is not None:
             cmd.extend(["--trace-out", str(tf)])
-        procs.append(subprocess.Popen(cmd))
+        parts.append({"idx": idx, "part": pf, "trace": tf, "cmd": cmd,
+                      "proc": subprocess.Popen(cmd)})
 
-    for p in procs:
-        if p.wait() != 0:
-            raise RuntimeError(f"Eval worker failed for {args.label}")
+    for item in parts:
+        rc = item["proc"].wait()
+        if rc != 0:
+            raise RuntimeError(f"Eval worker {item['idx']} failed for {args.label} (rc={rc})")
+
+    # A worker can exit 0 without producing its part file (observed repeatedly).
+    # Retry such chunks once, synchronously, and surface the worker's stderr if it fails again.
+    for item in parts:
+        if item["part"].exists():
+            continue
+        log(f"missing part{item['idx']} for {args.label}; retrying chunk once")
+        retry = subprocess.run(item["cmd"], capture_output=True, text=True)
+        if retry.returncode != 0 or not item["part"].exists():
+            raise RuntimeError(
+                f"Eval worker {item['idx']} produced no output for {args.label} "
+                f"(rc={retry.returncode}); stderr tail: {(retry.stderr or '')[-800:]}"
+            )
 
     rows: list[dict[str, Any]] = []
-    for pf in part_files:
-        for line in pf.read_text(encoding="utf-8").splitlines():
+    for item in parts:
+        for line in item["part"].read_text(encoding="utf-8").splitlines():
             if line.strip():
                 rows.append(json.loads(line))
-        pf.unlink(missing_ok=True)
+        item["part"].unlink(missing_ok=True)
+    got = {int(r["seed"]) for r in rows}
+    missing = [s for s in seeds if s not in got]
+    if missing:
+        raise RuntimeError(f"{args.label}: {len(missing)} seeds missing after merge, e.g. {missing[:5]}")
     rows.sort(key=lambda r: int(r["seed"]))
 
     if trace_out is not None:
         with trace_out.open("w", encoding="utf-8") as fout:
-            for tf in part_traces:
-                fout.write(tf.read_text(encoding="utf-8"))
-                tf.unlink(missing_ok=True)
+            for item in parts:
+                tf = item["trace"]
+                if tf is not None and tf.exists():
+                    fout.write(tf.read_text(encoding="utf-8"))
+                    tf.unlink(missing_ok=True)
 
     dt = time.perf_counter() - t0
     summary = summarize_single(rows)
@@ -444,6 +479,7 @@ def run_eval(args: argparse.Namespace) -> None:
         "config": {
             "lib": str(args.lib),
             "models": model_paths,
+            "slot_scales": json.loads(args.slot_scales_json) if args.slot_scales_json else None,
             "gamma": args.gamma,
             "search_mode": args.search_mode,
             "blend_mode": args.blend_mode,
@@ -476,6 +512,7 @@ def main() -> None:
     ap.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     ap.add_argument("--lib", type=Path, default=DEFAULT_LIB_PATH)
     ap.add_argument("--models-json", type=str, default=None)
+    ap.add_argument("--slot-scales-json", type=str, default=None, help="Optional JSON list of per-slot scales for td_set_slot_scale")
     ap.add_argument("--gamma", type=float, default=0.992)
     ap.add_argument("--search-mode", type=int, default=3)
     ap.add_argument("--blend-mode", type=int, default=0)
@@ -500,6 +537,7 @@ def main() -> None:
             args.blend_mode, args.prune_m4, args.prune_m5,
             args.r1, args.r2, args.r3, args.rmax_emp,
             json.loads(args.seeds_json), args.out, args.trace_out,
+            slot_scales=json.loads(args.slot_scales_json) if args.slot_scales_json else None,
         )
         return
 

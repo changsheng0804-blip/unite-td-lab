@@ -1,0 +1,196 @@
+{
+  "finished_at": "2026-12-12 07:33:02",
+  "total_min": 72.2,
+  "new12_vs_old9": {
+    "n_paired": 200,
+    "seed_range": [
+      31001,
+      31200
+    ],
+    "w": 98,
+    "l": 102,
+    "d": 0,
+    "win_rate_excl_draws": 49.0,
+    "mean_diff": 451.1,
+    "mean_diff_ci95": [
+      -144.5,
+      1066.4
+    ],
+    "median_diff": -51.0,
+    "median_diff_ci95": [
+      -354.0,
+      313.0
+    ],
+    "paired_sd": 4425.0,
+    "summary_a": {
+      "n": 200,
+      "mean": 3921.0,
+      "sd": 3593.1,
+      "ci95": 498.0,
+      "p10": 635,
+      "p25": 1157,
+      "p50": 2934,
+      "max": 21472,
+      "lt600": 17,
+      "lt600_rate": 8.5,
+      "ge5k": 57,
+      "ge10k": 14,
+      "turns": 473.3,
+      "score_per_turn": 8.28,
+      "blasts": 17.95,
+      "avg_blast_cleared": 5.82,
+      "stranded_ge2": 175,
+      "stranded_ge3": 76,
+      "star2_to_blast_turns": 8.8
+    },
+    "summary_b": {
+      "n": 200,
+      "mean": 3470.0,
+      "sd": 2977.0,
+      "ci95": 412.6,
+      "p10": 660,
+      "p25": 1271,
+      "p50": 2462,
+      "max": 15391,
+      "lt600": 17,
+      "lt600_rate": 8.5,
+      "ge5k": 49,
+      "ge10k": 10,
+      "turns": 421.7,
+      "score_per_turn": 8.23,
+      "blasts": 15.79,
+      "avg_blast_cleared": 5.88,
+      "stranded_ge2": 174,
+      "stranded_ge3": 80,
+      "star2_to_blast_turns": 8.5
+    }
+  },
+  "new12_vs_v31": {
+    "n_paired": 200,
+    "seed_range": [
+      31001,
+      31200
+    ],
+    "w": 103,
+    "l": 97,
+    "d": 0,
+    "win_rate_excl_draws": 51.5,
+    "mean_diff": 282.4,
+    "mean_diff_ci95": [
+      -367.4,
+      948.7
+    ],
+    "median_diff": 101.5,
+    "median_diff_ci95": [
+      -470.5,
+      472.0
+    ],
+    "paired_sd": 4732.6,
+    "summary_a": {
+      "n": 200,
+      "mean": 3921.0,
+      "sd": 3593.1,
+      "ci95": 498.0,
+      "p10": 635,
+      "p25": 1157,
+      "p50": 2934,
+      "max": 21472,
+      "lt600": 17,
+      "lt600_rate": 8.5,
+      "ge5k": 57,
+      "ge10k": 14,
+      "turns": 473.3,
+      "score_per_turn": 8.28,
+      "blasts": 17.95,
+      "avg_blast_cleared": 5.82,
+      "stranded_ge2": 175,
+      "stranded_ge3": 76,
+      "star2_to_blast_turns": 8.8
+    },
+    "summary_b": {
+      "n": 200,
+      "mean": 3638.6,
+      "sd": 2798.6,
+      "ci95": 387.9,
+      "p10": 633,
+      "p25": 1514,
+      "p50": 2977,
+      "max": 12451,
+      "lt600": 16,
+      "lt600_rate": 8.0,
+      "ge5k": 53,
+      "ge10k": 10,
+      "turns": 440.2,
+      "score_per_turn": 8.27,
+      "blasts": 16.68,
+      "avg_blast_cleared": 5.83,
+      "stranded_ge2": 182,
+      "stranded_ge3": 96,
+      "star2_to_blast_turns": 8.6
+    }
+  },
+  "old9_vs_v31": {
+    "n_paired": 200,
+    "seed_range": [
+      31001,
+      31200
+    ],
+    "w": 96,
+    "l": 104,
+    "d": 0,
+    "win_rate_excl_draws": 48.0,
+    "mean_diff": -168.6,
+    "mean_diff_ci95": [
+      -716.0,
+      389.6
+    ],
+    "median_diff": -47.5,
+    "median_diff_ci95": [
+      -235.5,
+      202.0
+    ],
+    "paired_sd": 3995.9,
+    "summary_a": {
+      "n": 200,
+      "mean": 3470.0,
+      "sd": 2977.0,
+      "ci95": 412.6,
+      "p10": 660,
+      "p25": 1271,
+      "p50": 2462,
+      "max": 15391,
+      "lt600": 17,
+      "lt600_rate": 8.5,
+      "ge5k": 49,
+      "ge10k": 10,
+      "turns": 421.7,
+      "score_per_turn": 8.23,
+      "blasts": 15.79,
+      "avg_blast_cleared": 5.88,
+      "stranded_ge2": 174,
+      "stranded_ge3": 80,
+      "star2_to_blast_turns": 8.5
+    },
+    "summary_b": {
+      "n": 200,
+      "mean": 3638.6,
+      "sd": 2798.6,
+      "ci95": 387.9,
+      "p10": 633,
+      "p25": 1514,
+      "p50": 2977,
+      "max": 12451,
+      "lt600": 16,
+      "lt600_rate": 8.0,
+      "ge5k": 53,
+      "ge10k": 10,
+      "turns": 440.2,
+      "score_per_turn": 8.27,
+      "blasts": 16.68,
+      "avg_blast_cleared": 5.83,
+      "stranded_ge2": 182,
+      "stranded_ge3": 96,
+      "star2_to_blast_turns": 8.6
+    }
+  }
+}

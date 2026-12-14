@@ -1,0 +1,10 @@
+{"action": "place_pair(C2, C1)", "idx": 0, "gain": 108, "score": 734, "died": true, "turns": 22, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.01}
+{"action": "place_pair(C2, C1)", "idx": 1, "gain": 65, "score": 691, "died": true, "turns": 18, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place_pair(C2, C1)", "idx": 2, "gain": 56, "score": 682, "died": true, "turns": 18, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place_pair(C2, C1)", "idx": 3, "gain": 88, "score": 714, "died": true, "turns": 23, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place_pair(C2, C1)", "idx": 4, "gain": 181, "score": 807, "died": true, "turns": 30, "blasts": [{"turn_offset": 5, "center": "D2", "star_cells": ["D2", "E2", "E3"]}], "target_blast": false, "placed": ["B3", "C2", "C3", "D4", "D5", "D2"], "seconds": 0.0}
+{"action": "place_pair(C2, C1)", "idx": 5, "gain": 50, "score": 676, "died": true, "turns": 17, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place_pair(C2, C1)", "idx": 6, "gain": 112, "score": 738, "died": true, "turns": 25, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place_pair(C2, C1)", "idx": 7, "gain": 418, "score": 1044, "died": true, "turns": 71, "blasts": [{"turn_offset": 27, "center": "C3", "star_cells": ["A3", "B3", "C3"]}, {"turn_offset": 37, "center": "D3", "star_cells": ["D3", "E3", "E2"]}], "target_blast": true, "placed": ["D4", "C4", "B2", "B1", "D5", "C3"], "seconds": 0.01}
+{"action": "place_pair(C2, C1)", "idx": 8, "gain": 678, "score": 1304, "died": true, "turns": 89, "blasts": [{"turn_offset": 5, "center": "D2", "star_cells": ["D2", "E2", "E3"]}, {"turn_offset": 18, "center": "C3", "star_cells": ["A3", "B3", "C3"]}, {"turn_offset": 49, "center": "C2", "star_cells": ["B2", "C2", "B3"]}], "target_blast": true, "placed": ["D5", "B2", "B3", "C2", "C3", "D2"], "seconds": 0.01}
+{"action": "place_pair(C2, C1)", "idx": 9, "gain": 41, "score": 667, "died": true, "turns": 15, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}

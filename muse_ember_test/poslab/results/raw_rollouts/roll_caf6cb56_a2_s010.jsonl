@@ -1,0 +1,10 @@
+{"action": "place_pair(B3, B4)", "idx": 10, "gain": 195, "score": 809, "died": true, "turns": 29, "blasts": [{"turn_offset": 10, "center": "D2", "star_cells": ["D2", "E2", "E3"]}], "target_blast": false, "placed": ["C3", "C2", "C4", "B4", "C5", "D2"], "seconds": 0.0}
+{"action": "place_pair(B3, B4)", "idx": 11, "gain": 176, "score": 790, "died": true, "turns": 28, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place_pair(B3, B4)", "idx": 12, "gain": 54, "score": 668, "died": true, "turns": 15, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place_pair(B3, B4)", "idx": 13, "gain": 466, "score": 1080, "died": true, "turns": 67, "blasts": [{"turn_offset": 4, "center": "D2", "star_cells": ["D2", "E2", "E3"]}, {"turn_offset": 38, "center": "B2", "star_cells": ["A3", "B3", "B2"]}], "target_blast": true, "placed": ["E5", "C2", "C1", "D5", "D2"], "seconds": 0.01}
+{"action": "place_pair(B3, B4)", "idx": 14, "gain": 42, "score": 656, "died": true, "turns": 13, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place_pair(B3, B4)", "idx": 15, "gain": 27, "score": 641, "died": true, "turns": 12, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place_pair(B3, B4)", "idx": 16, "gain": 9, "score": 623, "died": true, "turns": 9, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place_pair(B3, B4)", "idx": 17, "gain": 72, "score": 686, "died": true, "turns": 18, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place_pair(B3, B4)", "idx": 18, "gain": 63, "score": 677, "died": true, "turns": 17, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place_pair(B3, B4)", "idx": 19, "gain": 36, "score": 650, "died": true, "turns": 12, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}

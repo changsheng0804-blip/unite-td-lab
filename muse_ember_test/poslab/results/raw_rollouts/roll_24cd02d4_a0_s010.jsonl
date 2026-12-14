@@ -1,0 +1,10 @@
+{"action": "place_pair(C2, D2)", "idx": 10, "gain": 510, "score": 1136, "died": true, "turns": 74, "blasts": [{"turn_offset": 17, "center": "C3", "star_cells": ["A3", "B3", "C3"]}, {"turn_offset": 30, "center": "D3", "star_cells": ["D3", "E3", "E2"]}], "target_blast": true, "placed": ["D5", "D3", "C5", "E1", "D4", "C3"], "seconds": 0.0}
+{"action": "place_pair(C2, D2)", "idx": 11, "gain": 104, "score": 730, "died": true, "turns": 22, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place_pair(C2, D2)", "idx": 12, "gain": 41, "score": 667, "died": true, "turns": 16, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place_pair(C2, D2)", "idx": 13, "gain": 38, "score": 664, "died": true, "turns": 16, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place_pair(C2, D2)", "idx": 14, "gain": 100, "score": 726, "died": true, "turns": 23, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place_pair(C2, D2)", "idx": 15, "gain": 71, "score": 697, "died": true, "turns": 22, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place_pair(C2, D2)", "idx": 16, "gain": 36, "score": 662, "died": true, "turns": 14, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place_pair(C2, D2)", "idx": 17, "gain": 29, "score": 655, "died": true, "turns": 15, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place_pair(C2, D2)", "idx": 18, "gain": 33, "score": 659, "died": true, "turns": 16, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place_pair(C2, D2)", "idx": 19, "gain": 849, "score": 1475, "died": true, "turns": 113, "blasts": [{"turn_offset": 18, "center": "D2", "star_cells": ["D2", "E2", "E3"]}, {"turn_offset": 29, "center": "C2", "star_cells": ["C2", "C3", "C4"]}, {"turn_offset": 41, "center": "B4", "star_cells": ["B4", "B5", "C5"]}, {"turn_offset": 70, "center": "B2", "star_cells": ["B2", "C2", "C3"]}], "target_blast": true, "placed": ["C2", "C5", "C4", "A4", "D2", "D3"], "seconds": 0.01}

@@ -1,0 +1,6 @@
+{"action": "C2", "idx": 0, "gain": 288, "score": 902, "died": true, "turns": 40, "blasts": [{"turn_offset": 20, "center": "C4", "star_cells": ["C2", "C3", "C4"]}], "target_blast": false, "placed": ["B3", "B4", "C4", "C5", "D5", "E5", "C2", "B2", "B1", "C1", "D4", "E4", "E1", "C3", "D2", "C4", "D4", "A5", "C5", "D5", "A2", "D4", "D3", "B2", "B4", "B3", "A5", "A4", "A1", "B1", "C2", "C1", "C4"], "seconds": 0.0}
+{"action": "C2", "idx": 1, "gain": 36, "score": 650, "died": true, "turns": 15, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "C2", "idx": 2, "gain": 135, "score": 749, "died": true, "turns": 24, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "C2", "idx": 3, "gain": 119, "score": 733, "died": true, "turns": 26, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "C2", "idx": 4, "gain": 45, "score": 659, "died": true, "turns": 14, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "C2", "idx": 5, "gain": 167, "score": 781, "died": true, "turns": 29, "blasts": [{"turn_offset": 5, "center": "D2", "star_cells": ["D2", "E2", "E3"]}], "target_blast": true, "placed": ["E4", "E5", "D5", "D4", "B3", "B2", "E1", "D2", "C2"], "seconds": 0.0}

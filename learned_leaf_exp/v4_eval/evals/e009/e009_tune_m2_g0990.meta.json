@@ -1,0 +1,52 @@
+{
+  "label": "e009_tune_m2_g0990",
+  "split": "tune",
+  "seed_range": [
+    31001,
+    31200
+  ],
+  "timestamp": "2026-12-11T06:05:18",
+  "wall_sec": 343.2,
+  "config": {
+    "lib": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/learned_leaf_exp/v3_1_opt/libtd_v31.dylib",
+    "models": [
+      "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/learned_leaf_exp/v3_multistage/models/S2_T1_V3_A2_g99_l70_2ply120k_final.bin",
+      "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/learned_leaf_exp/v3_multistage/models/S2_T2_V3_B2_g995_l70_2ply120k_best.bin",
+      "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/learned_leaf_exp/v3_multistage/models/S2_T3_V3_C1_g99_l75_2ply120k_final.bin",
+      "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/learned_leaf_exp/v3_multistage/models/S2_T4_V3_C2_g99_l75_2ply120k_best.bin"
+    ],
+    "gamma": 0.99,
+    "search_mode": 2,
+    "blend_mode": 0,
+    "prune_m4": 45.0,
+    "prune_m5": 35.0,
+    "r_thresh": [
+      50.0,
+      80.0,
+      120.0
+    ],
+    "rmax_emp": 9,
+    "trace": false
+  },
+  "summary": {
+    "n": 200,
+    "mean": 3547.9,
+    "sd": 2656.9,
+    "ci95": 368.2,
+    "p10": 633,
+    "p25": 1470,
+    "p50": 3092,
+    "max": 11642,
+    "lt600": 16,
+    "lt600_rate": 8.0,
+    "ge5k": 49,
+    "ge10k": 7,
+    "turns": 429.9,
+    "score_per_turn": 8.25,
+    "blasts": 16.2,
+    "avg_blast_cleared": 5.81,
+    "stranded_ge2": 185,
+    "stranded_ge3": 94,
+    "star2_to_blast_turns": 8.7
+  }
+}

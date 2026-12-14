@@ -1,0 +1,50 @@
+{
+  "label": "V41_Champ_Rot4Ply_PhiDeadGate8_m19_tune",
+  "split": "tune",
+  "seed_range": [
+    31001,
+    31200
+  ],
+  "timestamp": "2026-12-13T09:08:35",
+  "wall_sec": 1214.9,
+  "config": {
+    "lib": "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/learned_leaf_exp/v4_train/libtd_v4_2.dylib",
+    "models": [
+      "/Users/changsheng/AI工作区/反重力工作区/逆向测试区/unite_game/learned_leaf_exp/v4_train/models/e024_distill/V41_Champ_merged_init.bin"
+    ],
+    "slot_scales": null,
+    "gamma": 0.992,
+    "search_mode": 19,
+    "blend_mode": 0,
+    "prune_m4": 45.0,
+    "prune_m5": 35.0,
+    "r_thresh": [
+      50.0,
+      80.0,
+      120.0
+    ],
+    "rmax_emp": 9,
+    "trace": false
+  },
+  "summary": {
+    "n": 200,
+    "mean": 4415.2,
+    "sd": 3596.6,
+    "ci95": 498.5,
+    "p10": 1001,
+    "p25": 1845,
+    "p50": 3190,
+    "max": 22128,
+    "lt600": 10,
+    "lt600_rate": 5.0,
+    "ge5k": 66,
+    "ge10k": 19,
+    "turns": 530.9,
+    "score_per_turn": 8.32,
+    "blasts": 20.49,
+    "avg_blast_cleared": 5.84,
+    "stranded_ge2": 168,
+    "stranded_ge3": 63,
+    "star2_to_blast_turns": 8.2
+  }
+}

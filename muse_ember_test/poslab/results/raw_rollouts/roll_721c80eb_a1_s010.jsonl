@@ -1,0 +1,10 @@
+{"action": "place(D2)", "idx": 10, "gain": 102, "score": 716, "died": true, "turns": 26, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place(D2)", "idx": 11, "gain": 123, "score": 737, "died": true, "turns": 23, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place(D2)", "idx": 12, "gain": 234, "score": 848, "died": true, "turns": 34, "blasts": [{"turn_offset": 11, "center": "D2", "star_cells": ["D2", "E2", "E3"]}], "target_blast": false, "placed": ["B1", "D1", "C1", "D5", "D4", "D2"], "seconds": 0.0}
+{"action": "place(D2)", "idx": 13, "gain": 395, "score": 1009, "died": true, "turns": 56, "blasts": [{"turn_offset": 5, "center": "D2", "star_cells": ["D2", "E2", "E3"]}, {"turn_offset": 28, "center": "C3", "star_cells": ["A3", "B3", "C3"]}], "target_blast": true, "placed": ["E1", "E5", "C2", "C1", "D5", "D2"], "seconds": 0.0}
+{"action": "place(D2)", "idx": 14, "gain": 68, "score": 682, "died": true, "turns": 19, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place(D2)", "idx": 15, "gain": 362, "score": 976, "died": true, "turns": 57, "blasts": [{"turn_offset": 18, "center": "D2", "star_cells": ["D2", "E2", "E3"]}, {"turn_offset": 33, "center": "D3", "star_cells": ["C2", "C3", "D3"]}], "target_blast": false, "placed": ["A2", "E4", "B1", "C3", "B4", "D2"], "seconds": 0.01}
+{"action": "place(D2)", "idx": 16, "gain": 246, "score": 860, "died": true, "turns": 38, "blasts": [{"turn_offset": 9, "center": "D2", "star_cells": ["D2", "E2", "E3"]}], "target_blast": false, "placed": ["A2", "C2", "E1", "C1", "D1", "D2"], "seconds": 0.0}
+{"action": "place(D2)", "idx": 17, "gain": 101, "score": 715, "died": true, "turns": 24, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place(D2)", "idx": 18, "gain": 113, "score": 727, "died": true, "turns": 24, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}
+{"action": "place(D2)", "idx": 19, "gain": 57, "score": 671, "died": true, "turns": 17, "blasts": [], "target_blast": false, "placed": [], "seconds": 0.0}

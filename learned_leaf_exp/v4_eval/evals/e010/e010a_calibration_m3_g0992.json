@@ -1,0 +1,202 @@
+{
+  "gamma": 0.992,
+  "search_mode": 3,
+  "rollout_cfg": {
+    "n_rollouts": 12,
+    "horizon": 30,
+    "rollout_mode": 1
+  },
+  "n_samples": 240,
+  "n_seeds": 24,
+  "wall_sec": 1090.2,
+  "notes": [
+    "At 2-ply, Q_cur is exact over all legal placements while EV_reroll truncates to beam=2; bias_vs_sym2 specifically measures EV_reroll beam=2 truncation loss.",
+    "bias_vs_sym3 is an approximation-to-approximation reference (root=6/inner=2), not ground truth.",
+    "bias_vs_rollout compares production margin against paired CRN K-turn rollouts (rerolls=0), capturing both search truncation and multi-turn leaf valuation error.",
+    "All CIs use seed-clustered bootstrap (resampling games, not dependent turns)."
+  ],
+  "by_bucket": {
+    "in-gate 3..6": {
+      "n": 80,
+      "n_seeds": 20,
+      "bias_vs_sym2": {
+        "mean": 0.06,
+        "ci_lo": -2.93,
+        "ci_hi": 2.87,
+        "med": 0.35,
+        "n_seeds": 20
+      },
+      "bias_vs_rollout": {
+        "mean": 6.61,
+        "ci_lo": -10.94,
+        "ci_hi": 24.47,
+        "med": -1.53,
+        "n_seeds": 20
+      },
+      "bias_vs_sym3_ref": {
+        "mean": -0.93,
+        "ci_lo": -1.33,
+        "ci_hi": -0.57,
+        "med": 0.0,
+        "n_seeds": 20
+      },
+      "flip_vs_sym2_active_th": "1/38",
+      "flip_vs_rollout_active_th": "7/38"
+    },
+    "in-gate 7..9": {
+      "n": 80,
+      "n_seeds": 22,
+      "bias_vs_sym2": {
+        "mean": -0.51,
+        "ci_lo": -0.74,
+        "ci_hi": -0.32,
+        "med": -0.08,
+        "n_seeds": 22
+      },
+      "bias_vs_rollout": {
+        "mean": -4.95,
+        "ci_lo": -19.66,
+        "ci_hi": 8.09,
+        "med": -9.66,
+        "n_seeds": 22
+      },
+      "bias_vs_sym3_ref": {
+        "mean": -1.77,
+        "ci_lo": -3.16,
+        "ci_hi": -0.35,
+        "med": -1.18,
+        "n_seeds": 22
+      },
+      "flip_vs_sym2_active_th": "0/57",
+      "flip_vs_rollout_active_th": "8/57"
+    },
+    "IN-GATE (<=9)": {
+      "n": 160,
+      "n_seeds": 24,
+      "bias_vs_sym2": {
+        "mean": -0.22,
+        "ci_lo": -1.65,
+        "ci_hi": 1.14,
+        "med": -0.05,
+        "n_seeds": 24
+      },
+      "bias_vs_rollout": {
+        "mean": 0.83,
+        "ci_lo": -9.35,
+        "ci_hi": 9.52,
+        "med": -7.35,
+        "n_seeds": 24
+      },
+      "bias_vs_sym3_ref": {
+        "mean": -1.35,
+        "ci_lo": -2.12,
+        "ci_hi": -0.7,
+        "med": -0.11,
+        "n_seeds": 24
+      },
+      "flip_vs_sym2_active_th": "1/95",
+      "flip_vs_rollout_active_th": "15/95"
+    },
+    "COUNTERF (>9)": {
+      "n": 80,
+      "n_seeds": 15,
+      "bias_vs_sym2": {
+        "mean": -0.21,
+        "ci_lo": -0.37,
+        "ci_hi": -0.12,
+        "med": -0.01,
+        "n_seeds": 15
+      },
+      "bias_vs_rollout": {
+        "mean": 3.44,
+        "ci_lo": -13.98,
+        "ci_hi": 21.77,
+        "med": -1.44,
+        "n_seeds": 15
+      },
+      "bias_vs_sym3_ref": {
+        "mean": -0.59,
+        "ci_lo": -1.36,
+        "ci_hi": 0.01,
+        "med": -0.58,
+        "n_seeds": 15
+      },
+      "flip_vs_sym2_active_th": "0/59",
+      "flip_vs_rollout_active_th": "4/59"
+    }
+  },
+  "by_rerolls_left_ingate": {
+    "3": {
+      "n": 70,
+      "actual_rerolls": 2,
+      "bias_vs_sym2": {
+        "mean": -0.89,
+        "ci_lo": -3.48,
+        "ci_hi": 1.17,
+        "med": -0.1,
+        "n_seeds": 19
+      },
+      "bias_vs_rollout": {
+        "mean": -5.24,
+        "ci_lo": -30.48,
+        "ci_hi": 15.64,
+        "med": -9.16,
+        "n_seeds": 19
+      }
+    },
+    "2": {
+      "n": 17,
+      "actual_rerolls": 0,
+      "bias_vs_sym2": {
+        "mean": -1.35,
+        "ci_lo": -2.77,
+        "ci_hi": 0.37,
+        "med": 0.0,
+        "n_seeds": 8
+      },
+      "bias_vs_rollout": {
+        "mean": -30.26,
+        "ci_lo": -62.65,
+        "ci_hi": -6.12,
+        "med": -24.81,
+        "n_seeds": 8
+      }
+    },
+    "1": {
+      "n": 8,
+      "actual_rerolls": 2,
+      "bias_vs_sym2": {
+        "mean": 3.76,
+        "ci_lo": -1.72,
+        "ci_hi": 11.2,
+        "med": 0.0,
+        "n_seeds": 7
+      },
+      "bias_vs_rollout": {
+        "mean": 84.09,
+        "ci_lo": 46.95,
+        "ci_hi": 133.42,
+        "med": 61.52,
+        "n_seeds": 7
+      }
+    },
+    "0": {
+      "n": 65,
+      "actual_rerolls": 0,
+      "bias_vs_sym2": {
+        "mean": 0.3,
+        "ci_lo": -2.0,
+        "ci_hi": 2.27,
+        "med": -0.07,
+        "n_seeds": 19
+      },
+      "bias_vs_rollout": {
+        "mean": 5.26,
+        "ci_lo": -13.34,
+        "ci_hi": 27.01,
+        "med": -8.55,
+        "n_seeds": 19
+      }
+    }
+  }
+}

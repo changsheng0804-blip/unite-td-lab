@@ -1,0 +1,614 @@
+{
+  "pilot1_001": {
+    "ai": {
+      "n": 20,
+      "median_turns": 24.0,
+      "mean_gain": 884.6,
+      "death_pct": 90.0,
+      "blast_pct": 55.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 44.0,
+      "mean_gain": 1269.7,
+      "death_pct": 85.0,
+      "blast_pct": 65.0
+    },
+    "verdict": "tie"
+  },
+  "pilot1_002": {
+    "ai": {
+      "n": 20,
+      "median_turns": 175.0,
+      "mean_gain": 2057.1,
+      "death_pct": 70.0,
+      "blast_pct": 65.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 21.0,
+      "mean_gain": 706.1,
+      "death_pct": 95.0,
+      "blast_pct": 45.0
+    },
+    "verdict": "ai_better"
+  },
+  "pilot1_003": {
+    "ai": {
+      "n": 20,
+      "median_turns": 100.0,
+      "mean_gain": 1639.5,
+      "death_pct": 90.0,
+      "blast_pct": 75.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 49.5,
+      "mean_gain": 1371.3,
+      "death_pct": 85.0,
+      "blast_pct": 60.0
+    },
+    "verdict": "tie"
+  },
+  "pilot1_004": {
+    "ai": {
+      "n": 20,
+      "median_turns": 210.5,
+      "mean_gain": 2021.0,
+      "death_pct": 90.0,
+      "blast_pct": 80.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 9.0,
+      "mean_gain": 812.3,
+      "death_pct": 95.0,
+      "blast_pct": 35.0
+    },
+    "verdict": "ai_better"
+  },
+  "pilot1_005": {
+    "ai": {
+      "n": 20,
+      "median_turns": 160.5,
+      "mean_gain": 2249.6,
+      "death_pct": 70.0,
+      "blast_pct": 70.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 51.0,
+      "mean_gain": 1672.0,
+      "death_pct": 85.0,
+      "blast_pct": 55.0
+    },
+    "verdict": "ai_better"
+  },
+  "pilot1_006": {
+    "ai": {
+      "n": 20,
+      "median_turns": 139.5,
+      "mean_gain": 1626.3,
+      "death_pct": 100.0,
+      "blast_pct": 70.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 38.0,
+      "mean_gain": 1150.8,
+      "death_pct": 90.0,
+      "blast_pct": 70.0
+    },
+    "verdict": "tie"
+  },
+  "pilot1_007": {
+    "ai": {
+      "n": 20,
+      "median_turns": 57.0,
+      "mean_gain": 1011.4,
+      "death_pct": 95.0,
+      "blast_pct": 70.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 85.0,
+      "mean_gain": 957.7,
+      "death_pct": 100.0,
+      "blast_pct": 75.0
+    },
+    "verdict": "tie"
+  },
+  "pilot1_008": {
+    "ai": {
+      "n": 20,
+      "median_turns": 213.0,
+      "mean_gain": 2014.0,
+      "death_pct": 90.0,
+      "blast_pct": 90.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 177.0,
+      "mean_gain": 1736.7,
+      "death_pct": 95.0,
+      "blast_pct": 95.0
+    },
+    "verdict": "ai_better"
+  },
+  "pilot1_009": {
+    "ai": {
+      "n": 20,
+      "median_turns": 451.0,
+      "mean_gain": 3351.1,
+      "death_pct": 65.0,
+      "blast_pct": 95.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 201.5,
+      "mean_gain": 2284.2,
+      "death_pct": 80.0,
+      "blast_pct": 90.0
+    },
+    "verdict": "ai_better"
+  },
+  "pilot1_010": {
+    "ai": {
+      "n": 20,
+      "median_turns": 412.0,
+      "mean_gain": 3546.4,
+      "death_pct": 65.0,
+      "blast_pct": 95.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 367.5,
+      "mean_gain": 3049.3,
+      "death_pct": 75.0,
+      "blast_pct": 100.0
+    },
+    "verdict": "ai_better"
+  },
+  "pilot1_011": {
+    "ai": {
+      "n": 20,
+      "median_turns": 266.5,
+      "mean_gain": 2551.1,
+      "death_pct": 70.0,
+      "blast_pct": 85.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 192.0,
+      "mean_gain": 1880.5,
+      "death_pct": 90.0,
+      "blast_pct": 85.0
+    },
+    "verdict": "ai_better"
+  },
+  "pilot1_012": {
+    "ai": {
+      "n": 20,
+      "median_turns": 11.0,
+      "mean_gain": 287.9,
+      "death_pct": 100.0,
+      "blast_pct": 25.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 9.0,
+      "mean_gain": 759.5,
+      "death_pct": 90.0,
+      "blast_pct": 30.0
+    },
+    "verdict": "tie"
+  },
+  "pilot1_013": {
+    "ai": {
+      "n": 20,
+      "median_turns": 20.0,
+      "mean_gain": 356.7,
+      "death_pct": 100.0,
+      "blast_pct": 25.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 14.5,
+      "mean_gain": 130.8,
+      "death_pct": 100.0,
+      "blast_pct": 15.0
+    },
+    "verdict": "tie"
+  },
+  "pilot1_014": {
+    "ai": {
+      "n": 20,
+      "median_turns": 19.0,
+      "mean_gain": 1161,
+      "death_pct": 95.0,
+      "blast_pct": 50.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 9.0,
+      "mean_gain": 353.1,
+      "death_pct": 95.0,
+      "blast_pct": 15.0
+    },
+    "verdict": "tie"
+  },
+  "pilot1_015": {
+    "ai": {
+      "n": 20,
+      "median_turns": 179.0,
+      "mean_gain": 1901.2,
+      "death_pct": 95.0,
+      "blast_pct": 95.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 26.0,
+      "mean_gain": 824.1,
+      "death_pct": 100.0,
+      "blast_pct": 60.0
+    },
+    "verdict": "ai_better"
+  },
+  "pilot1_016": {
+    "ai": {
+      "n": 20,
+      "median_turns": 152.0,
+      "mean_gain": 1827.9,
+      "death_pct": 95.0,
+      "blast_pct": 80.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 182.0,
+      "mean_gain": 1997.8,
+      "death_pct": 95.0,
+      "blast_pct": 90.0
+    },
+    "verdict": "alt_better"
+  },
+  "pilot1_017": {
+    "ai": {
+      "n": 20,
+      "median_turns": 233.0,
+      "mean_gain": 2124.8,
+      "death_pct": 85.0,
+      "blast_pct": 85.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 119.5,
+      "mean_gain": 1552.7,
+      "death_pct": 95.0,
+      "blast_pct": 100.0
+    },
+    "verdict": "ai_better"
+  },
+  "pilot1_018": {
+    "ai": {
+      "n": 20,
+      "median_turns": 115.5,
+      "mean_gain": 1466.4,
+      "death_pct": 95.0,
+      "blast_pct": 80.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 37.0,
+      "mean_gain": 1247.2,
+      "death_pct": 90.0,
+      "blast_pct": 75.0
+    },
+    "verdict": "tie"
+  },
+  "pilot1_019": {
+    "ai": {
+      "n": 20,
+      "median_turns": 306.0,
+      "mean_gain": 2637.4,
+      "death_pct": 85.0,
+      "blast_pct": 95.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 99.5,
+      "mean_gain": 1609.9,
+      "death_pct": 90.0,
+      "blast_pct": 70.0
+    },
+    "verdict": "ai_better"
+  },
+  "pilot1_020": {
+    "ai": {
+      "n": 20,
+      "median_turns": 371.5,
+      "mean_gain": 2953.3,
+      "death_pct": 80.0,
+      "blast_pct": 95.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 234.0,
+      "mean_gain": 2347.9,
+      "death_pct": 80.0,
+      "blast_pct": 90.0
+    },
+    "verdict": "ai_better"
+  },
+  "pilot1_021": {
+    "ai": {
+      "n": 20,
+      "median_turns": 225.5,
+      "mean_gain": 2809.2,
+      "death_pct": 75.0,
+      "blast_pct": 100.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 244.0,
+      "mean_gain": 2196.8,
+      "death_pct": 95.0,
+      "blast_pct": 100.0
+    },
+    "verdict": "tie"
+  },
+  "pilot1_022": {
+    "ai": {
+      "n": 20,
+      "median_turns": 166.0,
+      "mean_gain": 1719.7,
+      "death_pct": 90.0,
+      "blast_pct": 75.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 121.0,
+      "mean_gain": 1741.2,
+      "death_pct": 80.0,
+      "blast_pct": 85.0
+    },
+    "verdict": "tie"
+  },
+  "pilot1_023": {
+    "ai": {
+      "n": 20,
+      "median_turns": 24.5,
+      "mean_gain": 641.0,
+      "death_pct": 95.0,
+      "blast_pct": 40.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 16.5,
+      "mean_gain": 286.4,
+      "death_pct": 100.0,
+      "blast_pct": 15.0
+    },
+    "verdict": "tie"
+  },
+  "pilot1_024": {
+    "ai": {
+      "n": 20,
+      "median_turns": 257.0,
+      "mean_gain": 2298.6,
+      "death_pct": 80.0,
+      "blast_pct": 75.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 60.5,
+      "mean_gain": 1330.2,
+      "death_pct": 90.0,
+      "blast_pct": 60.0
+    },
+    "verdict": "ai_better"
+  },
+  "pilot1_025": {
+    "ai": {
+      "n": 20,
+      "median_turns": 50.0,
+      "mean_gain": 1736.7,
+      "death_pct": 85.0,
+      "blast_pct": 65.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 244.0,
+      "mean_gain": 2196.1,
+      "death_pct": 85.0,
+      "blast_pct": 75.0
+    },
+    "verdict": "alt_better"
+  },
+  "pilot1_026": {
+    "ai": {
+      "n": 20,
+      "median_turns": 199.0,
+      "mean_gain": 2111.7,
+      "death_pct": 90.0,
+      "blast_pct": 80.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 187.5,
+      "mean_gain": 2236.2,
+      "death_pct": 85.0,
+      "blast_pct": 95.0
+    },
+    "verdict": "tie"
+  },
+  "pilot1_027": {
+    "ai": {
+      "n": 20,
+      "median_turns": 144.5,
+      "mean_gain": 1787.8,
+      "death_pct": 90.0,
+      "blast_pct": 100.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 170.0,
+      "mean_gain": 2059.3,
+      "death_pct": 90.0,
+      "blast_pct": 90.0
+    },
+    "verdict": "tie"
+  },
+  "pilot1_028": {
+    "ai": {
+      "n": 20,
+      "median_turns": 173.0,
+      "mean_gain": 1912.5,
+      "death_pct": 85.0,
+      "blast_pct": 90.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 34.5,
+      "mean_gain": 1003,
+      "death_pct": 90.0,
+      "blast_pct": 75.0
+    },
+    "verdict": "ai_better"
+  },
+  "pilot1_029": {
+    "ai": {
+      "n": 20,
+      "median_turns": 180.5,
+      "mean_gain": 1998.6,
+      "death_pct": 95.0,
+      "blast_pct": 85.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 141.0,
+      "mean_gain": 2127.9,
+      "death_pct": 75.0,
+      "blast_pct": 90.0
+    },
+    "verdict": "tie"
+  },
+  "pilot1_030": {
+    "ai": {
+      "n": 20,
+      "median_turns": 344.5,
+      "mean_gain": 3155.6,
+      "death_pct": 70.0,
+      "blast_pct": 100.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 388.0,
+      "mean_gain": 2885.9,
+      "death_pct": 85.0,
+      "blast_pct": 95.0
+    },
+    "verdict": "tie"
+  },
+  "pilot1_031": {
+    "ai": {
+      "n": 20,
+      "median_turns": 207.5,
+      "mean_gain": 2433.3,
+      "death_pct": 75.0,
+      "blast_pct": 100.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 352.0,
+      "mean_gain": 3011.4,
+      "death_pct": 70.0,
+      "blast_pct": 100.0
+    },
+    "verdict": "alt_better"
+  },
+  "pilot1_032": {
+    "ai": {
+      "n": 20,
+      "median_turns": 214.5,
+      "mean_gain": 2126.9,
+      "death_pct": 95.0,
+      "blast_pct": 95.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 333.0,
+      "mean_gain": 3154.1,
+      "death_pct": 75.0,
+      "blast_pct": 100.0
+    },
+    "verdict": "alt_better"
+  },
+  "pilot1_033": {
+    "ai": {
+      "n": 20,
+      "median_turns": 262.5,
+      "mean_gain": 2789.3,
+      "death_pct": 80.0,
+      "blast_pct": 100.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 456.0,
+      "mean_gain": 3524.7,
+      "death_pct": 65.0,
+      "blast_pct": 95.0
+    },
+    "verdict": "alt_better"
+  },
+  "pilot1_034": {
+    "ai": {
+      "n": 20,
+      "median_turns": 16.5,
+      "mean_gain": 662.0,
+      "death_pct": 100.0,
+      "blast_pct": 35.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 7.5,
+      "mean_gain": 108.9,
+      "death_pct": 100.0,
+      "blast_pct": 5.0
+    },
+    "verdict": "tie"
+  },
+  "pilot1_035": {
+    "ai": {
+      "n": 20,
+      "median_turns": 254.5,
+      "mean_gain": 2207.2,
+      "death_pct": 80.0,
+      "blast_pct": 90.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 28.5,
+      "mean_gain": 1281.0,
+      "death_pct": 90.0,
+      "blast_pct": 55.0
+    },
+    "verdict": "ai_better"
+  },
+  "pilot1_036": {
+    "ai": {
+      "n": 20,
+      "median_turns": 51.0,
+      "mean_gain": 1210.8,
+      "death_pct": 90.0,
+      "blast_pct": 85.0
+    },
+    "alt": {
+      "n": 20,
+      "median_turns": 13.5,
+      "mean_gain": 1256.0,
+      "death_pct": 90.0,
+      "blast_pct": 40.0
+    },
+    "verdict": "ai_better"
+  }
+}

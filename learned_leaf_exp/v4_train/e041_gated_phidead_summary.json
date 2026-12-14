@@ -1,0 +1,196 @@
+{
+  "finished_at": "2026-12-13 09:08:35",
+  "total_min": 20.27,
+  "m19_vs_m2": {
+    "n_paired": 200,
+    "seed_range": [
+      31001,
+      31200
+    ],
+    "w": 96,
+    "l": 101,
+    "d": 3,
+    "win_rate_excl_draws": 48.7,
+    "mean_diff": 420.5,
+    "mean_diff_ci95": [
+      -123.9,
+      992.5
+    ],
+    "median_diff": -40.5,
+    "median_diff_ci95": [
+      -456.0,
+      274.0
+    ],
+    "paired_sd": 4168.8,
+    "summary_a": {
+      "n": 200,
+      "mean": 4415.2,
+      "sd": 3596.6,
+      "ci95": 498.5,
+      "p10": 1001,
+      "p25": 1845,
+      "p50": 3190,
+      "max": 22128,
+      "lt600": 10,
+      "lt600_rate": 5.0,
+      "ge5k": 66,
+      "ge10k": 19,
+      "turns": 530.9,
+      "score_per_turn": 8.32,
+      "blasts": 20.49,
+      "avg_blast_cleared": 5.84,
+      "stranded_ge2": 168,
+      "stranded_ge3": 63,
+      "star2_to_blast_turns": 8.2
+    },
+    "summary_b": {
+      "n": 200,
+      "mean": 3994.7,
+      "sd": 2614.5,
+      "ci95": 362.3,
+      "p10": 939,
+      "p25": 1933,
+      "p50": 3557,
+      "max": 12756,
+      "lt600": 9,
+      "lt600_rate": 4.5,
+      "ge5k": 60,
+      "ge10k": 7,
+      "turns": 482.5,
+      "score_per_turn": 8.28,
+      "blasts": 18.46,
+      "avg_blast_cleared": 5.88,
+      "stranded_ge2": 172,
+      "stranded_ge3": 68,
+      "star2_to_blast_turns": 8.5
+    }
+  },
+  "m19_vs_m12": {
+    "n_paired": 200,
+    "seed_range": [
+      31001,
+      31200
+    ],
+    "w": 92,
+    "l": 102,
+    "d": 6,
+    "win_rate_excl_draws": 47.4,
+    "mean_diff": 94.7,
+    "mean_diff_ci95": [
+      -512.7,
+      723.5
+    ],
+    "median_diff": -94.0,
+    "median_diff_ci95": [
+      -471.5,
+      256.0
+    ],
+    "paired_sd": 4563.3,
+    "summary_a": {
+      "n": 200,
+      "mean": 4415.2,
+      "sd": 3596.6,
+      "ci95": 498.5,
+      "p10": 1001,
+      "p25": 1845,
+      "p50": 3190,
+      "max": 22128,
+      "lt600": 10,
+      "lt600_rate": 5.0,
+      "ge5k": 66,
+      "ge10k": 19,
+      "turns": 530.9,
+      "score_per_turn": 8.32,
+      "blasts": 20.49,
+      "avg_blast_cleared": 5.84,
+      "stranded_ge2": 168,
+      "stranded_ge3": 63,
+      "star2_to_blast_turns": 8.2
+    },
+    "summary_b": {
+      "n": 200,
+      "mean": 4320.5,
+      "sd": 3323.8,
+      "ci95": 460.7,
+      "p10": 1024,
+      "p25": 1750,
+      "p50": 3489,
+      "max": 17942,
+      "lt600": 11,
+      "lt600_rate": 5.5,
+      "ge5k": 66,
+      "ge10k": 17,
+      "turns": 519.8,
+      "score_per_turn": 8.31,
+      "blasts": 20.0,
+      "avg_blast_cleared": 5.82,
+      "stranded_ge2": 179,
+      "stranded_ge3": 62,
+      "star2_to_blast_turns": 8.2
+    }
+  },
+  "m19_vs_m17": {
+    "n_paired": 200,
+    "seed_range": [
+      31001,
+      31200
+    ],
+    "w": 56,
+    "l": 36,
+    "d": 108,
+    "win_rate_excl_draws": 60.9,
+    "mean_diff": -176.2,
+    "mean_diff_ci95": [
+      -517.2,
+      153.6
+    ],
+    "median_diff": 0.0,
+    "median_diff_ci95": [
+      0.0,
+      0.0
+    ],
+    "paired_sd": 2427.1,
+    "summary_a": {
+      "n": 200,
+      "mean": 4415.2,
+      "sd": 3596.6,
+      "ci95": 498.5,
+      "p10": 1001,
+      "p25": 1845,
+      "p50": 3190,
+      "max": 22128,
+      "lt600": 10,
+      "lt600_rate": 5.0,
+      "ge5k": 66,
+      "ge10k": 19,
+      "turns": 530.9,
+      "score_per_turn": 8.32,
+      "blasts": 20.49,
+      "avg_blast_cleared": 5.84,
+      "stranded_ge2": 168,
+      "stranded_ge3": 63,
+      "star2_to_blast_turns": 8.2
+    },
+    "summary_b": {
+      "n": 200,
+      "mean": 4591.4,
+      "sd": 3830.3,
+      "ci95": 530.8,
+      "p10": 867,
+      "p25": 1873,
+      "p50": 3162,
+      "max": 18562,
+      "lt600": 10,
+      "lt600_rate": 5.0,
+      "ge5k": 65,
+      "ge10k": 25,
+      "turns": 551.1,
+      "score_per_turn": 8.33,
+      "blasts": 21.39,
+      "avg_blast_cleared": 5.84,
+      "stranded_ge2": 163,
+      "stranded_ge3": 61,
+      "star2_to_blast_turns": 8.3
+    }
+  }
+}

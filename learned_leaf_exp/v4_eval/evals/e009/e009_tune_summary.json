@@ -1,0 +1,198 @@
+{
+  "stage": "tune_m2",
+  "wall_sec": 1462.5,
+  "comparisons": {
+    "g0990": {
+      "n_paired": 200,
+      "seed_range": [
+        31001,
+        31200
+      ],
+      "w": 24,
+      "l": 21,
+      "d": 155,
+      "win_rate_excl_draws": 53.3,
+      "mean_diff": -90.7,
+      "mean_diff_ci95": [
+        -326.5,
+        124.7
+      ],
+      "median_diff": 0.0,
+      "median_diff_ci95": [
+        0.0,
+        0.0
+      ],
+      "paired_sd": 1630.8,
+      "summary_a": {
+        "n": 200,
+        "mean": 3547.9,
+        "sd": 2656.9,
+        "ci95": 368.2,
+        "p10": 633,
+        "p25": 1470,
+        "p50": 3092,
+        "max": 11642,
+        "lt600": 16,
+        "lt600_rate": 8.0,
+        "ge5k": 49,
+        "ge10k": 7,
+        "turns": 429.9,
+        "score_per_turn": 8.25,
+        "blasts": 16.2,
+        "avg_blast_cleared": 5.81,
+        "stranded_ge2": 185,
+        "stranded_ge3": 94,
+        "star2_to_blast_turns": 8.7
+      },
+      "summary_b": {
+        "n": 200,
+        "mean": 3638.6,
+        "sd": 2798.6,
+        "ci95": 387.9,
+        "p10": 633,
+        "p25": 1514,
+        "p50": 2977,
+        "max": 12451,
+        "lt600": 16,
+        "lt600_rate": 8.0,
+        "ge5k": 53,
+        "ge10k": 10,
+        "turns": 440.2,
+        "score_per_turn": 8.27,
+        "blasts": 16.68,
+        "avg_blast_cleared": 5.83,
+        "stranded_ge2": 182,
+        "stranded_ge3": 96,
+        "star2_to_blast_turns": 8.6
+      }
+    },
+    "g0995": {
+      "n_paired": 200,
+      "seed_range": [
+        31001,
+        31200
+      ],
+      "w": 40,
+      "l": 28,
+      "d": 132,
+      "win_rate_excl_draws": 58.8,
+      "mean_diff": 302.0,
+      "mean_diff_ci95": [
+        36.6,
+        583.3
+      ],
+      "median_diff": 0.0,
+      "median_diff_ci95": [
+        0.0,
+        0.0
+      ],
+      "paired_sd": 1960.1,
+      "summary_a": {
+        "n": 200,
+        "mean": 3940.6,
+        "sd": 3130.3,
+        "ci95": 433.8,
+        "p10": 687,
+        "p25": 1625,
+        "p50": 3142,
+        "max": 17734,
+        "lt600": 12,
+        "lt600_rate": 6.0,
+        "ge5k": 59,
+        "ge10k": 13,
+        "turns": 475.2,
+        "score_per_turn": 8.29,
+        "blasts": 18.09,
+        "avg_blast_cleared": 5.81,
+        "stranded_ge2": 180,
+        "stranded_ge3": 87,
+        "star2_to_blast_turns": 8.7
+      },
+      "summary_b": {
+        "n": 200,
+        "mean": 3638.6,
+        "sd": 2798.6,
+        "ci95": 387.9,
+        "p10": 633,
+        "p25": 1514,
+        "p50": 2977,
+        "max": 12451,
+        "lt600": 16,
+        "lt600_rate": 8.0,
+        "ge5k": 53,
+        "ge10k": 10,
+        "turns": 440.2,
+        "score_per_turn": 8.27,
+        "blasts": 16.68,
+        "avg_blast_cleared": 5.83,
+        "stranded_ge2": 182,
+        "stranded_ge3": 96,
+        "star2_to_blast_turns": 8.6
+      }
+    },
+    "g1000": {
+      "n_paired": 200,
+      "seed_range": [
+        31001,
+        31200
+      ],
+      "w": 66,
+      "l": 53,
+      "d": 81,
+      "win_rate_excl_draws": 55.5,
+      "mean_diff": 182.7,
+      "mean_diff_ci95": [
+        -167.7,
+        530.2
+      ],
+      "median_diff": 0.0,
+      "median_diff_ci95": [
+        0.0,
+        0.0
+      ],
+      "paired_sd": 2494.8,
+      "summary_a": {
+        "n": 200,
+        "mean": 3821.3,
+        "sd": 2814.4,
+        "ci95": 390.1,
+        "p10": 679,
+        "p25": 1627,
+        "p50": 3350,
+        "max": 13992,
+        "lt600": 11,
+        "lt600_rate": 5.5,
+        "ge5k": 60,
+        "ge10k": 8,
+        "turns": 462.4,
+        "score_per_turn": 8.26,
+        "blasts": 17.48,
+        "avg_blast_cleared": 5.85,
+        "stranded_ge2": 180,
+        "stranded_ge3": 81,
+        "star2_to_blast_turns": 8.8
+      },
+      "summary_b": {
+        "n": 200,
+        "mean": 3638.6,
+        "sd": 2798.6,
+        "ci95": 387.9,
+        "p10": 633,
+        "p25": 1514,
+        "p50": 2977,
+        "max": 12451,
+        "lt600": 16,
+        "lt600_rate": 8.0,
+        "ge5k": 53,
+        "ge10k": 10,
+        "turns": 440.2,
+        "score_per_turn": 8.27,
+        "blasts": 16.68,
+        "avg_blast_cleared": 5.83,
+        "stranded_ge2": 182,
+        "stranded_ge3": 96,
+        "star2_to_blast_turns": 8.6
+      }
+    }
+  }
+}

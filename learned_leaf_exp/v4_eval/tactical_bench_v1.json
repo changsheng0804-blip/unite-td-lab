@@ -1,0 +1,10462 @@
+{
+  "version": 1,
+  "source_split": "tune (31001..31200 ONLY)",
+  "reps_per_action": 16,
+  "created_at": "2026-12-12 06:22:43",
+  "counts": {
+    "isolated_star_trap": 20,
+    "pair_order_flip": 20,
+    "crisis_survival": 20,
+    "conditional_reroll": 20
+  },
+  "total": 80,
+  "puzzles": [
+    {
+      "id": "isolated_star_trap_01",
+      "category": "isolated_star_trap",
+      "seed": 31001,
+      "turn": 66,
+      "grid": [
+        2,
+        2,
+        0,
+        5,
+        0,
+        4,
+        6,
+        0,
+        0,
+        0,
+        4,
+        0,
+        7,
+        0,
+        6,
+        5,
+        5,
+        1,
+        3,
+        6,
+        2,
+        0,
+        0,
+        3,
+        4
+      ],
+      "tags": [
+        238,
+        220,
+        0,
+        226,
+        0,
+        239,
+        221,
+        0,
+        0,
+        0,
+        241,
+        0,
+        219,
+        0,
+        227,
+        242,
+        237,
+        236,
+        234,
+        240,
+        230,
+        0,
+        0,
+        243,
+        244
+      ],
+      "next_tag": 245,
+      "empty_count": 9,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 5,
+      "num2": 6,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        2,
+        7
+      ],
+      "best_turns": 105.4,
+      "max_regret_turns": 39.5,
+      "t_stat": 3.9,
+      "good_actions": [
+        [
+          1,
+          2,
+          7
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          21,
+          22
+        ],
+        [
+          1,
+          8,
+          9
+        ],
+        [
+          1,
+          4,
+          9
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            2,
+            7
+          ],
+          "mean_turns": 105.4
+        },
+        {
+          "action": [
+            1,
+            8,
+            13
+          ],
+          "mean_turns": 94.2
+        },
+        {
+          "action": [
+            1,
+            8,
+            7
+          ],
+          "mean_turns": 93.1
+        },
+        {
+          "action": [
+            1,
+            21,
+            22
+          ],
+          "mean_turns": 78.5
+        },
+        {
+          "action": [
+            1,
+            8,
+            9
+          ],
+          "mean_turns": 74.6
+        },
+        {
+          "action": [
+            1,
+            4,
+            9
+          ],
+          "mean_turns": 65.9
+        }
+      ]
+    },
+    {
+      "id": "isolated_star_trap_02",
+      "category": "isolated_star_trap",
+      "seed": 31001,
+      "turn": 110,
+      "grid": [
+        3,
+        0,
+        0,
+        6,
+        5,
+        1,
+        3,
+        0,
+        6,
+        5,
+        5,
+        5,
+        7,
+        0,
+        1,
+        0,
+        4,
+        4,
+        2,
+        4,
+        0,
+        3,
+        3,
+        2,
+        0
+      ],
+      "tags": [
+        329,
+        0,
+        0,
+        337,
+        317,
+        344,
+        346,
+        0,
+        326,
+        327,
+        309,
+        336,
+        324,
+        0,
+        297,
+        0,
+        342,
+        338,
+        339,
+        284,
+        0,
+        343,
+        332,
+        333,
+        0
+      ],
+      "next_tag": 347,
+      "empty_count": 7,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 6,
+      "num2": 2,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        7,
+        2
+      ],
+      "best_turns": 89.9,
+      "max_regret_turns": 63.9,
+      "t_stat": 3.73,
+      "good_actions": [
+        [
+          1,
+          7,
+          2
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          2,
+          7
+        ],
+        [
+          1,
+          15,
+          20
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          20,
+          15
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            7,
+            2
+          ],
+          "mean_turns": 89.9
+        },
+        {
+          "action": [
+            1,
+            2,
+            1
+          ],
+          "mean_turns": 48.2
+        },
+        {
+          "action": [
+            1,
+            2,
+            7
+          ],
+          "mean_turns": 39.9
+        },
+        {
+          "action": [
+            1,
+            15,
+            20
+          ],
+          "mean_turns": 38.1
+        },
+        {
+          "action": [
+            1,
+            1,
+            2
+          ],
+          "mean_turns": 28.7
+        },
+        {
+          "action": [
+            1,
+            20,
+            15
+          ],
+          "mean_turns": 26.0
+        }
+      ]
+    },
+    {
+      "id": "isolated_star_trap_03",
+      "category": "isolated_star_trap",
+      "seed": 31001,
+      "turn": 136,
+      "grid": [
+        3,
+        3,
+        0,
+        3,
+        0,
+        2,
+        0,
+        7,
+        4,
+        5,
+        5,
+        0,
+        0,
+        4,
+        1,
+        5,
+        6,
+        6,
+        0,
+        3,
+        0,
+        0,
+        2,
+        0,
+        3
+      ],
+      "tags": [
+        369,
+        375,
+        0,
+        388,
+        0,
+        398,
+        0,
+        378,
+        387,
+        354,
+        399,
+        0,
+        0,
+        400,
+        297,
+        396,
+        397,
+        391,
+        0,
+        392,
+        0,
+        0,
+        402,
+        0,
+        394
+      ],
+      "next_tag": 403,
+      "empty_count": 9,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 1,
+      "num2": 6,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        11,
+        12
+      ],
+      "best_turns": 84.5,
+      "max_regret_turns": 54.3,
+      "t_stat": 3.53,
+      "good_actions": [
+        [
+          1,
+          11,
+          12
+        ],
+        [
+          1,
+          6,
+          11
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          20,
+          21
+        ],
+        [
+          1,
+          18,
+          23
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            11,
+            12
+          ],
+          "mean_turns": 84.5
+        },
+        {
+          "action": [
+            1,
+            6,
+            11
+          ],
+          "mean_turns": 81.6
+        },
+        {
+          "action": [
+            1,
+            21,
+            20
+          ],
+          "mean_turns": 57.9
+        },
+        {
+          "action": [
+            1,
+            11,
+            6
+          ],
+          "mean_turns": 56.9
+        },
+        {
+          "action": [
+            1,
+            20,
+            21
+          ],
+          "mean_turns": 42.2
+        },
+        {
+          "action": [
+            1,
+            18,
+            23
+          ],
+          "mean_turns": 30.2
+        }
+      ]
+    },
+    {
+      "id": "isolated_star_trap_04",
+      "category": "isolated_star_trap",
+      "seed": 31002,
+      "turn": 52,
+      "grid": [
+        0,
+        0,
+        6,
+        2,
+        7,
+        3,
+        0,
+        7,
+        5,
+        0,
+        0,
+        6,
+        3,
+        5,
+        0,
+        6,
+        0,
+        7,
+        3,
+        3,
+        2,
+        0,
+        2,
+        4,
+        1
+      ],
+      "tags": [
+        0,
+        0,
+        211,
+        209,
+        210,
+        213,
+        0,
+        202,
+        183,
+        0,
+        0,
+        217,
+        201,
+        188,
+        0,
+        163,
+        0,
+        194,
+        193,
+        198,
+        151,
+        0,
+        218,
+        219,
+        199
+      ],
+      "next_tag": 220,
+      "empty_count": 8,
+      "stars": 3,
+      "is_double": 1,
+      "num1": 1,
+      "num2": 6,
+      "rerolls_left": 0,
+      "best_action": [
+        1,
+        21,
+        16
+      ],
+      "best_turns": 37.7,
+      "max_regret_turns": 24.4,
+      "t_stat": 2.2,
+      "good_actions": [
+        [
+          1,
+          21,
+          16
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          6,
+          1
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            21,
+            16
+          ],
+          "mean_turns": 37.7
+        },
+        {
+          "action": [
+            1,
+            0,
+            1
+          ],
+          "mean_turns": 29.7
+        },
+        {
+          "action": [
+            1,
+            1,
+            6
+          ],
+          "mean_turns": 23.8
+        },
+        {
+          "action": [
+            1,
+            6,
+            1
+          ],
+          "mean_turns": 13.3
+        }
+      ]
+    },
+    {
+      "id": "isolated_star_trap_05",
+      "category": "isolated_star_trap",
+      "seed": 31002,
+      "turn": 53,
+      "grid": [
+        1,
+        6,
+        6,
+        2,
+        7,
+        3,
+        0,
+        7,
+        5,
+        0,
+        0,
+        6,
+        3,
+        5,
+        0,
+        6,
+        0,
+        7,
+        3,
+        3,
+        2,
+        0,
+        2,
+        4,
+        1
+      ],
+      "tags": [
+        220,
+        221,
+        211,
+        209,
+        210,
+        213,
+        0,
+        202,
+        183,
+        0,
+        0,
+        217,
+        201,
+        188,
+        0,
+        163,
+        0,
+        194,
+        193,
+        198,
+        151,
+        0,
+        218,
+        219,
+        199
+      ],
+      "next_tag": 222,
+      "empty_count": 6,
+      "stars": 3,
+      "is_double": 0,
+      "num1": 6,
+      "num2": 0,
+      "rerolls_left": 0,
+      "best_action": [
+        0,
+        6,
+        -1
+      ],
+      "best_turns": 37.1,
+      "max_regret_turns": 28.2,
+      "t_stat": 2.42,
+      "good_actions": [
+        [
+          0,
+          6,
+          -1
+        ]
+      ],
+      "bad_actions": [
+        [
+          0,
+          9,
+          -1
+        ],
+        [
+          0,
+          14,
+          -1
+        ],
+        [
+          0,
+          21,
+          -1
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            0,
+            6,
+            -1
+          ],
+          "mean_turns": 37.1
+        },
+        {
+          "action": [
+            0,
+            16,
+            -1
+          ],
+          "mean_turns": 22.9
+        },
+        {
+          "action": [
+            0,
+            10,
+            -1
+          ],
+          "mean_turns": 15.8
+        },
+        {
+          "action": [
+            0,
+            9,
+            -1
+          ],
+          "mean_turns": 11.2
+        },
+        {
+          "action": [
+            0,
+            14,
+            -1
+          ],
+          "mean_turns": 11.1
+        },
+        {
+          "action": [
+            0,
+            21,
+            -1
+          ],
+          "mean_turns": 8.9
+        }
+      ]
+    },
+    {
+      "id": "isolated_star_trap_06",
+      "category": "isolated_star_trap",
+      "seed": 31003,
+      "turn": 38,
+      "grid": [
+        3,
+        0,
+        0,
+        0,
+        1,
+        4,
+        4,
+        1,
+        0,
+        1,
+        0,
+        0,
+        7,
+        2,
+        3,
+        6,
+        6,
+        0,
+        6,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "tags": [
+        187,
+        0,
+        0,
+        0,
+        158,
+        186,
+        166,
+        168,
+        0,
+        183,
+        0,
+        0,
+        170,
+        174,
+        184,
+        180,
+        182,
+        0,
+        176,
+        0,
+        181,
+        0,
+        0,
+        0,
+        0
+      ],
+      "next_tag": 188,
+      "empty_count": 12,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 2,
+      "num2": 6,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        11,
+        10
+      ],
+      "best_turns": 109.4,
+      "max_regret_turns": 43.7,
+      "t_stat": 2.72,
+      "good_actions": [
+        [
+          1,
+          11,
+          10
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          24,
+          19
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            11,
+            10
+          ],
+          "mean_turns": 109.4
+        },
+        {
+          "action": [
+            1,
+            22,
+            17
+          ],
+          "mean_turns": 101.4
+        },
+        {
+          "action": [
+            1,
+            24,
+            23
+          ],
+          "mean_turns": 101.1
+        },
+        {
+          "action": [
+            1,
+            10,
+            11
+          ],
+          "mean_turns": 99.5
+        },
+        {
+          "action": [
+            1,
+            22,
+            23
+          ],
+          "mean_turns": 87.6
+        },
+        {
+          "action": [
+            1,
+            24,
+            19
+          ],
+          "mean_turns": 65.8
+        }
+      ]
+    },
+    {
+      "id": "isolated_star_trap_07",
+      "category": "isolated_star_trap",
+      "seed": 31003,
+      "turn": 81,
+      "grid": [
+        0,
+        4,
+        6,
+        2,
+        0,
+        0,
+        0,
+        5,
+        2,
+        0,
+        0,
+        0,
+        7,
+        5,
+        0,
+        0,
+        5,
+        0,
+        6,
+        2,
+        0,
+        5,
+        0,
+        6,
+        1
+      ],
+      "tags": [
+        0,
+        273,
+        268,
+        287,
+        0,
+        0,
+        0,
+        282,
+        289,
+        0,
+        0,
+        0,
+        251,
+        252,
+        0,
+        0,
+        263,
+        0,
+        283,
+        285,
+        0,
+        261,
+        0,
+        290,
+        291
+      ],
+      "next_tag": 292,
+      "empty_count": 12,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 5,
+      "num2": 1,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        6,
+        5
+      ],
+      "best_turns": 122.5,
+      "max_regret_turns": 43.9,
+      "t_stat": 3.19,
+      "good_actions": [
+        [
+          1,
+          6,
+          5
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          15,
+          20
+        ],
+        [
+          1,
+          22,
+          17
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            6,
+            5
+          ],
+          "mean_turns": 122.5
+        },
+        {
+          "action": [
+            1,
+            17,
+            22
+          ],
+          "mean_turns": 116.6
+        },
+        {
+          "action": [
+            1,
+            11,
+            10
+          ],
+          "mean_turns": 99.6
+        },
+        {
+          "action": [
+            1,
+            15,
+            20
+          ],
+          "mean_turns": 86.7
+        },
+        {
+          "action": [
+            1,
+            22,
+            17
+          ],
+          "mean_turns": 78.6
+        }
+      ]
+    },
+    {
+      "id": "isolated_star_trap_08",
+      "category": "isolated_star_trap",
+      "seed": 31003,
+      "turn": 94,
+      "grid": [
+        4,
+        4,
+        6,
+        3,
+        3,
+        0,
+        5,
+        0,
+        6,
+        6,
+        0,
+        5,
+        7,
+        0,
+        0,
+        1,
+        0,
+        7,
+        0,
+        0,
+        1,
+        2,
+        4,
+        0,
+        3
+      ],
+      "tags": [
+        318,
+        317,
+        268,
+        310,
+        300,
+        0,
+        315,
+        0,
+        312,
+        299,
+        0,
+        314,
+        251,
+        0,
+        0,
+        319,
+        0,
+        295,
+        0,
+        0,
+        304,
+        308,
+        309,
+        0,
+        307
+      ],
+      "next_tag": 320,
+      "empty_count": 9,
+      "stars": 2,
+      "is_double": 1,
+      "num1": 6,
+      "num2": 3,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        18,
+        23
+      ],
+      "best_turns": 115.8,
+      "max_regret_turns": 34.0,
+      "t_stat": 3.45,
+      "good_actions": [
+        [
+          1,
+          18,
+          23
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          18,
+          19
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            18,
+            23
+          ],
+          "mean_turns": 115.8
+        },
+        {
+          "action": [
+            1,
+            19,
+            14
+          ],
+          "mean_turns": 93.9
+        },
+        {
+          "action": [
+            1,
+            14,
+            19
+          ],
+          "mean_turns": 89.2
+        },
+        {
+          "action": [
+            1,
+            14,
+            13
+          ],
+          "mean_turns": 82.5
+        },
+        {
+          "action": [
+            1,
+            18,
+            19
+          ],
+          "mean_turns": 81.8
+        }
+      ]
+    },
+    {
+      "id": "isolated_star_trap_09",
+      "category": "isolated_star_trap",
+      "seed": 31004,
+      "turn": 47,
+      "grid": [
+        3,
+        0,
+        5,
+        6,
+        0,
+        3,
+        0,
+        7,
+        3,
+        3,
+        0,
+        1,
+        7,
+        5,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        3,
+        6,
+        6,
+        0,
+        4
+      ],
+      "tags": [
+        178,
+        0,
+        183,
+        184,
+        0,
+        176,
+        0,
+        182,
+        205,
+        207,
+        0,
+        190,
+        168,
+        201,
+        0,
+        0,
+        0,
+        0,
+        200,
+        0,
+        208,
+        209,
+        194,
+        0,
+        204
+      ],
+      "next_tag": 210,
+      "empty_count": 10,
+      "stars": 2,
+      "is_double": 1,
+      "num1": 1,
+      "num2": 6,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        16,
+        17
+      ],
+      "best_turns": 96.4,
+      "max_regret_turns": 49.1,
+      "t_stat": 3.44,
+      "good_actions": [
+        [
+          1,
+          16,
+          17
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          17,
+          16
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            16,
+            17
+          ],
+          "mean_turns": 96.4
+        },
+        {
+          "action": [
+            1,
+            10,
+            15
+          ],
+          "mean_turns": 80.9
+        },
+        {
+          "action": [
+            1,
+            6,
+            1
+          ],
+          "mean_turns": 78.9
+        },
+        {
+          "action": [
+            1,
+            15,
+            16
+          ],
+          "mean_turns": 75.6
+        },
+        {
+          "action": [
+            1,
+            17,
+            16
+          ],
+          "mean_turns": 47.2
+        }
+      ]
+    },
+    {
+      "id": "isolated_star_trap_10",
+      "category": "isolated_star_trap",
+      "seed": 31004,
+      "turn": 71,
+      "grid": [
+        0,
+        1,
+        0,
+        4,
+        4,
+        3,
+        1,
+        7,
+        0,
+        0,
+        4,
+        6,
+        0,
+        0,
+        0,
+        4,
+        0,
+        6,
+        6,
+        3,
+        2,
+        3,
+        3,
+        5,
+        5
+      ],
+      "tags": [
+        0,
+        257,
+        0,
+        248,
+        249,
+        237,
+        238,
+        240,
+        0,
+        0,
+        228,
+        253,
+        0,
+        0,
+        0,
+        255,
+        0,
+        250,
+        242,
+        260,
+        261,
+        262,
+        251,
+        254,
+        259
+      ],
+      "next_tag": 263,
+      "empty_count": 8,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 2,
+      "num2": 6,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        14,
+        13
+      ],
+      "best_turns": 83.4,
+      "max_regret_turns": 50.5,
+      "t_stat": 3.14,
+      "good_actions": [
+        [
+          1,
+          14,
+          13
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          14,
+          9
+        ],
+        [
+          1,
+          9,
+          14
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            14,
+            13
+          ],
+          "mean_turns": 83.4
+        },
+        {
+          "action": [
+            1,
+            8,
+            13
+          ],
+          "mean_turns": 69.6
+        },
+        {
+          "action": [
+            1,
+            13,
+            12
+          ],
+          "mean_turns": 67.9
+        },
+        {
+          "action": [
+            1,
+            8,
+            9
+          ],
+          "mean_turns": 64.4
+        },
+        {
+          "action": [
+            1,
+            14,
+            9
+          ],
+          "mean_turns": 33.0
+        },
+        {
+          "action": [
+            1,
+            9,
+            14
+          ],
+          "mean_turns": 32.9
+        }
+      ]
+    },
+    {
+      "id": "isolated_star_trap_11",
+      "category": "isolated_star_trap",
+      "seed": 31004,
+      "turn": 82,
+      "grid": [
+        1,
+        0,
+        3,
+        0,
+        0,
+        3,
+        6,
+        7,
+        0,
+        5,
+        0,
+        0,
+        7,
+        0,
+        6,
+        2,
+        0,
+        6,
+        6,
+        3,
+        2,
+        0,
+        4,
+        4,
+        0
+      ],
+      "tags": [
+        274,
+        0,
+        273,
+        0,
+        0,
+        237,
+        285,
+        240,
+        0,
+        269,
+        0,
+        0,
+        265,
+        0,
+        266,
+        282,
+        0,
+        275,
+        277,
+        260,
+        261,
+        0,
+        286,
+        281,
+        0
+      ],
+      "next_tag": 287,
+      "empty_count": 10,
+      "stars": 2,
+      "is_double": 1,
+      "num1": 6,
+      "num2": 4,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        13,
+        8
+      ],
+      "best_turns": 117.9,
+      "max_regret_turns": 65.4,
+      "t_stat": 3.98,
+      "good_actions": [
+        [
+          1,
+          13,
+          8
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          16,
+          21
+        ],
+        [
+          1,
+          3,
+          4
+        ],
+        [
+          1,
+          16,
+          11
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            13,
+            8
+          ],
+          "mean_turns": 117.9
+        },
+        {
+          "action": [
+            1,
+            4,
+            3
+          ],
+          "mean_turns": 91.6
+        },
+        {
+          "action": [
+            1,
+            16,
+            21
+          ],
+          "mean_turns": 79.4
+        },
+        {
+          "action": [
+            1,
+            3,
+            4
+          ],
+          "mean_turns": 63.8
+        },
+        {
+          "action": [
+            1,
+            16,
+            11
+          ],
+          "mean_turns": 52.6
+        }
+      ]
+    },
+    {
+      "id": "isolated_star_trap_12",
+      "category": "isolated_star_trap",
+      "seed": 31005,
+      "turn": 34,
+      "grid": [
+        1,
+        1,
+        0,
+        0,
+        5,
+        2,
+        6,
+        0,
+        3,
+        3,
+        0,
+        6,
+        0,
+        0,
+        5,
+        0,
+        0,
+        7,
+        0,
+        0,
+        3,
+        4,
+        6,
+        6,
+        0
+      ],
+      "tags": [
+        177,
+        166,
+        0,
+        0,
+        181,
+        178,
+        168,
+        0,
+        158,
+        180,
+        0,
+        163,
+        0,
+        0,
+        173,
+        0,
+        0,
+        161,
+        0,
+        0,
+        176,
+        175,
+        170,
+        172,
+        0
+      ],
+      "next_tag": 182,
+      "empty_count": 11,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 5,
+      "num2": 6,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        19,
+        18
+      ],
+      "best_turns": 118.4,
+      "max_regret_turns": 49.9,
+      "t_stat": 3.31,
+      "good_actions": [
+        [
+          1,
+          19,
+          18
+        ],
+        [
+          1,
+          13,
+          12
+        ],
+        [
+          1,
+          13,
+          18
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          1,
+          12,
+          13
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            19,
+            18
+          ],
+          "mean_turns": 118.4
+        },
+        {
+          "action": [
+            1,
+            13,
+            12
+          ],
+          "mean_turns": 117.2
+        },
+        {
+          "action": [
+            1,
+            13,
+            18
+          ],
+          "mean_turns": 113.6
+        },
+        {
+          "action": [
+            1,
+            24,
+            19
+          ],
+          "mean_turns": 92.8
+        },
+        {
+          "action": [
+            1,
+            3,
+            2
+          ],
+          "mean_turns": 85.1
+        },
+        {
+          "action": [
+            1,
+            12,
+            13
+          ],
+          "mean_turns": 68.6
+        }
+      ]
+    },
+    {
+      "id": "isolated_star_trap_13",
+      "category": "isolated_star_trap",
+      "seed": 31005,
+      "turn": 78,
+      "grid": [
+        0,
+        6,
+        3,
+        3,
+        0,
+        0,
+        6,
+        0,
+        7,
+        0,
+        0,
+        4,
+        5,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0
+      ],
+      "tags": [
+        0,
+        277,
+        278,
+        257,
+        0,
+        0,
+        283,
+        0,
+        266,
+        0,
+        0,
+        282,
+        276,
+        267,
+        253,
+        240,
+        270,
+        0,
+        0,
+        0,
+        0,
+        0,
+        279,
+        280,
+        0
+      ],
+      "next_tag": 284,
+      "empty_count": 12,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 6,
+      "num2": 2,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        18,
+        19
+      ],
+      "best_turns": 92.3,
+      "max_regret_turns": 35.2,
+      "t_stat": 2.48,
+      "good_actions": [
+        [
+          1,
+          18,
+          19
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          0,
+          5
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            18,
+            19
+          ],
+          "mean_turns": 92.3
+        },
+        {
+          "action": [
+            1,
+            5,
+            0
+          ],
+          "mean_turns": 84.4
+        },
+        {
+          "action": [
+            1,
+            20,
+            21
+          ],
+          "mean_turns": 83.4
+        },
+        {
+          "action": [
+            1,
+            18,
+            17
+          ],
+          "mean_turns": 80.1
+        },
+        {
+          "action": [
+            1,
+            5,
+            10
+          ],
+          "mean_turns": 71.1
+        },
+        {
+          "action": [
+            1,
+            0,
+            5
+          ],
+          "mean_turns": 57.1
+        }
+      ]
+    },
+    {
+      "id": "isolated_star_trap_14",
+      "category": "isolated_star_trap",
+      "seed": 31005,
+      "turn": 86,
+      "grid": [
+        0,
+        6,
+        3,
+        3,
+        5,
+        5,
+        6,
+        0,
+        7,
+        3,
+        0,
+        5,
+        5,
+        0,
+        0,
+        0,
+        4,
+        0,
+        6,
+        3,
+        3,
+        2,
+        0,
+        1,
+        1
+      ],
+      "tags": [
+        0,
+        277,
+        278,
+        257,
+        289,
+        293,
+        283,
+        0,
+        266,
+        291,
+        0,
+        294,
+        276,
+        0,
+        0,
+        0,
+        296,
+        0,
+        285,
+        297,
+        298,
+        299,
+        0,
+        280,
+        288
+      ],
+      "next_tag": 300,
+      "empty_count": 8,
+      "stars": 1,
+      "is_double": 0,
+      "num1": 6,
+      "num2": 0,
+      "rerolls_left": 3,
+      "best_action": [
+        0,
+        7,
+        -1
+      ],
+      "best_turns": 93.4,
+      "max_regret_turns": 47.1,
+      "t_stat": 3.85,
+      "good_actions": [
+        [
+          0,
+          7,
+          -1
+        ]
+      ],
+      "bad_actions": [
+        [
+          0,
+          13,
+          -1
+        ],
+        [
+          0,
+          14,
+          -1
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            0,
+            7,
+            -1
+          ],
+          "mean_turns": 93.4
+        },
+        {
+          "action": [
+            0,
+            17,
+            -1
+          ],
+          "mean_turns": 79.2
+        },
+        {
+          "action": [
+            0,
+            0,
+            -1
+          ],
+          "mean_turns": 65.1
+        },
+        {
+          "action": [
+            0,
+            13,
+            -1
+          ],
+          "mean_turns": 59.5
+        },
+        {
+          "action": [
+            0,
+            14,
+            -1
+          ],
+          "mean_turns": 46.4
+        }
+      ]
+    },
+    {
+      "id": "isolated_star_trap_15",
+      "category": "isolated_star_trap",
+      "seed": 31006,
+      "turn": 88,
+      "grid": [
+        2,
+        6,
+        0,
+        3,
+        1,
+        2,
+        5,
+        0,
+        6,
+        1,
+        4,
+        0,
+        7,
+        0,
+        0,
+        4,
+        0,
+        3,
+        6,
+        2,
+        6,
+        4,
+        2,
+        0,
+        0
+      ],
+      "tags": [
+        238,
+        240,
+        0,
+        277,
+        253,
+        285,
+        286,
+        0,
+        276,
+        287,
+        280,
+        0,
+        272,
+        0,
+        0,
+        264,
+        0,
+        271,
+        284,
+        282,
+        261,
+        262,
+        245,
+        0,
+        0
+      ],
+      "next_tag": 288,
+      "empty_count": 8,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 6,
+      "num2": 5,
+      "rerolls_left": 2,
+      "best_action": [
+        1,
+        2,
+        7
+      ],
+      "best_turns": 67.3,
+      "max_regret_turns": 40.0,
+      "t_stat": 2.8,
+      "good_actions": [
+        [
+          1,
+          2,
+          7
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          7,
+          2
+        ],
+        [
+          1,
+          23,
+          24
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            2,
+            7
+          ],
+          "mean_turns": 67.3
+        },
+        {
+          "action": [
+            1,
+            13,
+            14
+          ],
+          "mean_turns": 54.3
+        },
+        {
+          "action": [
+            1,
+            7,
+            2
+          ],
+          "mean_turns": 29.8
+        },
+        {
+          "action": [
+            1,
+            23,
+            24
+          ],
+          "mean_turns": 27.3
+        }
+      ]
+    },
+    {
+      "id": "isolated_star_trap_16",
+      "category": "isolated_star_trap",
+      "seed": 31006,
+      "turn": 115,
+      "grid": [
+        0,
+        3,
+        2,
+        0,
+        0,
+        0,
+        6,
+        2,
+        6,
+        6,
+        0,
+        0,
+        7,
+        3,
+        5,
+        6,
+        5,
+        5,
+        3,
+        4,
+        6,
+        0,
+        0,
+        0,
+        4
+      ],
+      "tags": [
+        0,
+        332,
+        354,
+        0,
+        0,
+        0,
+        327,
+        353,
+        342,
+        340,
+        0,
+        0,
+        317,
+        347,
+        343,
+        338,
+        350,
+        345,
+        349,
+        344,
+        261,
+        0,
+        0,
+        0,
+        334
+      ],
+      "next_tag": 355,
+      "empty_count": 9,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 5,
+      "num2": 1,
+      "rerolls_left": 2,
+      "best_action": [
+        1,
+        11,
+        10
+      ],
+      "best_turns": 73.1,
+      "max_regret_turns": 39.6,
+      "t_stat": 2.51,
+      "good_actions": [
+        [
+          1,
+          11,
+          10
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          22,
+          23
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            11,
+            10
+          ],
+          "mean_turns": 73.1
+        },
+        {
+          "action": [
+            1,
+            21,
+            22
+          ],
+          "mean_turns": 62.6
+        },
+        {
+          "action": [
+            1,
+            22,
+            21
+          ],
+          "mean_turns": 60.1
+        },
+        {
+          "action": [
+            1,
+            22,
+            23
+          ],
+          "mean_turns": 33.5
+        }
+      ]
+    },
+    {
+      "id": "isolated_star_trap_17",
+      "category": "isolated_star_trap",
+      "seed": 31007,
+      "turn": 36,
+      "grid": [
+        0,
+        3,
+        4,
+        2,
+        2,
+        0,
+        3,
+        5,
+        5,
+        1,
+        2,
+        7,
+        7,
+        0,
+        0,
+        2,
+        0,
+        6,
+        6,
+        0,
+        3,
+        0,
+        2,
+        3,
+        0
+      ],
+      "tags": [
+        0,
+        143,
+        161,
+        172,
+        178,
+        0,
+        176,
+        177,
+        173,
+        179,
+        169,
+        149,
+        166,
+        0,
+        0,
+        180,
+        0,
+        174,
+        168,
+        0,
+        146,
+        0,
+        175,
+        156,
+        0
+      ],
+      "next_tag": 181,
+      "empty_count": 8,
+      "stars": 2,
+      "is_double": 1,
+      "num1": 3,
+      "num2": 6,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        14,
+        13
+      ],
+      "best_turns": 104.1,
+      "max_regret_turns": 45.2,
+      "t_stat": 2.98,
+      "good_actions": [
+        [
+          1,
+          14,
+          13
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          24,
+          19
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            14,
+            13
+          ],
+          "mean_turns": 104.1
+        },
+        {
+          "action": [
+            1,
+            21,
+            16
+          ],
+          "mean_turns": 92.2
+        },
+        {
+          "action": [
+            1,
+            0,
+            5
+          ],
+          "mean_turns": 88.4
+        },
+        {
+          "action": [
+            1,
+            14,
+            19
+          ],
+          "mean_turns": 60.9
+        },
+        {
+          "action": [
+            1,
+            24,
+            19
+          ],
+          "mean_turns": 58.9
+        }
+      ]
+    },
+    {
+      "id": "isolated_star_trap_18",
+      "category": "isolated_star_trap",
+      "seed": 31007,
+      "turn": 62,
+      "grid": [
+        0,
+        0,
+        0,
+        6,
+        0,
+        1,
+        5,
+        5,
+        6,
+        2,
+        3,
+        0,
+        7,
+        0,
+        2,
+        0,
+        0,
+        7,
+        5,
+        5,
+        2,
+        2,
+        0,
+        0,
+        1
+      ],
+      "tags": [
+        0,
+        0,
+        0,
+        237,
+        0,
+        225,
+        232,
+        228,
+        231,
+        211,
+        200,
+        0,
+        230,
+        0,
+        216,
+        0,
+        0,
+        204,
+        203,
+        212,
+        234,
+        236,
+        0,
+        0,
+        213
+      ],
+      "next_tag": 238,
+      "empty_count": 10,
+      "stars": 2,
+      "is_double": 1,
+      "num1": 4,
+      "num2": 5,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        2,
+        1
+      ],
+      "best_turns": 107.5,
+      "max_regret_turns": 25.1,
+      "t_stat": 2.39,
+      "good_actions": [
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          22,
+          23
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          16,
+          11
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            2,
+            1
+          ],
+          "mean_turns": 107.5
+        },
+        {
+          "action": [
+            1,
+            22,
+            23
+          ],
+          "mean_turns": 104.9
+        },
+        {
+          "action": [
+            1,
+            1,
+            2
+          ],
+          "mean_turns": 90.8
+        },
+        {
+          "action": [
+            1,
+            16,
+            11
+          ],
+          "mean_turns": 82.4
+        }
+      ]
+    },
+    {
+      "id": "isolated_star_trap_19",
+      "category": "isolated_star_trap",
+      "seed": 31007,
+      "turn": 89,
+      "grid": [
+        0,
+        6,
+        0,
+        0,
+        3,
+        0,
+        0,
+        5,
+        5,
+        2,
+        0,
+        4,
+        6,
+        7,
+        2,
+        5,
+        5,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "tags": [
+        0,
+        240,
+        0,
+        0,
+        254,
+        0,
+        0,
+        297,
+        296,
+        294,
+        0,
+        287,
+        286,
+        272,
+        270,
+        279,
+        291,
+        292,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        267
+      ],
+      "next_tag": 298,
+      "empty_count": 12,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 6,
+      "num2": 1,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        23,
+        22
+      ],
+      "best_turns": 81.2,
+      "max_regret_turns": 44.5,
+      "t_stat": 2.55,
+      "good_actions": [
+        [
+          1,
+          23,
+          22
+        ],
+        [
+          1,
+          18,
+          23
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          22,
+          23
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            23,
+            22
+          ],
+          "mean_turns": 81.2
+        },
+        {
+          "action": [
+            1,
+            18,
+            23
+          ],
+          "mean_turns": 81.0
+        },
+        {
+          "action": [
+            1,
+            18,
+            19
+          ],
+          "mean_turns": 73.9
+        },
+        {
+          "action": [
+            1,
+            2,
+            3
+          ],
+          "mean_turns": 68.4
+        },
+        {
+          "action": [
+            1,
+            5,
+            0
+          ],
+          "mean_turns": 53.8
+        },
+        {
+          "action": [
+            1,
+            22,
+            23
+          ],
+          "mean_turns": 36.7
+        }
+      ]
+    },
+    {
+      "id": "isolated_star_trap_20",
+      "category": "isolated_star_trap",
+      "seed": 31008,
+      "turn": 77,
+      "grid": [
+        5,
+        1,
+        1,
+        3,
+        2,
+        5,
+        0,
+        2,
+        0,
+        0,
+        1,
+        6,
+        7,
+        0,
+        3,
+        5,
+        6,
+        0,
+        0,
+        6,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "tags": [
+        257,
+        256,
+        273,
+        261,
+        272,
+        270,
+        0,
+        274,
+        0,
+        0,
+        275,
+        245,
+        241,
+        0,
+        259,
+        277,
+        266,
+        0,
+        0,
+        236,
+        0,
+        0,
+        269,
+        0,
+        0
+      ],
+      "next_tag": 278,
+      "empty_count": 10,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 6,
+      "num2": 2,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        18,
+        13
+      ],
+      "best_turns": 92.2,
+      "max_regret_turns": 42.9,
+      "t_stat": 5.03,
+      "good_actions": [
+        [
+          1,
+          18,
+          13
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          21,
+          20
+        ],
+        [
+          1,
+          9,
+          8
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            18,
+            13
+          ],
+          "mean_turns": 92.2
+        },
+        {
+          "action": [
+            1,
+            17,
+            18
+          ],
+          "mean_turns": 68.5
+        },
+        {
+          "action": [
+            1,
+            18,
+            23
+          ],
+          "mean_turns": 61.1
+        },
+        {
+          "action": [
+            1,
+            21,
+            20
+          ],
+          "mean_turns": 60.1
+        },
+        {
+          "action": [
+            1,
+            9,
+            8
+          ],
+          "mean_turns": 49.2
+        }
+      ]
+    },
+    {
+      "id": "pair_order_flip_01",
+      "category": "pair_order_flip",
+      "seed": 31008,
+      "turn": 79,
+      "grid": [
+        0,
+        1,
+        1,
+        3,
+        2,
+        0,
+        6,
+        2,
+        0,
+        0,
+        1,
+        0,
+        7,
+        0,
+        3,
+        5,
+        0,
+        7,
+        2,
+        6,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "tags": [
+        0,
+        256,
+        273,
+        261,
+        272,
+        0,
+        282,
+        274,
+        0,
+        0,
+        275,
+        0,
+        241,
+        0,
+        259,
+        277,
+        0,
+        280,
+        279,
+        236,
+        0,
+        0,
+        269,
+        0,
+        0
+      ],
+      "next_tag": 283,
+      "empty_count": 11,
+      "stars": 2,
+      "is_double": 1,
+      "num1": 4,
+      "num2": 6,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        0,
+        5
+      ],
+      "best_turns": 81.0,
+      "max_regret_turns": 45.7,
+      "t_stat": 3.02,
+      "good_actions": [
+        [
+          1,
+          0,
+          5
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          5,
+          0
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            0,
+            5
+          ],
+          "mean_turns": 81.0
+        },
+        {
+          "action": [
+            1,
+            5,
+            0
+          ],
+          "mean_turns": 35.3
+        }
+      ]
+    },
+    {
+      "id": "pair_order_flip_02",
+      "category": "pair_order_flip",
+      "seed": 31008,
+      "turn": 125,
+      "grid": [
+        1,
+        6,
+        0,
+        0,
+        0,
+        4,
+        6,
+        5,
+        2,
+        0,
+        4,
+        0,
+        7,
+        2,
+        0,
+        1,
+        0,
+        7,
+        0,
+        5,
+        0,
+        0,
+        4,
+        4,
+        1
+      ],
+      "tags": [
+        379,
+        380,
+        0,
+        0,
+        0,
+        368,
+        369,
+        356,
+        381,
+        0,
+        361,
+        0,
+        359,
+        364,
+        0,
+        371,
+        0,
+        367,
+        0,
+        375,
+        0,
+        0,
+        378,
+        377,
+        374
+      ],
+      "next_tag": 382,
+      "empty_count": 10,
+      "stars": 2,
+      "is_double": 1,
+      "num1": 2,
+      "num2": 6,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        16,
+        11
+      ],
+      "best_turns": 108.6,
+      "max_regret_turns": 59.4,
+      "t_stat": 3.44,
+      "good_actions": [
+        [
+          1,
+          16,
+          11
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          11,
+          16
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            16,
+            11
+          ],
+          "mean_turns": 108.6
+        },
+        {
+          "action": [
+            1,
+            11,
+            16
+          ],
+          "mean_turns": 49.2
+        }
+      ]
+    },
+    {
+      "id": "pair_order_flip_03",
+      "category": "pair_order_flip",
+      "seed": 31009,
+      "turn": 42,
+      "grid": [
+        4,
+        6,
+        0,
+        1,
+        2,
+        4,
+        6,
+        0,
+        0,
+        2,
+        6,
+        0,
+        7,
+        3,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1
+      ],
+      "tags": [
+        191,
+        192,
+        0,
+        176,
+        177,
+        190,
+        187,
+        0,
+        0,
+        170,
+        189,
+        0,
+        185,
+        178,
+        0,
+        181,
+        0,
+        0,
+        0,
+        0,
+        175,
+        0,
+        0,
+        0,
+        160
+      ],
+      "next_tag": 193,
+      "empty_count": 12,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 2,
+      "num2": 4,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        14,
+        19
+      ],
+      "best_turns": 90.2,
+      "max_regret_turns": 40.1,
+      "t_stat": 2.57,
+      "good_actions": [
+        [
+          1,
+          14,
+          19
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          19,
+          14
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            14,
+            19
+          ],
+          "mean_turns": 90.2
+        },
+        {
+          "action": [
+            1,
+            19,
+            14
+          ],
+          "mean_turns": 50.2
+        }
+      ]
+    },
+    {
+      "id": "pair_order_flip_04",
+      "category": "pair_order_flip",
+      "seed": 31009,
+      "turn": 61,
+      "grid": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        3,
+        0,
+        0,
+        5,
+        2,
+        2,
+        3,
+        1,
+        0,
+        0,
+        4,
+        0,
+        1,
+        2,
+        2,
+        4
+      ],
+      "tags": [
+        0,
+        0,
+        230,
+        0,
+        0,
+        0,
+        0,
+        229,
+        0,
+        206,
+        0,
+        0,
+        235,
+        236,
+        207,
+        233,
+        234,
+        0,
+        0,
+        216,
+        0,
+        231,
+        232,
+        222,
+        223
+      ],
+      "next_tag": 237,
+      "empty_count": 12,
+      "stars": 0,
+      "is_double": 1,
+      "num1": 1,
+      "num2": 3,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        17,
+        18
+      ],
+      "best_turns": 100.8,
+      "max_regret_turns": 50.9,
+      "t_stat": 2.94,
+      "good_actions": [
+        [
+          1,
+          17,
+          18
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          18,
+          17
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            17,
+            18
+          ],
+          "mean_turns": 100.8
+        },
+        {
+          "action": [
+            1,
+            18,
+            17
+          ],
+          "mean_turns": 49.9
+        }
+      ]
+    },
+    {
+      "id": "pair_order_flip_05",
+      "category": "pair_order_flip",
+      "seed": 31009,
+      "turn": 81,
+      "grid": [
+        1,
+        1,
+        2,
+        2,
+        0,
+        0,
+        6,
+        6,
+        4,
+        0,
+        4,
+        0,
+        0,
+        7,
+        4,
+        3,
+        5,
+        6,
+        0,
+        4,
+        1,
+        1,
+        5,
+        5,
+        0
+      ],
+      "tags": [
+        253,
+        266,
+        267,
+        265,
+        0,
+        0,
+        270,
+        269,
+        261,
+        0,
+        258,
+        0,
+        0,
+        252,
+        264,
+        271,
+        273,
+        262,
+        0,
+        245,
+        272,
+        274,
+        247,
+        242,
+        0
+      ],
+      "next_tag": 275,
+      "empty_count": 7,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 2,
+      "num2": 4,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        4,
+        9
+      ],
+      "best_turns": 88.8,
+      "max_regret_turns": 57.2,
+      "t_stat": 4.51,
+      "good_actions": [
+        [
+          1,
+          4,
+          9
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          9,
+          4
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            4,
+            9
+          ],
+          "mean_turns": 88.8
+        },
+        {
+          "action": [
+            1,
+            9,
+            4
+          ],
+          "mean_turns": 31.6
+        }
+      ]
+    },
+    {
+      "id": "pair_order_flip_06",
+      "category": "pair_order_flip",
+      "seed": 31010,
+      "turn": 25,
+      "grid": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        7,
+        2,
+        0,
+        4,
+        0,
+        7,
+        0,
+        0,
+        4,
+        0,
+        5,
+        6,
+        3,
+        0,
+        3,
+        3,
+        6,
+        3
+      ],
+      "tags": [
+        0,
+        0,
+        0,
+        0,
+        142,
+        114,
+        0,
+        152,
+        150,
+        0,
+        131,
+        0,
+        111,
+        0,
+        0,
+        153,
+        0,
+        145,
+        144,
+        136,
+        0,
+        148,
+        146,
+        147,
+        140
+      ],
+      "next_tag": 154,
+      "empty_count": 11,
+      "stars": 2,
+      "is_double": 1,
+      "num1": 5,
+      "num2": 6,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        14,
+        13
+      ],
+      "best_turns": 113.4,
+      "max_regret_turns": 32.2,
+      "t_stat": 2.37,
+      "good_actions": [
+        [
+          1,
+          14,
+          13
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          13,
+          14
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            14,
+            13
+          ],
+          "mean_turns": 113.4
+        },
+        {
+          "action": [
+            1,
+            13,
+            14
+          ],
+          "mean_turns": 81.2
+        }
+      ]
+    },
+    {
+      "id": "pair_order_flip_07",
+      "category": "pair_order_flip",
+      "seed": 31010,
+      "turn": 37,
+      "grid": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        4,
+        1,
+        1,
+        2,
+        0,
+        0,
+        5,
+        6,
+        6,
+        3,
+        5,
+        7,
+        0,
+        0,
+        2,
+        0,
+        0,
+        4,
+        0
+      ],
+      "tags": [
+        0,
+        0,
+        0,
+        0,
+        142,
+        0,
+        170,
+        171,
+        165,
+        179,
+        0,
+        0,
+        177,
+        178,
+        180,
+        181,
+        174,
+        176,
+        0,
+        0,
+        182,
+        0,
+        0,
+        164,
+        0
+      ],
+      "next_tag": 183,
+      "empty_count": 12,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 1,
+      "num2": 5,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        3,
+        2
+      ],
+      "best_turns": 112.4,
+      "max_regret_turns": 44.0,
+      "t_stat": 2.5,
+      "good_actions": [
+        [
+          1,
+          3,
+          2
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            3,
+            2
+          ],
+          "mean_turns": 112.4
+        },
+        {
+          "action": [
+            1,
+            2,
+            3
+          ],
+          "mean_turns": 68.4
+        }
+      ]
+    },
+    {
+      "id": "pair_order_flip_08",
+      "category": "pair_order_flip",
+      "seed": 31011,
+      "turn": 44,
+      "grid": [
+        4,
+        3,
+        3,
+        2,
+        1,
+        0,
+        0,
+        7,
+        6,
+        6,
+        0,
+        0,
+        7,
+        0,
+        4,
+        0,
+        4,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        4,
+        3
+      ],
+      "tags": [
+        146,
+        175,
+        182,
+        192,
+        151,
+        0,
+        0,
+        181,
+        193,
+        187,
+        0,
+        0,
+        171,
+        0,
+        186,
+        0,
+        198,
+        0,
+        0,
+        183,
+        0,
+        0,
+        0,
+        189,
+        184
+      ],
+      "next_tag": 199,
+      "empty_count": 11,
+      "stars": 2,
+      "is_double": 1,
+      "num1": 6,
+      "num2": 5,
+      "rerolls_left": 2,
+      "best_action": [
+        1,
+        13,
+        18
+      ],
+      "best_turns": 101.8,
+      "max_regret_turns": 56.9,
+      "t_stat": 4.01,
+      "good_actions": [
+        [
+          1,
+          13,
+          18
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          18,
+          13
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            13,
+            18
+          ],
+          "mean_turns": 101.8
+        },
+        {
+          "action": [
+            1,
+            18,
+            13
+          ],
+          "mean_turns": 44.9
+        }
+      ]
+    },
+    {
+      "id": "pair_order_flip_09",
+      "category": "pair_order_flip",
+      "seed": 31011,
+      "turn": 52,
+      "grid": [
+        4,
+        3,
+        3,
+        2,
+        1,
+        4,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        5,
+        0,
+        7,
+        0,
+        0,
+        1,
+        1,
+        0,
+        4,
+        3
+      ],
+      "tags": [
+        146,
+        175,
+        182,
+        192,
+        151,
+        206,
+        0,
+        0,
+        202,
+        0,
+        0,
+        0,
+        0,
+        216,
+        0,
+        207,
+        0,
+        215,
+        0,
+        0,
+        208,
+        209,
+        0,
+        189,
+        184
+      ],
+      "next_tag": 217,
+      "empty_count": 11,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 4,
+      "num2": 6,
+      "rerolls_left": 2,
+      "best_action": [
+        1,
+        10,
+        11
+      ],
+      "best_turns": 110.4,
+      "max_regret_turns": 35.0,
+      "t_stat": 2.45,
+      "good_actions": [
+        [
+          1,
+          10,
+          11
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          11,
+          10
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            10,
+            11
+          ],
+          "mean_turns": 110.4
+        },
+        {
+          "action": [
+            1,
+            11,
+            10
+          ],
+          "mean_turns": 75.4
+        }
+      ]
+    },
+    {
+      "id": "pair_order_flip_10",
+      "category": "pair_order_flip",
+      "seed": 31012,
+      "turn": 50,
+      "grid": [
+        2,
+        2,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        2,
+        1,
+        0,
+        7,
+        7,
+        2,
+        0,
+        0,
+        5,
+        2,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "tags": [
+        205,
+        168,
+        0,
+        0,
+        157,
+        0,
+        201,
+        206,
+        0,
+        158,
+        150,
+        0,
+        209,
+        193,
+        194,
+        0,
+        0,
+        210,
+        212,
+        0,
+        0,
+        0,
+        213,
+        0,
+        0
+      ],
+      "next_tag": 214,
+      "empty_count": 12,
+      "stars": 2,
+      "is_double": 1,
+      "num1": 6,
+      "num2": 4,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        21,
+        20
+      ],
+      "best_turns": 126.8,
+      "max_regret_turns": 52.3,
+      "t_stat": 2.9,
+      "good_actions": [
+        [
+          1,
+          21,
+          20
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          20,
+          21
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            21,
+            20
+          ],
+          "mean_turns": 126.8
+        },
+        {
+          "action": [
+            1,
+            20,
+            21
+          ],
+          "mean_turns": 74.5
+        }
+      ]
+    },
+    {
+      "id": "pair_order_flip_11",
+      "category": "pair_order_flip",
+      "seed": 31012,
+      "turn": 51,
+      "grid": [
+        2,
+        2,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        2,
+        1,
+        0,
+        7,
+        7,
+        2,
+        0,
+        0,
+        5,
+        2,
+        0,
+        4,
+        6,
+        5,
+        0,
+        0
+      ],
+      "tags": [
+        205,
+        168,
+        0,
+        0,
+        157,
+        0,
+        201,
+        206,
+        0,
+        158,
+        150,
+        0,
+        209,
+        193,
+        194,
+        0,
+        0,
+        210,
+        212,
+        0,
+        214,
+        215,
+        213,
+        0,
+        0
+      ],
+      "next_tag": 216,
+      "empty_count": 10,
+      "stars": 2,
+      "is_double": 1,
+      "num1": 3,
+      "num2": 5,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        15,
+        16
+      ],
+      "best_turns": 101.3,
+      "max_regret_turns": 35.9,
+      "t_stat": 2.47,
+      "good_actions": [
+        [
+          1,
+          15,
+          16
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          16,
+          15
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            15,
+            16
+          ],
+          "mean_turns": 101.3
+        },
+        {
+          "action": [
+            1,
+            16,
+            15
+          ],
+          "mean_turns": 65.4
+        }
+      ]
+    },
+    {
+      "id": "pair_order_flip_12",
+      "category": "pair_order_flip",
+      "seed": 31013,
+      "turn": 38,
+      "grid": [
+        4,
+        2,
+        5,
+        1,
+        3,
+        1,
+        5,
+        0,
+        6,
+        5,
+        0,
+        0,
+        7,
+        4,
+        4,
+        1,
+        2,
+        7,
+        5,
+        3,
+        6,
+        6,
+        3,
+        0,
+        0
+      ],
+      "tags": [
+        161,
+        176,
+        165,
+        150,
+        157,
+        167,
+        178,
+        0,
+        139,
+        158,
+        0,
+        0,
+        117,
+        160,
+        156,
+        154,
+        174,
+        153,
+        142,
+        128,
+        179,
+        170,
+        172,
+        0,
+        0
+      ],
+      "next_tag": 180,
+      "empty_count": 5,
+      "stars": 2,
+      "is_double": 1,
+      "num1": 2,
+      "num2": 1,
+      "rerolls_left": 0,
+      "best_action": [
+        1,
+        11,
+        10
+      ],
+      "best_turns": 41.1,
+      "max_regret_turns": 36.8,
+      "t_stat": 2.79,
+      "good_actions": [
+        [
+          1,
+          11,
+          10
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          10,
+          11
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            11,
+            10
+          ],
+          "mean_turns": 41.1
+        },
+        {
+          "action": [
+            1,
+            10,
+            11
+          ],
+          "mean_turns": 4.4
+        }
+      ]
+    },
+    {
+      "id": "pair_order_flip_13",
+      "category": "pair_order_flip",
+      "seed": 31014,
+      "turn": 37,
+      "grid": [
+        0,
+        0,
+        2,
+        4,
+        4,
+        2,
+        6,
+        0,
+        5,
+        5,
+        4,
+        4,
+        7,
+        0,
+        0,
+        0,
+        0,
+        5,
+        6,
+        0,
+        1,
+        0,
+        0,
+        6,
+        0
+      ],
+      "tags": [
+        0,
+        0,
+        171,
+        172,
+        164,
+        182,
+        162,
+        0,
+        145,
+        165,
+        184,
+        177,
+        155,
+        0,
+        0,
+        0,
+        0,
+        159,
+        160,
+        0,
+        181,
+        0,
+        0,
+        167,
+        0
+      ],
+      "next_tag": 185,
+      "empty_count": 11,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 2,
+      "num2": 5,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        14,
+        13
+      ],
+      "best_turns": 104.5,
+      "max_regret_turns": 29.8,
+      "t_stat": 2.26,
+      "good_actions": [
+        [
+          1,
+          14,
+          13
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          13,
+          14
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            14,
+            13
+          ],
+          "mean_turns": 104.5
+        },
+        {
+          "action": [
+            1,
+            13,
+            14
+          ],
+          "mean_turns": 74.8
+        }
+      ]
+    },
+    {
+      "id": "pair_order_flip_14",
+      "category": "pair_order_flip",
+      "seed": 31014,
+      "turn": 93,
+      "grid": [
+        1,
+        1,
+        0,
+        2,
+        0,
+        6,
+        6,
+        0,
+        5,
+        0,
+        2,
+        2,
+        7,
+        0,
+        0,
+        3,
+        0,
+        0,
+        6,
+        6,
+        0,
+        0,
+        0,
+        5,
+        1
+      ],
+      "tags": [
+        314,
+        307,
+        0,
+        311,
+        0,
+        315,
+        297,
+        0,
+        313,
+        0,
+        305,
+        304,
+        293,
+        0,
+        0,
+        306,
+        0,
+        0,
+        301,
+        302,
+        0,
+        0,
+        0,
+        309,
+        310
+      ],
+      "next_tag": 316,
+      "empty_count": 11,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 2,
+      "num2": 1,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        2,
+        7
+      ],
+      "best_turns": 107.1,
+      "max_regret_turns": 35.9,
+      "t_stat": 2.53,
+      "good_actions": [
+        [
+          1,
+          2,
+          7
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          7,
+          2
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            2,
+            7
+          ],
+          "mean_turns": 107.1
+        },
+        {
+          "action": [
+            1,
+            7,
+            2
+          ],
+          "mean_turns": 71.2
+        }
+      ]
+    },
+    {
+      "id": "pair_order_flip_15",
+      "category": "pair_order_flip",
+      "seed": 31014,
+      "turn": 117,
+      "grid": [
+        1,
+        0,
+        0,
+        2,
+        2,
+        0,
+        6,
+        0,
+        4,
+        5,
+        0,
+        7,
+        7,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        1
+      ],
+      "tags": [
+        358,
+        0,
+        0,
+        361,
+        362,
+        0,
+        369,
+        0,
+        354,
+        363,
+        0,
+        366,
+        349,
+        0,
+        0,
+        372,
+        0,
+        0,
+        0,
+        373,
+        371,
+        0,
+        0,
+        367,
+        310
+      ],
+      "next_tag": 374,
+      "empty_count": 12,
+      "stars": 2,
+      "is_double": 1,
+      "num1": 5,
+      "num2": 1,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        16,
+        21
+      ],
+      "best_turns": 114.3,
+      "max_regret_turns": 47.6,
+      "t_stat": 3.3,
+      "good_actions": [
+        [
+          1,
+          16,
+          21
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          21,
+          16
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            16,
+            21
+          ],
+          "mean_turns": 114.3
+        },
+        {
+          "action": [
+            1,
+            21,
+            16
+          ],
+          "mean_turns": 66.8
+        }
+      ]
+    },
+    {
+      "id": "pair_order_flip_16",
+      "category": "pair_order_flip",
+      "seed": 31015,
+      "turn": 40,
+      "grid": [
+        0,
+        0,
+        3,
+        2,
+        0,
+        5,
+        0,
+        6,
+        4,
+        0,
+        0,
+        0,
+        0,
+        6,
+        4,
+        0,
+        3,
+        5,
+        6,
+        4,
+        1,
+        3,
+        5,
+        2,
+        0
+      ],
+      "tags": [
+        0,
+        0,
+        182,
+        184,
+        0,
+        186,
+        0,
+        176,
+        165,
+        0,
+        0,
+        0,
+        0,
+        163,
+        179,
+        0,
+        172,
+        177,
+        155,
+        161,
+        173,
+        174,
+        180,
+        181,
+        0
+      ],
+      "next_tag": 187,
+      "empty_count": 10,
+      "stars": 0,
+      "is_double": 1,
+      "num1": 1,
+      "num2": 4,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        4,
+        9
+      ],
+      "best_turns": 86.9,
+      "max_regret_turns": 46.6,
+      "t_stat": 3.47,
+      "good_actions": [
+        [
+          1,
+          4,
+          9
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          9,
+          4
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            4,
+            9
+          ],
+          "mean_turns": 86.9
+        },
+        {
+          "action": [
+            1,
+            9,
+            4
+          ],
+          "mean_turns": 40.4
+        }
+      ]
+    },
+    {
+      "id": "pair_order_flip_17",
+      "category": "pair_order_flip",
+      "seed": 31015,
+      "turn": 45,
+      "grid": [
+        4,
+        3,
+        3,
+        2,
+        1,
+        5,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        7,
+        0,
+        0,
+        4,
+        0,
+        0,
+        6,
+        2,
+        1,
+        0,
+        0,
+        2,
+        0
+      ],
+      "tags": [
+        192,
+        193,
+        182,
+        184,
+        187,
+        186,
+        0,
+        0,
+        0,
+        189,
+        0,
+        0,
+        195,
+        0,
+        0,
+        191,
+        0,
+        0,
+        198,
+        197,
+        173,
+        0,
+        0,
+        181,
+        0
+      ],
+      "next_tag": 199,
+      "empty_count": 12,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 2,
+      "num2": 1,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        22,
+        21
+      ],
+      "best_turns": 83.4,
+      "max_regret_turns": 39.8,
+      "t_stat": 2.85,
+      "good_actions": [
+        [
+          1,
+          22,
+          21
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          21,
+          22
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            22,
+            21
+          ],
+          "mean_turns": 83.4
+        },
+        {
+          "action": [
+            1,
+            21,
+            22
+          ],
+          "mean_turns": 43.7
+        }
+      ]
+    },
+    {
+      "id": "pair_order_flip_18",
+      "category": "pair_order_flip",
+      "seed": 31016,
+      "turn": 32,
+      "grid": [
+        0,
+        4,
+        4,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        4,
+        6,
+        1,
+        6,
+        6,
+        0,
+        5,
+        0,
+        3,
+        2,
+        0,
+        5,
+        2
+      ],
+      "tags": [
+        0,
+        143,
+        145,
+        0,
+        0,
+        0,
+        149,
+        0,
+        0,
+        152,
+        0,
+        0,
+        160,
+        166,
+        167,
+        162,
+        165,
+        0,
+        161,
+        0,
+        126,
+        164,
+        0,
+        134,
+        133
+      ],
+      "next_tag": 168,
+      "empty_count": 11,
+      "stars": 0,
+      "is_double": 1,
+      "num1": 4,
+      "num2": 3,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        11,
+        10
+      ],
+      "best_turns": 118.0,
+      "max_regret_turns": 46.2,
+      "t_stat": 2.45,
+      "good_actions": [
+        [
+          1,
+          11,
+          10
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          10,
+          11
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            11,
+            10
+          ],
+          "mean_turns": 118.0
+        },
+        {
+          "action": [
+            1,
+            10,
+            11
+          ],
+          "mean_turns": 71.8
+        }
+      ]
+    },
+    {
+      "id": "pair_order_flip_19",
+      "category": "pair_order_flip",
+      "seed": 31016,
+      "turn": 34,
+      "grid": [
+        0,
+        4,
+        4,
+        0,
+        0,
+        3,
+        2,
+        0,
+        0,
+        1,
+        3,
+        4,
+        4,
+        6,
+        1,
+        6,
+        6,
+        0,
+        5,
+        0,
+        3,
+        2,
+        0,
+        5,
+        2
+      ],
+      "tags": [
+        0,
+        143,
+        145,
+        0,
+        0,
+        170,
+        149,
+        0,
+        0,
+        152,
+        168,
+        169,
+        160,
+        166,
+        167,
+        162,
+        165,
+        0,
+        161,
+        0,
+        126,
+        164,
+        0,
+        134,
+        133
+      ],
+      "next_tag": 171,
+      "empty_count": 8,
+      "stars": 0,
+      "is_double": 1,
+      "num1": 4,
+      "num2": 2,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        17,
+        22
+      ],
+      "best_turns": 114.1,
+      "max_regret_turns": 73.8,
+      "t_stat": 5.59,
+      "good_actions": [
+        [
+          1,
+          17,
+          22
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          22,
+          17
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            17,
+            22
+          ],
+          "mean_turns": 114.1
+        },
+        {
+          "action": [
+            1,
+            22,
+            17
+          ],
+          "mean_turns": 40.3
+        }
+      ]
+    },
+    {
+      "id": "pair_order_flip_20",
+      "category": "pair_order_flip",
+      "seed": 31016,
+      "turn": 41,
+      "grid": [
+        0,
+        0,
+        0,
+        5,
+        5,
+        3,
+        2,
+        1,
+        0,
+        0,
+        3,
+        0,
+        7,
+        0,
+        0,
+        0,
+        0,
+        7,
+        1,
+        1,
+        3,
+        0,
+        0,
+        3,
+        3
+      ],
+      "tags": [
+        0,
+        0,
+        0,
+        183,
+        189,
+        170,
+        149,
+        184,
+        0,
+        0,
+        168,
+        0,
+        186,
+        0,
+        0,
+        0,
+        0,
+        175,
+        178,
+        187,
+        126,
+        0,
+        0,
+        180,
+        188
+      ],
+      "next_tag": 190,
+      "empty_count": 12,
+      "stars": 2,
+      "is_double": 1,
+      "num1": 3,
+      "num2": 1,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        9,
+        8
+      ],
+      "best_turns": 91.3,
+      "max_regret_turns": 36.9,
+      "t_stat": 2.42,
+      "good_actions": [
+        [
+          1,
+          9,
+          8
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          8,
+          9
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            9,
+            8
+          ],
+          "mean_turns": 91.3
+        },
+        {
+          "action": [
+            1,
+            8,
+            9
+          ],
+          "mean_turns": 54.4
+        }
+      ]
+    },
+    {
+      "id": "crisis_survival_01",
+      "category": "crisis_survival",
+      "seed": 31011,
+      "turn": 27,
+      "grid": [
+        4,
+        0,
+        0,
+        1,
+        1,
+        6,
+        6,
+        0,
+        0,
+        3,
+        2,
+        7,
+        7,
+        0,
+        0,
+        2,
+        0,
+        0,
+        6,
+        3,
+        1,
+        1,
+        5,
+        5,
+        3
+      ],
+      "tags": [
+        146,
+        0,
+        0,
+        149,
+        151,
+        148,
+        158,
+        0,
+        0,
+        153,
+        154,
+        156,
+        126,
+        0,
+        0,
+        157,
+        0,
+        0,
+        132,
+        131,
+        141,
+        135,
+        136,
+        133,
+        134
+      ],
+      "next_tag": 159,
+      "empty_count": 8,
+      "stars": 2,
+      "is_double": 0,
+      "num1": 5,
+      "num2": 0,
+      "rerolls_left": 3,
+      "best_action": [
+        0,
+        1,
+        -1
+      ],
+      "best_turns": 125.9,
+      "max_regret_turns": 29.2,
+      "t_stat": 2.93,
+      "good_actions": [
+        [
+          0,
+          1,
+          -1
+        ]
+      ],
+      "bad_actions": [
+        [
+          0,
+          14,
+          -1
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            0,
+            1,
+            -1
+          ],
+          "mean_turns": 125.9
+        },
+        {
+          "action": [
+            0,
+            8,
+            -1
+          ],
+          "mean_turns": 120.2
+        },
+        {
+          "action": [
+            0,
+            2,
+            -1
+          ],
+          "mean_turns": 114.6
+        },
+        {
+          "action": [
+            0,
+            17,
+            -1
+          ],
+          "mean_turns": 104.1
+        },
+        {
+          "action": [
+            0,
+            13,
+            -1
+          ],
+          "mean_turns": 99.7
+        },
+        {
+          "action": [
+            0,
+            14,
+            -1
+          ],
+          "mean_turns": 96.7
+        }
+      ]
+    },
+    {
+      "id": "crisis_survival_02",
+      "category": "crisis_survival",
+      "seed": 31012,
+      "turn": 36,
+      "grid": [
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        5,
+        5,
+        2,
+        1,
+        3,
+        7,
+        7,
+        0,
+        0,
+        5,
+        5,
+        4,
+        1,
+        3,
+        0,
+        6,
+        4,
+        1
+      ],
+      "tags": [
+        0,
+        168,
+        0,
+        0,
+        157,
+        0,
+        0,
+        176,
+        175,
+        158,
+        150,
+        170,
+        172,
+        167,
+        0,
+        0,
+        142,
+        124,
+        179,
+        178,
+        116,
+        0,
+        180,
+        181,
+        145
+      ],
+      "next_tag": 182,
+      "empty_count": 8,
+      "stars": 2,
+      "is_double": 0,
+      "num1": 5,
+      "num2": 0,
+      "rerolls_left": 3,
+      "best_action": [
+        0,
+        21,
+        -1
+      ],
+      "best_turns": 116.2,
+      "max_regret_turns": 52.5,
+      "t_stat": 3.15,
+      "good_actions": [
+        [
+          0,
+          21,
+          -1
+        ]
+      ],
+      "bad_actions": [
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            0,
+            21,
+            -1
+          ],
+          "mean_turns": 116.2
+        },
+        {
+          "action": [
+            0,
+            6,
+            -1
+          ],
+          "mean_turns": 102.4
+        },
+        {
+          "action": [
+            0,
+            2,
+            -1
+          ],
+          "mean_turns": 99.3
+        },
+        {
+          "action": [
+            0,
+            3,
+            -1
+          ],
+          "mean_turns": 92.2
+        },
+        {
+          "action": [
+            0,
+            15,
+            -1
+          ],
+          "mean_turns": 77.9
+        },
+        {
+          "action": [
+            0,
+            0,
+            -1
+          ],
+          "mean_turns": 63.8
+        }
+      ]
+    },
+    {
+      "id": "crisis_survival_03",
+      "category": "crisis_survival",
+      "seed": 31013,
+      "turn": 25,
+      "grid": [
+        0,
+        3,
+        3,
+        1,
+        0,
+        2,
+        2,
+        0,
+        6,
+        0,
+        0,
+        5,
+        7,
+        0,
+        0,
+        1,
+        5,
+        7,
+        5,
+        3,
+        5,
+        0,
+        5,
+        2,
+        2
+      ],
+      "tags": [
+        0,
+        136,
+        149,
+        150,
+        0,
+        143,
+        148,
+        0,
+        139,
+        0,
+        0,
+        147,
+        117,
+        0,
+        0,
+        154,
+        155,
+        153,
+        142,
+        128,
+        145,
+        0,
+        152,
+        141,
+        130
+      ],
+      "next_tag": 156,
+      "empty_count": 8,
+      "stars": 2,
+      "is_double": 0,
+      "num1": 4,
+      "num2": 0,
+      "rerolls_left": 3,
+      "best_action": [
+        0,
+        0,
+        -1
+      ],
+      "best_turns": 96.6,
+      "max_regret_turns": 26.0,
+      "t_stat": 2.92,
+      "good_actions": [
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "bad_actions": [
+        [
+          0,
+          7,
+          -1
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            0,
+            0,
+            -1
+          ],
+          "mean_turns": 96.6
+        },
+        {
+          "action": [
+            0,
+            10,
+            -1
+          ],
+          "mean_turns": 84.6
+        },
+        {
+          "action": [
+            0,
+            13,
+            -1
+          ],
+          "mean_turns": 83.6
+        },
+        {
+          "action": [
+            0,
+            9,
+            -1
+          ],
+          "mean_turns": 82.3
+        },
+        {
+          "action": [
+            0,
+            4,
+            -1
+          ],
+          "mean_turns": 81.9
+        },
+        {
+          "action": [
+            0,
+            7,
+            -1
+          ],
+          "mean_turns": 70.6
+        }
+      ]
+    },
+    {
+      "id": "crisis_survival_04",
+      "category": "crisis_survival",
+      "seed": 31015,
+      "turn": 74,
+      "grid": [
+        4,
+        1,
+        1,
+        2,
+        1,
+        3,
+        5,
+        6,
+        6,
+        0,
+        3,
+        5,
+        0,
+        7,
+        0,
+        0,
+        4,
+        0,
+        0,
+        6,
+        0,
+        0,
+        3,
+        5,
+        5
+      ],
+      "tags": [
+        251,
+        256,
+        241,
+        184,
+        187,
+        252,
+        257,
+        243,
+        258,
+        0,
+        238,
+        245,
+        0,
+        240,
+        0,
+        0,
+        259,
+        0,
+        0,
+        248,
+        0,
+        0,
+        255,
+        254,
+        250
+      ],
+      "next_tag": 260,
+      "empty_count": 8,
+      "stars": 1,
+      "is_double": 0,
+      "num1": 3,
+      "num2": 0,
+      "rerolls_left": 3,
+      "best_action": [
+        0,
+        21,
+        -1
+      ],
+      "best_turns": 109.1,
+      "max_regret_turns": 30.2,
+      "t_stat": 2.65,
+      "good_actions": [
+        [
+          0,
+          21,
+          -1
+        ]
+      ],
+      "bad_actions": [
+        [
+          0,
+          14,
+          -1
+        ],
+        [
+          0,
+          15,
+          -1
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            0,
+            21,
+            -1
+          ],
+          "mean_turns": 109.1
+        },
+        {
+          "action": [
+            0,
+            20,
+            -1
+          ],
+          "mean_turns": 103.1
+        },
+        {
+          "action": [
+            0,
+            17,
+            -1
+          ],
+          "mean_turns": 88.8
+        },
+        {
+          "action": [
+            0,
+            14,
+            -1
+          ],
+          "mean_turns": 83.5
+        },
+        {
+          "action": [
+            0,
+            9,
+            -1
+          ],
+          "mean_turns": 82.7
+        },
+        {
+          "action": [
+            0,
+            15,
+            -1
+          ],
+          "mean_turns": 78.9
+        }
+      ]
+    },
+    {
+      "id": "crisis_survival_05",
+      "category": "crisis_survival",
+      "seed": 31017,
+      "turn": 26,
+      "grid": [
+        2,
+        2,
+        0,
+        0,
+        3,
+        4,
+        3,
+        5,
+        6,
+        3,
+        4,
+        7,
+        7,
+        0,
+        6,
+        1,
+        0,
+        5,
+        0,
+        6,
+        3,
+        0,
+        2,
+        0,
+        1
+      ],
+      "tags": [
+        144,
+        135,
+        0,
+        0,
+        152,
+        145,
+        146,
+        143,
+        123,
+        138,
+        150,
+        149,
+        121,
+        0,
+        137,
+        151,
+        0,
+        153,
+        0,
+        129,
+        126,
+        0,
+        110,
+        0,
+        141
+      ],
+      "next_tag": 154,
+      "empty_count": 7,
+      "stars": 2,
+      "is_double": 1,
+      "num1": 6,
+      "num2": 4,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        13,
+        18
+      ],
+      "best_turns": 106.7,
+      "max_regret_turns": 52.6,
+      "t_stat": 3.15,
+      "good_actions": [
+        [
+          1,
+          13,
+          18
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          23,
+          18
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            13,
+            18
+          ],
+          "mean_turns": 106.7
+        },
+        {
+          "action": [
+            1,
+            16,
+            21
+          ],
+          "mean_turns": 95.2
+        },
+        {
+          "action": [
+            1,
+            3,
+            2
+          ],
+          "mean_turns": 81.6
+        },
+        {
+          "action": [
+            1,
+            21,
+            16
+          ],
+          "mean_turns": 75.8
+        },
+        {
+          "action": [
+            1,
+            2,
+            3
+          ],
+          "mean_turns": 66.0
+        },
+        {
+          "action": [
+            1,
+            23,
+            18
+          ],
+          "mean_turns": 54.1
+        }
+      ]
+    },
+    {
+      "id": "crisis_survival_06",
+      "category": "crisis_survival",
+      "seed": 31017,
+      "turn": 37,
+      "grid": [
+        2,
+        4,
+        0,
+        3,
+        3,
+        4,
+        2,
+        4,
+        0,
+        0,
+        4,
+        2,
+        6,
+        0,
+        6,
+        0,
+        0,
+        0,
+        5,
+        6,
+        3,
+        3,
+        1,
+        5,
+        1
+      ],
+      "tags": [
+        161,
+        163,
+        0,
+        164,
+        152,
+        145,
+        178,
+        179,
+        0,
+        0,
+        150,
+        175,
+        174,
+        0,
+        157,
+        0,
+        0,
+        0,
+        165,
+        171,
+        126,
+        170,
+        176,
+        177,
+        172
+      ],
+      "next_tag": 180,
+      "empty_count": 7,
+      "stars": 0,
+      "is_double": 1,
+      "num1": 2,
+      "num2": 6,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        16,
+        17
+      ],
+      "best_turns": 114.0,
+      "max_regret_turns": 46.2,
+      "t_stat": 2.7,
+      "good_actions": [
+        [
+          1,
+          16,
+          17
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          9,
+          8
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            16,
+            17
+          ],
+          "mean_turns": 114.0
+        },
+        {
+          "action": [
+            1,
+            16,
+            15
+          ],
+          "mean_turns": 99.8
+        },
+        {
+          "action": [
+            1,
+            8,
+            13
+          ],
+          "mean_turns": 98.4
+        },
+        {
+          "action": [
+            1,
+            8,
+            9
+          ],
+          "mean_turns": 83.4
+        },
+        {
+          "action": [
+            1,
+            17,
+            16
+          ],
+          "mean_turns": 73.2
+        },
+        {
+          "action": [
+            1,
+            9,
+            8
+          ],
+          "mean_turns": 67.8
+        }
+      ]
+    },
+    {
+      "id": "crisis_survival_07",
+      "category": "crisis_survival",
+      "seed": 31017,
+      "turn": 66,
+      "grid": [
+        2,
+        6,
+        6,
+        0,
+        0,
+        1,
+        5,
+        0,
+        0,
+        1,
+        2,
+        5,
+        7,
+        7,
+        0,
+        0,
+        2,
+        3,
+        4,
+        0,
+        2,
+        0,
+        3,
+        1,
+        1
+      ],
+      "tags": [
+        161,
+        245,
+        235,
+        0,
+        0,
+        242,
+        244,
+        0,
+        0,
+        232,
+        246,
+        247,
+        228,
+        241,
+        0,
+        0,
+        222,
+        248,
+        249,
+        0,
+        187,
+        0,
+        224,
+        225,
+        172
+      ],
+      "next_tag": 250,
+      "empty_count": 8,
+      "stars": 2,
+      "is_double": 1,
+      "num1": 6,
+      "num2": 3,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        7,
+        8
+      ],
+      "best_turns": 114.0,
+      "max_regret_turns": 53.8,
+      "t_stat": 3.72,
+      "good_actions": [
+        [
+          1,
+          7,
+          8
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          14,
+          19
+        ],
+        [
+          1,
+          3,
+          4
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            7,
+            8
+          ],
+          "mean_turns": 114.0
+        },
+        {
+          "action": [
+            1,
+            19,
+            14
+          ],
+          "mean_turns": 89.1
+        },
+        {
+          "action": [
+            1,
+            4,
+            3
+          ],
+          "mean_turns": 89.0
+        },
+        {
+          "action": [
+            1,
+            8,
+            3
+          ],
+          "mean_turns": 85.2
+        },
+        {
+          "action": [
+            1,
+            14,
+            19
+          ],
+          "mean_turns": 82.6
+        },
+        {
+          "action": [
+            1,
+            3,
+            4
+          ],
+          "mean_turns": 60.2
+        }
+      ]
+    },
+    {
+      "id": "crisis_survival_08",
+      "category": "crisis_survival",
+      "seed": 31018,
+      "turn": 63,
+      "grid": [
+        1,
+        5,
+        5,
+        0,
+        1,
+        4,
+        4,
+        0,
+        0,
+        1,
+        3,
+        2,
+        7,
+        5,
+        0,
+        1,
+        0,
+        0,
+        5,
+        3,
+        1,
+        0,
+        6,
+        6,
+        3
+      ],
+      "tags": [
+        207,
+        214,
+        237,
+        0,
+        216,
+        241,
+        236,
+        0,
+        0,
+        233,
+        242,
+        235,
+        222,
+        240,
+        0,
+        206,
+        0,
+        0,
+        239,
+        225,
+        183,
+        0,
+        227,
+        231,
+        230
+      ],
+      "next_tag": 243,
+      "empty_count": 7,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 3,
+      "num2": 5,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        16,
+        17
+      ],
+      "best_turns": 100.1,
+      "max_regret_turns": 70.1,
+      "t_stat": 3.72,
+      "good_actions": [
+        [
+          1,
+          16,
+          17
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          8,
+          7
+        ],
+        [
+          1,
+          21,
+          16
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            16,
+            17
+          ],
+          "mean_turns": 100.1
+        },
+        {
+          "action": [
+            1,
+            8,
+            3
+          ],
+          "mean_turns": 90.1
+        },
+        {
+          "action": [
+            1,
+            3,
+            8
+          ],
+          "mean_turns": 81.4
+        },
+        {
+          "action": [
+            1,
+            7,
+            8
+          ],
+          "mean_turns": 78.7
+        },
+        {
+          "action": [
+            1,
+            8,
+            7
+          ],
+          "mean_turns": 58.4
+        },
+        {
+          "action": [
+            1,
+            21,
+            16
+          ],
+          "mean_turns": 30.0
+        }
+      ]
+    },
+    {
+      "id": "crisis_survival_09",
+      "category": "crisis_survival",
+      "seed": 31018,
+      "turn": 82,
+      "grid": [
+        5,
+        7,
+        6,
+        0,
+        5,
+        0,
+        0,
+        5,
+        0,
+        5,
+        3,
+        0,
+        7,
+        2,
+        0,
+        1,
+        3,
+        7,
+        6,
+        0,
+        1,
+        3,
+        1,
+        4,
+        5
+      ],
+      "tags": [
+        268,
+        270,
+        275,
+        0,
+        274,
+        0,
+        0,
+        287,
+        0,
+        285,
+        242,
+        0,
+        222,
+        280,
+        0,
+        206,
+        243,
+        246,
+        255,
+        0,
+        183,
+        261,
+        282,
+        283,
+        272
+      ],
+      "next_tag": 288,
+      "empty_count": 7,
+      "stars": 3,
+      "is_double": 1,
+      "num1": 6,
+      "num2": 5,
+      "rerolls_left": 2,
+      "best_action": [
+        1,
+        5,
+        6
+      ],
+      "best_turns": 67.6,
+      "max_regret_turns": 38.7,
+      "t_stat": 3.07,
+      "good_actions": [
+        [
+          1,
+          5,
+          6
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          8,
+          3
+        ],
+        [
+          1,
+          6,
+          5
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            5,
+            6
+          ],
+          "mean_turns": 67.6
+        },
+        {
+          "action": [
+            1,
+            14,
+            19
+          ],
+          "mean_turns": 57.1
+        },
+        {
+          "action": [
+            1,
+            3,
+            8
+          ],
+          "mean_turns": 46.1
+        },
+        {
+          "action": [
+            1,
+            19,
+            14
+          ],
+          "mean_turns": 41.4
+        },
+        {
+          "action": [
+            1,
+            8,
+            3
+          ],
+          "mean_turns": 35.7
+        },
+        {
+          "action": [
+            1,
+            6,
+            5
+          ],
+          "mean_turns": 28.9
+        }
+      ]
+    },
+    {
+      "id": "crisis_survival_10",
+      "category": "crisis_survival",
+      "seed": 31019,
+      "turn": 33,
+      "grid": [
+        2,
+        2,
+        3,
+        0,
+        4,
+        3,
+        0,
+        5,
+        1,
+        4,
+        6,
+        0,
+        7,
+        7,
+        6,
+        0,
+        5,
+        5,
+        2,
+        4,
+        0,
+        6,
+        0,
+        0,
+        1
+      ],
+      "tags": [
+        160,
+        170,
+        171,
+        0,
+        121,
+        165,
+        0,
+        146,
+        172,
+        173,
+        166,
+        0,
+        164,
+        124,
+        136,
+        0,
+        154,
+        169,
+        168,
+        135,
+        0,
+        156,
+        0,
+        0,
+        162
+      ],
+      "next_tag": 174,
+      "empty_count": 7,
+      "stars": 2,
+      "is_double": 1,
+      "num1": 1,
+      "num2": 5,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        20,
+        15
+      ],
+      "best_turns": 72.3,
+      "max_regret_turns": 46.9,
+      "t_stat": 3.78,
+      "good_actions": [
+        [
+          1,
+          20,
+          15
+        ],
+        [
+          1,
+          23,
+          22
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          15,
+          20
+        ],
+        [
+          1,
+          22,
+          23
+        ],
+        [
+          1,
+          11,
+          6
+        ],
+        [
+          1,
+          6,
+          11
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            20,
+            15
+          ],
+          "mean_turns": 72.3
+        },
+        {
+          "action": [
+            1,
+            23,
+            22
+          ],
+          "mean_turns": 67.8
+        },
+        {
+          "action": [
+            1,
+            15,
+            20
+          ],
+          "mean_turns": 39.9
+        },
+        {
+          "action": [
+            1,
+            22,
+            23
+          ],
+          "mean_turns": 36.8
+        },
+        {
+          "action": [
+            1,
+            11,
+            6
+          ],
+          "mean_turns": 25.8
+        },
+        {
+          "action": [
+            1,
+            6,
+            11
+          ],
+          "mean_turns": 25.4
+        }
+      ]
+    },
+    {
+      "id": "crisis_survival_11",
+      "category": "crisis_survival",
+      "seed": 31019,
+      "turn": 36,
+      "grid": [
+        1,
+        0,
+        3,
+        0,
+        4,
+        4,
+        4,
+        5,
+        1,
+        4,
+        6,
+        0,
+        7,
+        7,
+        6,
+        0,
+        0,
+        0,
+        2,
+        4,
+        0,
+        6,
+        6,
+        1,
+        1
+      ],
+      "tags": [
+        181,
+        0,
+        171,
+        0,
+        121,
+        182,
+        180,
+        146,
+        172,
+        173,
+        166,
+        0,
+        164,
+        124,
+        136,
+        0,
+        0,
+        0,
+        168,
+        135,
+        0,
+        156,
+        176,
+        175,
+        162
+      ],
+      "next_tag": 183,
+      "empty_count": 7,
+      "stars": 2,
+      "is_double": 1,
+      "num1": 5,
+      "num2": 6,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        16,
+        17
+      ],
+      "best_turns": 74.5,
+      "max_regret_turns": 54.3,
+      "t_stat": 4.31,
+      "good_actions": [
+        [
+          1,
+          16,
+          17
+        ],
+        [
+          1,
+          17,
+          16
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          15,
+          20
+        ],
+        [
+          1,
+          15,
+          16
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            16,
+            17
+          ],
+          "mean_turns": 74.5
+        },
+        {
+          "action": [
+            1,
+            17,
+            16
+          ],
+          "mean_turns": 71.4
+        },
+        {
+          "action": [
+            1,
+            16,
+            15
+          ],
+          "mean_turns": 62.8
+        },
+        {
+          "action": [
+            1,
+            20,
+            15
+          ],
+          "mean_turns": 55.8
+        },
+        {
+          "action": [
+            1,
+            15,
+            20
+          ],
+          "mean_turns": 26.2
+        },
+        {
+          "action": [
+            1,
+            15,
+            16
+          ],
+          "mean_turns": 20.2
+        }
+      ]
+    },
+    {
+      "id": "crisis_survival_12",
+      "category": "crisis_survival",
+      "seed": 31019,
+      "turn": 44,
+      "grid": [
+        1,
+        0,
+        3,
+        0,
+        4,
+        7,
+        0,
+        0,
+        1,
+        4,
+        5,
+        0,
+        4,
+        1,
+        6,
+        3,
+        3,
+        0,
+        4,
+        4,
+        0,
+        0,
+        2,
+        2,
+        1
+      ],
+      "tags": [
+        181,
+        0,
+        171,
+        0,
+        121,
+        196,
+        0,
+        0,
+        172,
+        173,
+        197,
+        0,
+        191,
+        192,
+        136,
+        198,
+        187,
+        0,
+        189,
+        135,
+        0,
+        0,
+        199,
+        190,
+        162
+      ],
+      "next_tag": 200,
+      "empty_count": 8,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 3,
+      "num2": 4,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        1,
+        6
+      ],
+      "best_turns": 88.6,
+      "max_regret_turns": 39.0,
+      "t_stat": 2.84,
+      "good_actions": [
+        [
+          1,
+          1,
+          6
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          6,
+          7
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            1,
+            6
+          ],
+          "mean_turns": 88.6
+        },
+        {
+          "action": [
+            1,
+            11,
+            6
+          ],
+          "mean_turns": 77.8
+        },
+        {
+          "action": [
+            1,
+            7,
+            6
+          ],
+          "mean_turns": 67.1
+        },
+        {
+          "action": [
+            1,
+            20,
+            21
+          ],
+          "mean_turns": 58.6
+        },
+        {
+          "action": [
+            1,
+            21,
+            20
+          ],
+          "mean_turns": 58.6
+        },
+        {
+          "action": [
+            1,
+            6,
+            7
+          ],
+          "mean_turns": 49.6
+        }
+      ]
+    },
+    {
+      "id": "crisis_survival_13",
+      "category": "crisis_survival",
+      "seed": 31020,
+      "turn": 82,
+      "grid": [
+        3,
+        2,
+        0,
+        0,
+        4,
+        0,
+        6,
+        1,
+        0,
+        2,
+        0,
+        0,
+        7,
+        1,
+        3,
+        6,
+        0,
+        5,
+        1,
+        0,
+        2,
+        4,
+        5,
+        4,
+        4
+      ],
+      "tags": [
+        283,
+        284,
+        0,
+        0,
+        195,
+        0,
+        268,
+        260,
+        0,
+        276,
+        0,
+        0,
+        262,
+        229,
+        277,
+        280,
+        0,
+        281,
+        245,
+        0,
+        279,
+        266,
+        273,
+        275,
+        282
+      ],
+      "next_tag": 285,
+      "empty_count": 8,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 3,
+      "num2": 1,
+      "rerolls_left": 2,
+      "best_action": [
+        1,
+        3,
+        8
+      ],
+      "best_turns": 71.2,
+      "max_regret_turns": 45.2,
+      "t_stat": 2.49,
+      "good_actions": [
+        [
+          1,
+          3,
+          8
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          10,
+          11
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            3,
+            8
+          ],
+          "mean_turns": 71.2
+        },
+        {
+          "action": [
+            1,
+            5,
+            10
+          ],
+          "mean_turns": 52.2
+        },
+        {
+          "action": [
+            1,
+            10,
+            5
+          ],
+          "mean_turns": 48.0
+        },
+        {
+          "action": [
+            1,
+            3,
+            2
+          ],
+          "mean_turns": 41.6
+        },
+        {
+          "action": [
+            1,
+            10,
+            11
+          ],
+          "mean_turns": 37.9
+        },
+        {
+          "action": [
+            1,
+            2,
+            3
+          ],
+          "mean_turns": 26.0
+        }
+      ]
+    },
+    {
+      "id": "crisis_survival_14",
+      "category": "crisis_survival",
+      "seed": 31020,
+      "turn": 85,
+      "grid": [
+        3,
+        2,
+        0,
+        3,
+        4,
+        1,
+        6,
+        0,
+        2,
+        2,
+        0,
+        0,
+        7,
+        0,
+        3,
+        6,
+        6,
+        5,
+        0,
+        0,
+        2,
+        4,
+        5,
+        4,
+        4
+      ],
+      "tags": [
+        283,
+        284,
+        0,
+        285,
+        195,
+        289,
+        268,
+        0,
+        287,
+        276,
+        0,
+        0,
+        262,
+        0,
+        277,
+        280,
+        288,
+        281,
+        0,
+        0,
+        279,
+        266,
+        273,
+        275,
+        282
+      ],
+      "next_tag": 290,
+      "empty_count": 7,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 3,
+      "num2": 6,
+      "rerolls_left": 2,
+      "best_action": [
+        1,
+        10,
+        11
+      ],
+      "best_turns": 91.1,
+      "max_regret_turns": 43.8,
+      "t_stat": 3.07,
+      "good_actions": [
+        [
+          1,
+          10,
+          11
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          19,
+          18
+        ],
+        [
+          1,
+          13,
+          18
+        ],
+        [
+          1,
+          7,
+          2
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            10,
+            11
+          ],
+          "mean_turns": 91.1
+        },
+        {
+          "action": [
+            1,
+            11,
+            10
+          ],
+          "mean_turns": 65.1
+        },
+        {
+          "action": [
+            1,
+            2,
+            7
+          ],
+          "mean_turns": 63.4
+        },
+        {
+          "action": [
+            1,
+            19,
+            18
+          ],
+          "mean_turns": 57.8
+        },
+        {
+          "action": [
+            1,
+            13,
+            18
+          ],
+          "mean_turns": 49.8
+        },
+        {
+          "action": [
+            1,
+            7,
+            2
+          ],
+          "mean_turns": 47.4
+        }
+      ]
+    },
+    {
+      "id": "crisis_survival_15",
+      "category": "crisis_survival",
+      "seed": 31020,
+      "turn": 89,
+      "grid": [
+        3,
+        2,
+        5,
+        3,
+        4,
+        1,
+        1,
+        5,
+        0,
+        0,
+        3,
+        7,
+        7,
+        3,
+        3,
+        0,
+        0,
+        0,
+        6,
+        0,
+        2,
+        4,
+        0,
+        4,
+        4
+      ],
+      "tags": [
+        283,
+        284,
+        299,
+        285,
+        195,
+        289,
+        297,
+        298,
+        0,
+        0,
+        290,
+        292,
+        262,
+        296,
+        277,
+        0,
+        0,
+        0,
+        295,
+        0,
+        279,
+        266,
+        0,
+        275,
+        282
+      ],
+      "next_tag": 300,
+      "empty_count": 7,
+      "stars": 2,
+      "is_double": 1,
+      "num1": 5,
+      "num2": 3,
+      "rerolls_left": 2,
+      "best_action": [
+        1,
+        8,
+        9
+      ],
+      "best_turns": 121.1,
+      "max_regret_turns": 78.7,
+      "t_stat": 3.91,
+      "good_actions": [
+        [
+          1,
+          8,
+          9
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          15,
+          16
+        ],
+        [
+          1,
+          22,
+          17
+        ],
+        [
+          1,
+          16,
+          15
+        ],
+        [
+          1,
+          9,
+          8
+        ],
+        [
+          1,
+          17,
+          16
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            8,
+            9
+          ],
+          "mean_turns": 121.1
+        },
+        {
+          "action": [
+            1,
+            15,
+            16
+          ],
+          "mean_turns": 58.6
+        },
+        {
+          "action": [
+            1,
+            22,
+            17
+          ],
+          "mean_turns": 53.4
+        },
+        {
+          "action": [
+            1,
+            16,
+            15
+          ],
+          "mean_turns": 50.0
+        },
+        {
+          "action": [
+            1,
+            9,
+            8
+          ],
+          "mean_turns": 45.3
+        },
+        {
+          "action": [
+            1,
+            17,
+            16
+          ],
+          "mean_turns": 42.4
+        }
+      ]
+    },
+    {
+      "id": "crisis_survival_16",
+      "category": "crisis_survival",
+      "seed": 31021,
+      "turn": 80,
+      "grid": [
+        0,
+        4,
+        2,
+        0,
+        2,
+        0,
+        0,
+        6,
+        6,
+        5,
+        4,
+        7,
+        5,
+        2,
+        4,
+        4,
+        0,
+        3,
+        2,
+        4,
+        1,
+        0,
+        3,
+        0,
+        0
+      ],
+      "tags": [
+        0,
+        212,
+        266,
+        0,
+        259,
+        0,
+        0,
+        267,
+        276,
+        277,
+        278,
+        265,
+        274,
+        270,
+        249,
+        273,
+        0,
+        275,
+        269,
+        224,
+        272,
+        0,
+        258,
+        0,
+        0
+      ],
+      "next_tag": 279,
+      "empty_count": 8,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 5,
+      "num2": 3,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        21,
+        16
+      ],
+      "best_turns": 71.4,
+      "max_regret_turns": 37.3,
+      "t_stat": 2.85,
+      "good_actions": [
+        [
+          1,
+          21,
+          16
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          0,
+          5
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            21,
+            16
+          ],
+          "mean_turns": 71.4
+        },
+        {
+          "action": [
+            1,
+            16,
+            21
+          ],
+          "mean_turns": 63.0
+        },
+        {
+          "action": [
+            1,
+            24,
+            23
+          ],
+          "mean_turns": 54.2
+        },
+        {
+          "action": [
+            1,
+            23,
+            24
+          ],
+          "mean_turns": 47.8
+        },
+        {
+          "action": [
+            1,
+            5,
+            0
+          ],
+          "mean_turns": 42.8
+        },
+        {
+          "action": [
+            1,
+            0,
+            5
+          ],
+          "mean_turns": 34.1
+        }
+      ]
+    },
+    {
+      "id": "crisis_survival_17",
+      "category": "crisis_survival",
+      "seed": 31022,
+      "turn": 54,
+      "grid": [
+        2,
+        4,
+        2,
+        0,
+        1,
+        5,
+        4,
+        6,
+        6,
+        1,
+        0,
+        0,
+        0,
+        0,
+        6,
+        1,
+        3,
+        0,
+        0,
+        0,
+        1,
+        3,
+        1,
+        4,
+        4
+      ],
+      "tags": [
+        217,
+        218,
+        178,
+        0,
+        200,
+        185,
+        199,
+        211,
+        213,
+        210,
+        0,
+        0,
+        0,
+        0,
+        209,
+        159,
+        214,
+        0,
+        0,
+        0,
+        172,
+        215,
+        216,
+        207,
+        219
+      ],
+      "next_tag": 220,
+      "empty_count": 8,
+      "stars": 0,
+      "is_double": 0,
+      "num1": 4,
+      "num2": 0,
+      "rerolls_left": 3,
+      "best_action": [
+        0,
+        19,
+        -1
+      ],
+      "best_turns": 109.8,
+      "max_regret_turns": 25.6,
+      "t_stat": 3.27,
+      "good_actions": [
+        [
+          0,
+          19,
+          -1
+        ],
+        [
+          0,
+          12,
+          -1
+        ]
+      ],
+      "bad_actions": [
+        [
+          0,
+          13,
+          -1
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            0,
+            19,
+            -1
+          ],
+          "mean_turns": 109.8
+        },
+        {
+          "action": [
+            0,
+            12,
+            -1
+          ],
+          "mean_turns": 105.2
+        },
+        {
+          "action": [
+            0,
+            18,
+            -1
+          ],
+          "mean_turns": 100.5
+        },
+        {
+          "action": [
+            0,
+            11,
+            -1
+          ],
+          "mean_turns": 94.5
+        },
+        {
+          "action": [
+            0,
+            17,
+            -1
+          ],
+          "mean_turns": 88.2
+        },
+        {
+          "action": [
+            0,
+            13,
+            -1
+          ],
+          "mean_turns": 84.1
+        }
+      ]
+    },
+    {
+      "id": "crisis_survival_18",
+      "category": "crisis_survival",
+      "seed": 31022,
+      "turn": 84,
+      "grid": [
+        2,
+        2,
+        5,
+        7,
+        3,
+        0,
+        0,
+        0,
+        4,
+        0,
+        3,
+        3,
+        1,
+        1,
+        0,
+        4,
+        0,
+        0,
+        6,
+        6,
+        3,
+        3,
+        0,
+        1,
+        1
+      ],
+      "tags": [
+        217,
+        257,
+        284,
+        275,
+        250,
+        0,
+        0,
+        0,
+        274,
+        0,
+        280,
+        285,
+        286,
+        269,
+        0,
+        247,
+        0,
+        0,
+        283,
+        287,
+        262,
+        276,
+        0,
+        282,
+        288
+      ],
+      "next_tag": 289,
+      "empty_count": 8,
+      "stars": 1,
+      "is_double": 0,
+      "num1": 6,
+      "num2": 0,
+      "rerolls_left": 3,
+      "best_action": [
+        0,
+        22,
+        -1
+      ],
+      "best_turns": 77.8,
+      "max_regret_turns": 40.9,
+      "t_stat": 3.1,
+      "good_actions": [
+        [
+          0,
+          22,
+          -1
+        ]
+      ],
+      "bad_actions": [
+        [
+          0,
+          5,
+          -1
+        ],
+        [
+          0,
+          9,
+          -1
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            0,
+            22,
+            -1
+          ],
+          "mean_turns": 77.8
+        },
+        {
+          "action": [
+            0,
+            7,
+            -1
+          ],
+          "mean_turns": 69.6
+        },
+        {
+          "action": [
+            0,
+            17,
+            -1
+          ],
+          "mean_turns": 64.1
+        },
+        {
+          "action": [
+            0,
+            6,
+            -1
+          ],
+          "mean_turns": 44.5
+        },
+        {
+          "action": [
+            0,
+            5,
+            -1
+          ],
+          "mean_turns": 42.8
+        },
+        {
+          "action": [
+            0,
+            9,
+            -1
+          ],
+          "mean_turns": 36.8
+        }
+      ]
+    },
+    {
+      "id": "crisis_survival_19",
+      "category": "crisis_survival",
+      "seed": 31022,
+      "turn": 85,
+      "grid": [
+        2,
+        2,
+        5,
+        7,
+        3,
+        0,
+        0,
+        0,
+        4,
+        0,
+        3,
+        3,
+        1,
+        1,
+        0,
+        4,
+        0,
+        0,
+        6,
+        6,
+        3,
+        3,
+        6,
+        1,
+        1
+      ],
+      "tags": [
+        217,
+        257,
+        284,
+        275,
+        250,
+        0,
+        0,
+        0,
+        274,
+        0,
+        280,
+        285,
+        286,
+        269,
+        0,
+        247,
+        0,
+        0,
+        283,
+        287,
+        262,
+        276,
+        289,
+        282,
+        288
+      ],
+      "next_tag": 290,
+      "empty_count": 7,
+      "stars": 1,
+      "is_double": 1,
+      "num1": 3,
+      "num2": 6,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        16,
+        17
+      ],
+      "best_turns": 71.9,
+      "max_regret_turns": 30.0,
+      "t_stat": 2.57,
+      "good_actions": [
+        [
+          1,
+          16,
+          17
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          6,
+          5
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            16,
+            17
+          ],
+          "mean_turns": 71.9
+        },
+        {
+          "action": [
+            1,
+            5,
+            6
+          ],
+          "mean_turns": 62.4
+        },
+        {
+          "action": [
+            1,
+            14,
+            9
+          ],
+          "mean_turns": 61.5
+        },
+        {
+          "action": [
+            1,
+            9,
+            14
+          ],
+          "mean_turns": 59.2
+        },
+        {
+          "action": [
+            1,
+            6,
+            7
+          ],
+          "mean_turns": 58.8
+        },
+        {
+          "action": [
+            1,
+            6,
+            5
+          ],
+          "mean_turns": 41.9
+        }
+      ]
+    },
+    {
+      "id": "crisis_survival_20",
+      "category": "crisis_survival",
+      "seed": 31023,
+      "turn": 29,
+      "grid": [
+        1,
+        1,
+        4,
+        2,
+        0,
+        3,
+        6,
+        6,
+        0,
+        0,
+        3,
+        0,
+        7,
+        0,
+        2,
+        4,
+        6,
+        7,
+        0,
+        0,
+        4,
+        0,
+        1,
+        2,
+        5
+      ],
+      "tags": [
+        144,
+        152,
+        156,
+        138,
+        0,
+        145,
+        135,
+        158,
+        0,
+        0,
+        150,
+        0,
+        122,
+        0,
+        147,
+        159,
+        161,
+        143,
+        0,
+        0,
+        163,
+        0,
+        154,
+        129,
+        162
+      ],
+      "next_tag": 164,
+      "empty_count": 8,
+      "stars": 2,
+      "is_double": 0,
+      "num1": 1,
+      "num2": 0,
+      "rerolls_left": 3,
+      "best_action": [
+        0,
+        18,
+        -1
+      ],
+      "best_turns": 76.1,
+      "max_regret_turns": 42.2,
+      "t_stat": 2.72,
+      "good_actions": [
+        [
+          0,
+          18,
+          -1
+        ],
+        [
+          0,
+          9,
+          -1
+        ],
+        [
+          0,
+          21,
+          -1
+        ]
+      ],
+      "bad_actions": [
+        [
+          0,
+          19,
+          -1
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            0,
+            18,
+            -1
+          ],
+          "mean_turns": 76.1
+        },
+        {
+          "action": [
+            0,
+            9,
+            -1
+          ],
+          "mean_turns": 74.4
+        },
+        {
+          "action": [
+            0,
+            21,
+            -1
+          ],
+          "mean_turns": 71.9
+        },
+        {
+          "action": [
+            0,
+            8,
+            -1
+          ],
+          "mean_turns": 53.9
+        },
+        {
+          "action": [
+            0,
+            4,
+            -1
+          ],
+          "mean_turns": 51.4
+        },
+        {
+          "action": [
+            0,
+            19,
+            -1
+          ],
+          "mean_turns": 33.8
+        }
+      ]
+    },
+    {
+      "id": "conditional_reroll_01",
+      "category": "conditional_reroll",
+      "seed": 31006,
+      "turn": 90,
+      "grid": [
+        2,
+        6,
+        0,
+        3,
+        1,
+        2,
+        5,
+        0,
+        0,
+        1,
+        4,
+        5,
+        7,
+        7,
+        5,
+        4,
+        3,
+        3,
+        0,
+        2,
+        6,
+        4,
+        2,
+        0,
+        0
+      ],
+      "tags": [
+        238,
+        240,
+        0,
+        277,
+        253,
+        285,
+        286,
+        0,
+        0,
+        287,
+        280,
+        291,
+        272,
+        290,
+        289,
+        264,
+        292,
+        271,
+        0,
+        282,
+        261,
+        262,
+        245,
+        0,
+        0
+      ],
+      "next_tag": 293,
+      "empty_count": 6,
+      "stars": 2,
+      "is_double": 1,
+      "num1": 5,
+      "num2": 6,
+      "rerolls_left": 2,
+      "best_action": [
+        1,
+        7,
+        2
+      ],
+      "best_turns": 77.4,
+      "max_regret_turns": 54.9,
+      "t_stat": 5.28,
+      "good_actions": [
+        [
+          1,
+          7,
+          2
+        ]
+      ],
+      "bad_actions": [
+        [
+          2,
+          -1,
+          -1
+        ],
+        [
+          1,
+          23,
+          24
+        ],
+        [
+          1,
+          24,
+          23
+        ],
+        [
+          1,
+          7,
+          8
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            7,
+            2
+          ],
+          "mean_turns": 77.4
+        },
+        {
+          "action": [
+            2,
+            -1,
+            -1
+          ],
+          "mean_turns": 22.6
+        },
+        {
+          "action": [
+            1,
+            23,
+            24
+          ],
+          "mean_turns": 16.8
+        },
+        {
+          "action": [
+            1,
+            24,
+            23
+          ],
+          "mean_turns": 16.8
+        },
+        {
+          "action": [
+            1,
+            7,
+            8
+          ],
+          "mean_turns": 15.8
+        }
+      ]
+    },
+    {
+      "id": "conditional_reroll_02",
+      "category": "conditional_reroll",
+      "seed": 31010,
+      "turn": 45,
+      "grid": [
+        2,
+        1,
+        5,
+        2,
+        0,
+        1,
+        4,
+        5,
+        4,
+        2,
+        1,
+        6,
+        0,
+        6,
+        6,
+        3,
+        3,
+        7,
+        0,
+        5,
+        2,
+        2,
+        1,
+        4,
+        4
+      ],
+      "tags": [
+        193,
+        197,
+        183,
+        185,
+        0,
+        194,
+        170,
+        195,
+        196,
+        179,
+        186,
+        188,
+        0,
+        178,
+        180,
+        181,
+        198,
+        176,
+        0,
+        189,
+        182,
+        191,
+        192,
+        164,
+        190
+      ],
+      "next_tag": 199,
+      "empty_count": 3,
+      "stars": 1,
+      "is_double": 0,
+      "num1": 4,
+      "num2": 0,
+      "rerolls_left": 3,
+      "best_action": [
+        0,
+        18,
+        -1
+      ],
+      "best_turns": 51.8,
+      "max_regret_turns": 32.5,
+      "t_stat": 2.29,
+      "good_actions": [
+        [
+          0,
+          18,
+          -1
+        ]
+      ],
+      "bad_actions": [
+        [
+          2,
+          -1,
+          -1
+        ],
+        [
+          0,
+          4,
+          -1
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            0,
+            18,
+            -1
+          ],
+          "mean_turns": 51.8
+        },
+        {
+          "action": [
+            0,
+            12,
+            -1
+          ],
+          "mean_turns": 25.7
+        },
+        {
+          "action": [
+            2,
+            -1,
+            -1
+          ],
+          "mean_turns": 19.3
+        },
+        {
+          "action": [
+            0,
+            4,
+            -1
+          ],
+          "mean_turns": 14.5
+        }
+      ]
+    },
+    {
+      "id": "conditional_reroll_03",
+      "category": "conditional_reroll",
+      "seed": 31018,
+      "turn": 80,
+      "grid": [
+        5,
+        7,
+        6,
+        4,
+        5,
+        4,
+        4,
+        0,
+        4,
+        0,
+        3,
+        0,
+        7,
+        2,
+        4,
+        1,
+        3,
+        7,
+        6,
+        4,
+        1,
+        3,
+        1,
+        4,
+        5
+      ],
+      "tags": [
+        268,
+        270,
+        275,
+        273,
+        274,
+        265,
+        278,
+        0,
+        281,
+        0,
+        242,
+        0,
+        222,
+        280,
+        248,
+        206,
+        243,
+        246,
+        255,
+        271,
+        183,
+        261,
+        282,
+        283,
+        272
+      ],
+      "next_tag": 284,
+      "empty_count": 3,
+      "stars": 3,
+      "is_double": 0,
+      "num1": 4,
+      "num2": 0,
+      "rerolls_left": 3,
+      "best_action": [
+        0,
+        7,
+        -1
+      ],
+      "best_turns": 67.4,
+      "max_regret_turns": 32.5,
+      "t_stat": 2.23,
+      "good_actions": [
+        [
+          0,
+          7,
+          -1
+        ]
+      ],
+      "bad_actions": [
+        [
+          2,
+          -1,
+          -1
+        ],
+        [
+          0,
+          11,
+          -1
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            0,
+            7,
+            -1
+          ],
+          "mean_turns": 67.4
+        },
+        {
+          "action": [
+            0,
+            9,
+            -1
+          ],
+          "mean_turns": 48.2
+        },
+        {
+          "action": [
+            2,
+            -1,
+            -1
+          ],
+          "mean_turns": 34.9
+        },
+        {
+          "action": [
+            0,
+            11,
+            -1
+          ],
+          "mean_turns": 25.2
+        }
+      ]
+    },
+    {
+      "id": "conditional_reroll_04",
+      "category": "conditional_reroll",
+      "seed": 31021,
+      "turn": 91,
+      "grid": [
+        4,
+        4,
+        2,
+        3,
+        2,
+        6,
+        7,
+        4,
+        3,
+        5,
+        6,
+        7,
+        3,
+        0,
+        3,
+        1,
+        0,
+        7,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        5
+      ],
+      "tags": [
+        297,
+        212,
+        266,
+        292,
+        259,
+        298,
+        284,
+        300,
+        299,
+        277,
+        288,
+        265,
+        302,
+        0,
+        291,
+        289,
+        0,
+        296,
+        0,
+        290,
+        272,
+        0,
+        0,
+        0,
+        287
+      ],
+      "next_tag": 303,
+      "empty_count": 6,
+      "stars": 3,
+      "is_double": 0,
+      "num1": 5,
+      "num2": 0,
+      "rerolls_left": 3,
+      "best_action": [
+        0,
+        23,
+        -1
+      ],
+      "best_turns": 61.2,
+      "max_regret_turns": 27.7,
+      "t_stat": 2.74,
+      "good_actions": [
+        [
+          0,
+          23,
+          -1
+        ]
+      ],
+      "bad_actions": [
+        [
+          0,
+          22,
+          -1
+        ],
+        [
+          2,
+          -1,
+          -1
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            0,
+            23,
+            -1
+          ],
+          "mean_turns": 61.2
+        },
+        {
+          "action": [
+            0,
+            16,
+            -1
+          ],
+          "mean_turns": 40.7
+        },
+        {
+          "action": [
+            0,
+            18,
+            -1
+          ],
+          "mean_turns": 38.6
+        },
+        {
+          "action": [
+            0,
+            22,
+            -1
+          ],
+          "mean_turns": 34.5
+        },
+        {
+          "action": [
+            2,
+            -1,
+            -1
+          ],
+          "mean_turns": 33.5
+        }
+      ]
+    },
+    {
+      "id": "conditional_reroll_05",
+      "category": "conditional_reroll",
+      "seed": 31023,
+      "turn": 64,
+      "grid": [
+        2,
+        3,
+        3,
+        5,
+        5,
+        0,
+        6,
+        6,
+        0,
+        0,
+        1,
+        1,
+        3,
+        7,
+        1,
+        4,
+        0,
+        1,
+        1,
+        0,
+        7,
+        1,
+        3,
+        7,
+        1
+      ],
+      "tags": [
+        244,
+        245,
+        238,
+        234,
+        233,
+        0,
+        243,
+        239,
+        0,
+        0,
+        205,
+        242,
+        214,
+        211,
+        202,
+        240,
+        0,
+        224,
+        231,
+        0,
+        237,
+        236,
+        206,
+        222,
+        221
+      ],
+      "next_tag": 246,
+      "empty_count": 5,
+      "stars": 3,
+      "is_double": 1,
+      "num1": 4,
+      "num2": 6,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        9,
+        8
+      ],
+      "best_turns": 57.4,
+      "max_regret_turns": 34.1,
+      "t_stat": 2.95,
+      "good_actions": [
+        [
+          1,
+          9,
+          8
+        ]
+      ],
+      "bad_actions": [
+        [
+          2,
+          -1,
+          -1
+        ],
+        [
+          1,
+          8,
+          9
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            9,
+            8
+          ],
+          "mean_turns": 57.4
+        },
+        {
+          "action": [
+            2,
+            -1,
+            -1
+          ],
+          "mean_turns": 23.3
+        },
+        {
+          "action": [
+            1,
+            8,
+            9
+          ],
+          "mean_turns": 17.2
+        }
+      ]
+    },
+    {
+      "id": "conditional_reroll_06",
+      "category": "conditional_reroll",
+      "seed": 31023,
+      "turn": 68,
+      "grid": [
+        2,
+        2,
+        4,
+        5,
+        5,
+        0,
+        5,
+        4,
+        7,
+        4,
+        1,
+        1,
+        0,
+        7,
+        1,
+        4,
+        0,
+        1,
+        1,
+        6,
+        7,
+        1,
+        3,
+        7,
+        1
+      ],
+      "tags": [
+        244,
+        252,
+        253,
+        234,
+        233,
+        0,
+        249,
+        251,
+        248,
+        247,
+        205,
+        242,
+        0,
+        211,
+        202,
+        240,
+        0,
+        224,
+        231,
+        254,
+        237,
+        236,
+        206,
+        222,
+        221
+      ],
+      "next_tag": 255,
+      "empty_count": 3,
+      "stars": 4,
+      "is_double": 0,
+      "num1": 1,
+      "num2": 0,
+      "rerolls_left": 3,
+      "best_action": [
+        0,
+        5,
+        -1
+      ],
+      "best_turns": 50.4,
+      "max_regret_turns": 35.9,
+      "t_stat": 2.31,
+      "good_actions": [
+        [
+          0,
+          5,
+          -1
+        ],
+        [
+          0,
+          16,
+          -1
+        ]
+      ],
+      "bad_actions": [
+        [
+          0,
+          12,
+          -1
+        ],
+        [
+          2,
+          -1,
+          -1
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            0,
+            5,
+            -1
+          ],
+          "mean_turns": 50.4
+        },
+        {
+          "action": [
+            0,
+            16,
+            -1
+          ],
+          "mean_turns": 47.9
+        },
+        {
+          "action": [
+            0,
+            12,
+            -1
+          ],
+          "mean_turns": 24.8
+        },
+        {
+          "action": [
+            2,
+            -1,
+            -1
+          ],
+          "mean_turns": 14.6
+        }
+      ]
+    },
+    {
+      "id": "conditional_reroll_07",
+      "category": "conditional_reroll",
+      "seed": 31027,
+      "turn": 334,
+      "grid": [
+        1,
+        1,
+        4,
+        1,
+        2,
+        2,
+        0,
+        4,
+        6,
+        6,
+        4,
+        3,
+        7,
+        0,
+        5,
+        3,
+        1,
+        7,
+        6,
+        2,
+        2,
+        6,
+        4,
+        6,
+        2
+      ],
+      "tags": [
+        835,
+        830,
+        852,
+        853,
+        871,
+        836,
+        0,
+        839,
+        847,
+        856,
+        831,
+        833,
+        841,
+        0,
+        865,
+        854,
+        842,
+        819,
+        864,
+        866,
+        855,
+        844,
+        868,
+        869,
+        870
+      ],
+      "next_tag": 872,
+      "empty_count": 2,
+      "stars": 2,
+      "is_double": 0,
+      "num1": 6,
+      "num2": 0,
+      "rerolls_left": 1,
+      "best_action": [
+        0,
+        13,
+        -1
+      ],
+      "best_turns": 51.1,
+      "max_regret_turns": 32.9,
+      "t_stat": 3.08,
+      "good_actions": [
+        [
+          0,
+          13,
+          -1
+        ]
+      ],
+      "bad_actions": [
+        [
+          2,
+          -1,
+          -1
+        ],
+        [
+          0,
+          6,
+          -1
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            0,
+            13,
+            -1
+          ],
+          "mean_turns": 51.1
+        },
+        {
+          "action": [
+            2,
+            -1,
+            -1
+          ],
+          "mean_turns": 18.2
+        },
+        {
+          "action": [
+            0,
+            6,
+            -1
+          ],
+          "mean_turns": 18.1
+        }
+      ]
+    },
+    {
+      "id": "conditional_reroll_08",
+      "category": "conditional_reroll",
+      "seed": 31029,
+      "turn": 123,
+      "grid": [
+        1,
+        6,
+        3,
+        0,
+        0,
+        5,
+        7,
+        6,
+        3,
+        0,
+        4,
+        7,
+        6,
+        2,
+        0,
+        6,
+        0,
+        0,
+        5,
+        2,
+        4,
+        6,
+        2,
+        5,
+        1
+      ],
+      "tags": [
+        358,
+        359,
+        357,
+        0,
+        0,
+        348,
+        340,
+        364,
+        351,
+        0,
+        373,
+        332,
+        366,
+        367,
+        0,
+        346,
+        0,
+        0,
+        368,
+        327,
+        371,
+        372,
+        370,
+        350,
+        325
+      ],
+      "next_tag": 374,
+      "empty_count": 6,
+      "stars": 2,
+      "is_double": 1,
+      "num1": 2,
+      "num2": 6,
+      "rerolls_left": 2,
+      "best_action": [
+        1,
+        14,
+        9
+      ],
+      "best_turns": 76.4,
+      "max_regret_turns": 32.9,
+      "t_stat": 2.36,
+      "good_actions": [
+        [
+          1,
+          14,
+          9
+        ]
+      ],
+      "bad_actions": [
+        [
+          2,
+          -1,
+          -1
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            14,
+            9
+          ],
+          "mean_turns": 76.4
+        },
+        {
+          "action": [
+            1,
+            17,
+            16
+          ],
+          "mean_turns": 63.9
+        },
+        {
+          "action": [
+            1,
+            9,
+            14
+          ],
+          "mean_turns": 57.6
+        },
+        {
+          "action": [
+            1,
+            9,
+            4
+          ],
+          "mean_turns": 50.0
+        },
+        {
+          "action": [
+            2,
+            -1,
+            -1
+          ],
+          "mean_turns": 43.5
+        }
+      ]
+    },
+    {
+      "id": "conditional_reroll_09",
+      "category": "conditional_reroll",
+      "seed": 31030,
+      "turn": 79,
+      "grid": [
+        2,
+        5,
+        5,
+        1,
+        2,
+        2,
+        0,
+        6,
+        3,
+        0,
+        7,
+        7,
+        0,
+        0,
+        3,
+        1,
+        2,
+        6,
+        6,
+        3,
+        5,
+        5,
+        0,
+        1,
+        1
+      ],
+      "tags": [
+        278,
+        280,
+        282,
+        283,
+        228,
+        224,
+        0,
+        269,
+        277,
+        0,
+        178,
+        268,
+        0,
+        0,
+        262,
+        234,
+        267,
+        257,
+        254,
+        270,
+        272,
+        274,
+        0,
+        281,
+        271
+      ],
+      "next_tag": 284,
+      "empty_count": 5,
+      "stars": 2,
+      "is_double": 0,
+      "num1": 6,
+      "num2": 0,
+      "rerolls_left": 3,
+      "best_action": [
+        0,
+        12,
+        -1
+      ],
+      "best_turns": 99.1,
+      "max_regret_turns": 63.6,
+      "t_stat": 4.25,
+      "good_actions": [
+        [
+          0,
+          12,
+          -1
+        ]
+      ],
+      "bad_actions": [
+        [
+          0,
+          9,
+          -1
+        ],
+        [
+          0,
+          6,
+          -1
+        ],
+        [
+          0,
+          13,
+          -1
+        ],
+        [
+          2,
+          -1,
+          -1
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            0,
+            12,
+            -1
+          ],
+          "mean_turns": 99.1
+        },
+        {
+          "action": [
+            0,
+            9,
+            -1
+          ],
+          "mean_turns": 47.0
+        },
+        {
+          "action": [
+            0,
+            6,
+            -1
+          ],
+          "mean_turns": 41.2
+        },
+        {
+          "action": [
+            0,
+            13,
+            -1
+          ],
+          "mean_turns": 36.2
+        },
+        {
+          "action": [
+            2,
+            -1,
+            -1
+          ],
+          "mean_turns": 35.5
+        }
+      ]
+    },
+    {
+      "id": "conditional_reroll_10",
+      "category": "conditional_reroll",
+      "seed": 31034,
+      "turn": 84,
+      "grid": [
+        1,
+        6,
+        4,
+        3,
+        2,
+        4,
+        6,
+        4,
+        0,
+        2,
+        1,
+        7,
+        7,
+        4,
+        0,
+        0,
+        0,
+        0,
+        6,
+        4,
+        3,
+        3,
+        7,
+        5,
+        5
+      ],
+      "tags": [
+        287,
+        288,
+        281,
+        266,
+        267,
+        286,
+        283,
+        262,
+        0,
+        276,
+        285,
+        274,
+        248,
+        265,
+        0,
+        0,
+        0,
+        0,
+        294,
+        256,
+        268,
+        292,
+        293,
+        295,
+        289
+      ],
+      "next_tag": 296,
+      "empty_count": 5,
+      "stars": 3,
+      "is_double": 0,
+      "num1": 4,
+      "num2": 0,
+      "rerolls_left": 3,
+      "best_action": [
+        0,
+        14,
+        -1
+      ],
+      "best_turns": 92.1,
+      "max_regret_turns": 59.4,
+      "t_stat": 3.29,
+      "good_actions": [
+        [
+          0,
+          14,
+          -1
+        ]
+      ],
+      "bad_actions": [
+        [
+          0,
+          16,
+          -1
+        ],
+        [
+          2,
+          -1,
+          -1
+        ],
+        [
+          0,
+          15,
+          -1
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            0,
+            14,
+            -1
+          ],
+          "mean_turns": 92.1
+        },
+        {
+          "action": [
+            0,
+            8,
+            -1
+          ],
+          "mean_turns": 72.7
+        },
+        {
+          "action": [
+            0,
+            16,
+            -1
+          ],
+          "mean_turns": 37.0
+        },
+        {
+          "action": [
+            2,
+            -1,
+            -1
+          ],
+          "mean_turns": 32.7
+        },
+        {
+          "action": [
+            0,
+            15,
+            -1
+          ],
+          "mean_turns": 22.4
+        }
+      ]
+    },
+    {
+      "id": "conditional_reroll_11",
+      "category": "conditional_reroll",
+      "seed": 31034,
+      "turn": 87,
+      "grid": [
+        1,
+        6,
+        0,
+        3,
+        2,
+        4,
+        6,
+        0,
+        5,
+        2,
+        1,
+        7,
+        7,
+        3,
+        0,
+        1,
+        4,
+        0,
+        6,
+        4,
+        0,
+        0,
+        7,
+        5,
+        5
+      ],
+      "tags": [
+        287,
+        288,
+        0,
+        266,
+        267,
+        286,
+        283,
+        0,
+        297,
+        276,
+        285,
+        274,
+        248,
+        301,
+        0,
+        298,
+        300,
+        0,
+        294,
+        256,
+        0,
+        0,
+        293,
+        295,
+        289
+      ],
+      "next_tag": 302,
+      "empty_count": 6,
+      "stars": 3,
+      "is_double": 1,
+      "num1": 2,
+      "num2": 3,
+      "rerolls_left": 2,
+      "best_action": [
+        2,
+        -1,
+        -1
+      ],
+      "best_turns": 63.6,
+      "max_regret_turns": 38.0,
+      "t_stat": 2.6,
+      "good_actions": [
+        [
+          2,
+          -1,
+          -1
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          21,
+          20
+        ],
+        [
+          1,
+          20,
+          21
+        ],
+        [
+          1,
+          7,
+          2
+        ],
+        [
+          1,
+          2,
+          7
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            2,
+            -1,
+            -1
+          ],
+          "mean_turns": 63.6
+        },
+        {
+          "action": [
+            1,
+            21,
+            20
+          ],
+          "mean_turns": 25.6
+        },
+        {
+          "action": [
+            1,
+            20,
+            21
+          ],
+          "mean_turns": 23.5
+        },
+        {
+          "action": [
+            1,
+            7,
+            2
+          ],
+          "mean_turns": 16.6
+        },
+        {
+          "action": [
+            1,
+            2,
+            7
+          ],
+          "mean_turns": 11.2
+        }
+      ]
+    },
+    {
+      "id": "conditional_reroll_12",
+      "category": "conditional_reroll",
+      "seed": 31035,
+      "turn": 74,
+      "grid": [
+        1,
+        1,
+        5,
+        5,
+        2,
+        4,
+        4,
+        3,
+        3,
+        4,
+        0,
+        0,
+        7,
+        7,
+        1,
+        3,
+        4,
+        4,
+        0,
+        7,
+        4,
+        6,
+        6,
+        2,
+        5
+      ],
+      "tags": [
+        249,
+        260,
+        261,
+        244,
+        209,
+        236,
+        224,
+        259,
+        258,
+        245,
+        0,
+        0,
+        252,
+        196,
+        246,
+        216,
+        253,
+        255,
+        0,
+        231,
+        221,
+        223,
+        262,
+        263,
+        235
+      ],
+      "next_tag": 264,
+      "empty_count": 3,
+      "stars": 3,
+      "is_double": 1,
+      "num1": 5,
+      "num2": 4,
+      "rerolls_left": 2,
+      "best_action": [
+        1,
+        10,
+        11
+      ],
+      "best_turns": 46.8,
+      "max_regret_turns": 24.2,
+      "t_stat": 2.41,
+      "good_actions": [
+        [
+          1,
+          10,
+          11
+        ]
+      ],
+      "bad_actions": [
+        [
+          2,
+          -1,
+          -1
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            10,
+            11
+          ],
+          "mean_turns": 46.8
+        },
+        {
+          "action": [
+            1,
+            11,
+            10
+          ],
+          "mean_turns": 27.4
+        },
+        {
+          "action": [
+            2,
+            -1,
+            -1
+          ],
+          "mean_turns": 22.6
+        }
+      ]
+    },
+    {
+      "id": "conditional_reroll_13",
+      "category": "conditional_reroll",
+      "seed": 31040,
+      "turn": 113,
+      "grid": [
+        2,
+        4,
+        3,
+        2,
+        4,
+        2,
+        5,
+        7,
+        7,
+        2,
+        1,
+        1,
+        6,
+        1,
+        1,
+        3,
+        0,
+        0,
+        7,
+        7,
+        2,
+        2,
+        3,
+        2,
+        1
+      ],
+      "tags": [
+        313,
+        314,
+        345,
+        346,
+        306,
+        339,
+        349,
+        292,
+        344,
+        289,
+        318,
+        350,
+        348,
+        343,
+        300,
+        329,
+        0,
+        0,
+        337,
+        312,
+        330,
+        351,
+        333,
+        336,
+        322
+      ],
+      "next_tag": 352,
+      "empty_count": 2,
+      "stars": 4,
+      "is_double": 1,
+      "num1": 1,
+      "num2": 3,
+      "rerolls_left": 2,
+      "best_action": [
+        1,
+        16,
+        17
+      ],
+      "best_turns": 37.3,
+      "max_regret_turns": 33.0,
+      "t_stat": 3.04,
+      "good_actions": [
+        [
+          1,
+          16,
+          17
+        ]
+      ],
+      "bad_actions": [
+        [
+          2,
+          -1,
+          -1
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            16,
+            17
+          ],
+          "mean_turns": 37.3
+        },
+        {
+          "action": [
+            2,
+            -1,
+            -1
+          ],
+          "mean_turns": 4.3
+        }
+      ]
+    },
+    {
+      "id": "conditional_reroll_14",
+      "category": "conditional_reroll",
+      "seed": 31041,
+      "turn": 104,
+      "grid": [
+        4,
+        4,
+        6,
+        7,
+        3,
+        3,
+        5,
+        5,
+        7,
+        5,
+        2,
+        0,
+        7,
+        0,
+        6,
+        3,
+        6,
+        4,
+        4,
+        5,
+        1,
+        6,
+        3,
+        3,
+        4
+      ],
+      "tags": [
+        331,
+        330,
+        333,
+        287,
+        345,
+        337,
+        340,
+        334,
+        313,
+        346,
+        339,
+        0,
+        325,
+        0,
+        350,
+        347,
+        344,
+        317,
+        343,
+        351,
+        348,
+        335,
+        349,
+        352,
+        277
+      ],
+      "next_tag": 353,
+      "empty_count": 2,
+      "stars": 3,
+      "is_double": 0,
+      "num1": 6,
+      "num2": 0,
+      "rerolls_left": 3,
+      "best_action": [
+        0,
+        11,
+        -1
+      ],
+      "best_turns": 37.9,
+      "max_regret_turns": 27.2,
+      "t_stat": 2.43,
+      "good_actions": [
+        [
+          0,
+          11,
+          -1
+        ]
+      ],
+      "bad_actions": [
+        [
+          2,
+          -1,
+          -1
+        ],
+        [
+          0,
+          13,
+          -1
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            0,
+            11,
+            -1
+          ],
+          "mean_turns": 37.9
+        },
+        {
+          "action": [
+            2,
+            -1,
+            -1
+          ],
+          "mean_turns": 10.6
+        },
+        {
+          "action": [
+            0,
+            13,
+            -1
+          ],
+          "mean_turns": 10.5
+        }
+      ]
+    },
+    {
+      "id": "conditional_reroll_15",
+      "category": "conditional_reroll",
+      "seed": 31042,
+      "turn": 52,
+      "grid": [
+        2,
+        3,
+        6,
+        0,
+        0,
+        2,
+        5,
+        0,
+        2,
+        2,
+        0,
+        5,
+        7,
+        5,
+        3,
+        2,
+        1,
+        7,
+        5,
+        6,
+        1,
+        0,
+        4,
+        0,
+        3
+      ],
+      "tags": [
+        160,
+        214,
+        211,
+        0,
+        0,
+        202,
+        216,
+        0,
+        196,
+        173,
+        0,
+        217,
+        186,
+        197,
+        193,
+        209,
+        218,
+        205,
+        199,
+        195,
+        210,
+        0,
+        204,
+        0,
+        159
+      ],
+      "next_tag": 219,
+      "empty_count": 6,
+      "stars": 2,
+      "is_double": 0,
+      "num1": 2,
+      "num2": 0,
+      "rerolls_left": 1,
+      "best_action": [
+        0,
+        4,
+        -1
+      ],
+      "best_turns": 101.8,
+      "max_regret_turns": 58.7,
+      "t_stat": 3.39,
+      "good_actions": [
+        [
+          0,
+          4,
+          -1
+        ]
+      ],
+      "bad_actions": [
+        [
+          0,
+          7,
+          -1
+        ],
+        [
+          0,
+          3,
+          -1
+        ],
+        [
+          0,
+          10,
+          -1
+        ],
+        [
+          2,
+          -1,
+          -1
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            0,
+            4,
+            -1
+          ],
+          "mean_turns": 101.8
+        },
+        {
+          "action": [
+            0,
+            7,
+            -1
+          ],
+          "mean_turns": 66.4
+        },
+        {
+          "action": [
+            0,
+            3,
+            -1
+          ],
+          "mean_turns": 62.2
+        },
+        {
+          "action": [
+            0,
+            10,
+            -1
+          ],
+          "mean_turns": 60.9
+        },
+        {
+          "action": [
+            2,
+            -1,
+            -1
+          ],
+          "mean_turns": 43.1
+        }
+      ]
+    },
+    {
+      "id": "conditional_reroll_16",
+      "category": "conditional_reroll",
+      "seed": 31043,
+      "turn": 145,
+      "grid": [
+        0,
+        4,
+        0,
+        6,
+        1,
+        3,
+        4,
+        7,
+        4,
+        1,
+        3,
+        0,
+        5,
+        5,
+        0,
+        1,
+        6,
+        4,
+        0,
+        4,
+        7,
+        6,
+        2,
+        2,
+        0
+      ],
+      "tags": [
+        0,
+        371,
+        0,
+        433,
+        434,
+        436,
+        416,
+        410,
+        432,
+        439,
+        437,
+        0,
+        411,
+        431,
+        0,
+        438,
+        414,
+        413,
+        0,
+        424,
+        338,
+        418,
+        419,
+        426,
+        0
+      ],
+      "next_tag": 440,
+      "empty_count": 6,
+      "stars": 2,
+      "is_double": 0,
+      "num1": 2,
+      "num2": 0,
+      "rerolls_left": 3,
+      "best_action": [
+        0,
+        0,
+        -1
+      ],
+      "best_turns": 62.1,
+      "max_regret_turns": 31.9,
+      "t_stat": 2.26,
+      "good_actions": [
+        [
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          24,
+          -1
+        ],
+        [
+          0,
+          2,
+          -1
+        ]
+      ],
+      "bad_actions": [
+        [
+          2,
+          -1,
+          -1
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            0,
+            0,
+            -1
+          ],
+          "mean_turns": 62.1
+        },
+        {
+          "action": [
+            0,
+            24,
+            -1
+          ],
+          "mean_turns": 62.0
+        },
+        {
+          "action": [
+            0,
+            2,
+            -1
+          ],
+          "mean_turns": 59.6
+        },
+        {
+          "action": [
+            0,
+            14,
+            -1
+          ],
+          "mean_turns": 48.8
+        },
+        {
+          "action": [
+            2,
+            -1,
+            -1
+          ],
+          "mean_turns": 30.2
+        }
+      ]
+    },
+    {
+      "id": "conditional_reroll_17",
+      "category": "conditional_reroll",
+      "seed": 31043,
+      "turn": 149,
+      "grid": [
+        5,
+        4,
+        0,
+        6,
+        1,
+        3,
+        4,
+        7,
+        4,
+        1,
+        3,
+        0,
+        5,
+        5,
+        0,
+        1,
+        0,
+        4,
+        0,
+        4,
+        7,
+        0,
+        7,
+        2,
+        3
+      ],
+      "tags": [
+        443,
+        371,
+        0,
+        433,
+        434,
+        436,
+        416,
+        410,
+        432,
+        439,
+        437,
+        0,
+        411,
+        431,
+        0,
+        438,
+        0,
+        413,
+        0,
+        424,
+        338,
+        0,
+        445,
+        442,
+        441
+      ],
+      "next_tag": 446,
+      "empty_count": 6,
+      "stars": 3,
+      "is_double": 1,
+      "num1": 4,
+      "num2": 3,
+      "rerolls_left": 3,
+      "best_action": [
+        1,
+        16,
+        11
+      ],
+      "best_turns": 72.9,
+      "max_regret_turns": 30.4,
+      "t_stat": 2.79,
+      "good_actions": [
+        [
+          1,
+          16,
+          11
+        ]
+      ],
+      "bad_actions": [
+        [
+          2,
+          -1,
+          -1
+        ],
+        [
+          1,
+          16,
+          21
+        ],
+        [
+          1,
+          21,
+          16
+        ],
+        [
+          1,
+          11,
+          16
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            1,
+            16,
+            11
+          ],
+          "mean_turns": 72.9
+        },
+        {
+          "action": [
+            2,
+            -1,
+            -1
+          ],
+          "mean_turns": 42.6
+        },
+        {
+          "action": [
+            1,
+            16,
+            21
+          ],
+          "mean_turns": 40.4
+        },
+        {
+          "action": [
+            1,
+            21,
+            16
+          ],
+          "mean_turns": 24.9
+        },
+        {
+          "action": [
+            1,
+            11,
+            16
+          ],
+          "mean_turns": 20.9
+        }
+      ]
+    },
+    {
+      "id": "conditional_reroll_18",
+      "category": "conditional_reroll",
+      "seed": 31043,
+      "turn": 158,
+      "grid": [
+        5,
+        5,
+        3,
+        6,
+        0,
+        2,
+        2,
+        7,
+        4,
+        0,
+        6,
+        6,
+        0,
+        4,
+        6,
+        1,
+        0,
+        1,
+        0,
+        4,
+        7,
+        2,
+        7,
+        0,
+        3
+      ],
+      "tags": [
+        443,
+        463,
+        464,
+        433,
+        0,
+        458,
+        465,
+        410,
+        432,
+        0,
+        459,
+        450,
+        0,
+        462,
+        461,
+        438,
+        0,
+        455,
+        0,
+        424,
+        338,
+        466,
+        445,
+        0,
+        441
+      ],
+      "next_tag": 467,
+      "empty_count": 6,
+      "stars": 3,
+      "is_double": 1,
+      "num1": 2,
+      "num2": 6,
+      "rerolls_left": 3,
+      "best_action": [
+        2,
+        -1,
+        -1
+      ],
+      "best_turns": 53.8,
+      "max_regret_turns": 41.1,
+      "t_stat": 3.23,
+      "good_actions": [
+        [
+          2,
+          -1,
+          -1
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          9,
+          4
+        ],
+        [
+          1,
+          4,
+          9
+        ],
+        [
+          1,
+          23,
+          18
+        ],
+        [
+          1,
+          18,
+          23
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            2,
+            -1,
+            -1
+          ],
+          "mean_turns": 53.8
+        },
+        {
+          "action": [
+            1,
+            9,
+            4
+          ],
+          "mean_turns": 12.6
+        },
+        {
+          "action": [
+            1,
+            4,
+            9
+          ],
+          "mean_turns": 11.4
+        },
+        {
+          "action": [
+            1,
+            23,
+            18
+          ],
+          "mean_turns": 8.9
+        },
+        {
+          "action": [
+            1,
+            18,
+            23
+          ],
+          "mean_turns": 7.1
+        }
+      ]
+    },
+    {
+      "id": "conditional_reroll_19",
+      "category": "conditional_reroll",
+      "seed": 31044,
+      "turn": 48,
+      "grid": [
+        2,
+        0,
+        0,
+        6,
+        3,
+        3,
+        3,
+        0,
+        6,
+        3,
+        5,
+        5,
+        7,
+        7,
+        1,
+        4,
+        0,
+        5,
+        0,
+        0,
+        1,
+        4,
+        4,
+        5,
+        3
+      ],
+      "tags": [
+        206,
+        0,
+        0,
+        210,
+        209,
+        207,
+        172,
+        0,
+        202,
+        196,
+        170,
+        182,
+        166,
+        199,
+        198,
+        178,
+        0,
+        183,
+        0,
+        0,
+        186,
+        188,
+        211,
+        212,
+        192
+      ],
+      "next_tag": 213,
+      "empty_count": 6,
+      "stars": 2,
+      "is_double": 0,
+      "num1": 5,
+      "num2": 0,
+      "rerolls_left": 3,
+      "best_action": [
+        0,
+        16,
+        -1
+      ],
+      "best_turns": 114.6,
+      "max_regret_turns": 47.2,
+      "t_stat": 3.32,
+      "good_actions": [
+        [
+          0,
+          16,
+          -1
+        ]
+      ],
+      "bad_actions": [
+        [
+          2,
+          -1,
+          -1
+        ],
+        [
+          0,
+          1,
+          -1
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            0,
+            16,
+            -1
+          ],
+          "mean_turns": 114.6
+        },
+        {
+          "action": [
+            0,
+            18,
+            -1
+          ],
+          "mean_turns": 101.1
+        },
+        {
+          "action": [
+            0,
+            19,
+            -1
+          ],
+          "mean_turns": 86.7
+        },
+        {
+          "action": [
+            2,
+            -1,
+            -1
+          ],
+          "mean_turns": 67.3
+        },
+        {
+          "action": [
+            0,
+            1,
+            -1
+          ],
+          "mean_turns": 46.3
+        }
+      ]
+    },
+    {
+      "id": "conditional_reroll_20",
+      "category": "conditional_reroll",
+      "seed": 31044,
+      "turn": 113,
+      "grid": [
+        4,
+        1,
+        7,
+        5,
+        1,
+        0,
+        5,
+        7,
+        5,
+        2,
+        7,
+        5,
+        6,
+        0,
+        0,
+        6,
+        0,
+        7,
+        4,
+        4,
+        0,
+        5,
+        7,
+        2,
+        5
+      ],
+      "tags": [
+        340,
+        342,
+        344,
+        345,
+        324,
+        0,
+        315,
+        279,
+        347,
+        334,
+        300,
+        336,
+        310,
+        0,
+        0,
+        356,
+        0,
+        273,
+        359,
+        349,
+        0,
+        353,
+        242,
+        357,
+        322
+      ],
+      "next_tag": 360,
+      "empty_count": 5,
+      "stars": 5,
+      "is_double": 1,
+      "num1": 1,
+      "num2": 6,
+      "rerolls_left": 3,
+      "best_action": [
+        2,
+        -1,
+        -1
+      ],
+      "best_turns": 76.8,
+      "max_regret_turns": 41.8,
+      "t_stat": 2.68,
+      "good_actions": [
+        [
+          2,
+          -1,
+          -1
+        ]
+      ],
+      "bad_actions": [
+        [
+          1,
+          14,
+          13
+        ],
+        [
+          1,
+          13,
+          14
+        ]
+      ],
+      "evaluated_actions": [
+        {
+          "action": [
+            2,
+            -1,
+            -1
+          ],
+          "mean_turns": 76.8
+        },
+        {
+          "action": [
+            1,
+            14,
+            13
+          ],
+          "mean_turns": 35.0
+        },
+        {
+          "action": [
+            1,
+            13,
+            14
+          ],
+          "mean_turns": 14.2
+        }
+      ]
+    }
+  ]
+}

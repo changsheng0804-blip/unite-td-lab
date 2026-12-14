@@ -1,0 +1,168 @@
+{
+  "finished_at": "2026-12-13 05:38:23",
+  "total_min": 14.24,
+  "e032a_vs_v41": {
+    "n_paired": 200,
+    "seed_range": [
+      31001,
+      31200
+    ],
+    "w": 91,
+    "l": 103,
+    "d": 6,
+    "win_rate_excl_draws": 46.9,
+    "mean_diff": 25.2,
+    "mean_diff_ci95": [
+      -411.8,
+      472.7
+    ],
+    "median_diff": -44.0,
+    "median_diff_ci95": [
+      -239.5,
+      26.5
+    ],
+    "paired_sd": 3204.3,
+    "summary_a": {
+      "n": 200,
+      "mean": 4019.9,
+      "sd": 3296.9,
+      "ci95": 456.9,
+      "p10": 878,
+      "p25": 1607,
+      "p50": 3300,
+      "max": 23389,
+      "lt600": 10,
+      "lt600_rate": 5.0,
+      "ge5k": 58,
+      "ge10k": 11,
+      "turns": 484.8,
+      "score_per_turn": 8.29,
+      "blasts": 18.51,
+      "avg_blast_cleared": 5.87,
+      "stranded_ge2": 173,
+      "stranded_ge3": 81,
+      "star2_to_blast_turns": 8.6
+    },
+    "summary_b": {
+      "n": 200,
+      "mean": 3994.7,
+      "sd": 2614.5,
+      "ci95": 362.3,
+      "p10": 939,
+      "p25": 1933,
+      "p50": 3557,
+      "max": 12756,
+      "lt600": 9,
+      "lt600_rate": 4.5,
+      "ge5k": 60,
+      "ge10k": 7,
+      "turns": 482.5,
+      "score_per_turn": 8.28,
+      "blasts": 18.46,
+      "avg_blast_cleared": 5.88,
+      "stranded_ge2": 172,
+      "stranded_ge3": 68,
+      "star2_to_blast_turns": 8.5
+    }
+  },
+  "e032b_vs_v41": {
+    "n_paired": 200,
+    "seed_range": [
+      31001,
+      31200
+    ],
+    "w": 71,
+    "l": 103,
+    "d": 26,
+    "win_rate_excl_draws": 40.8,
+    "mean_diff": -260.5,
+    "mean_diff_ci95": [
+      -713.7,
+      219.8
+    ],
+    "median_diff": -44.0,
+    "median_diff_ci95": [
+      -277.5,
+      0.0
+    ],
+    "paired_sd": 3342.5,
+    "summary_a": {
+      "n": 200,
+      "mean": 3734.2,
+      "sd": 3757.6,
+      "ci95": 520.8,
+      "p10": 699,
+      "p25": 1353,
+      "p50": 2802,
+      "max": 34146,
+      "lt600": 15,
+      "lt600_rate": 7.5,
+      "ge5k": 48,
+      "ge10k": 10,
+      "turns": 452.8,
+      "score_per_turn": 8.25,
+      "blasts": 17.11,
+      "avg_blast_cleared": 5.92,
+      "stranded_ge2": 182,
+      "stranded_ge3": 82,
+      "star2_to_blast_turns": 8.7
+    },
+    "summary_b": {
+      "n": 200,
+      "mean": 3994.7,
+      "sd": 2614.5,
+      "ci95": 362.3,
+      "p10": 939,
+      "p25": 1933,
+      "p50": 3557,
+      "max": 12756,
+      "lt600": 9,
+      "lt600_rate": 4.5,
+      "ge5k": 60,
+      "ge10k": 7,
+      "turns": 482.5,
+      "score_per_turn": 8.28,
+      "blasts": 18.46,
+      "avg_blast_cleared": 5.88,
+      "stranded_ge2": 172,
+      "stranded_ge3": 68,
+      "star2_to_blast_turns": 8.5
+    }
+  },
+  "e032a_trace": {
+    "n_games": 200,
+    "turns_per_game_by_rr": {
+      "3": 160.9,
+      "2": 122.8,
+      "1": 154.4,
+      "0": 46.6
+    },
+    "deaths_by_rr": {
+      "3": 0,
+      "2": 0,
+      "1": 0,
+      "0": 200
+    },
+    "rr_spent_total": 600,
+    "rr_spent_empty_ge6": 276,
+    "rr_spent_empty_ge6_pct": 46.0
+  },
+  "e032b_trace": {
+    "n_games": 200,
+    "turns_per_game_by_rr": {
+      "3": 259.3,
+      "2": 86.9,
+      "1": 67.1,
+      "0": 39.5
+    },
+    "deaths_by_rr": {
+      "3": 0,
+      "2": 0,
+      "1": 0,
+      "0": 200
+    },
+    "rr_spent_total": 600,
+    "rr_spent_empty_ge6": 65,
+    "rr_spent_empty_ge6_pct": 10.8
+  }
+}

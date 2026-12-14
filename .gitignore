@@ -19,3 +19,30 @@ learned_leaf_exp/v3_multistage/models/
 # the sealed final-report seed range stays local until the final report runs
 *.trace.jsonl
 learned_leaf_exp/v4_eval/sealed_seeds.json
+
+# V4 training intermediates & local binaries (champion weights live in v4_train/champion_weights/)
+learned_leaf_exp/v4_train/models/
+learned_leaf_exp/v4_train/datasets/
+learned_leaf_exp/v4_train/smoke/
+learned_leaf_exp/v4_train/logs/
+learned_leaf_exp/v4_train/td_train_v4
+learned_leaf_exp/v4_train/td_train_v4_1
+learned_leaf_exp/v4_train/td_train_v4_2
+learned_leaf_exp/v4_train/distill_harvest
+learned_leaf_exp/v4_train/distill_train
+learned_leaf_exp/v4_train/rot_scanner
+learned_leaf_exp/v4_train/mine_rot_starts
+learned_leaf_exp/v4_train/e030_*
+!learned_leaf_exp/v4_train/e030_*.c
+!learned_leaf_exp/v4_train/e030_*.json
+learned_leaf_exp/v4_train/e031_train_v5_nets
+learned_leaf_exp/v4_train/e033_mechanics_verify
+learned_leaf_exp/v4_train/e034_*
+!learned_leaf_exp/v4_train/e034_*.c
+!learned_leaf_exp/v4_train/e034_*.json
+learned_leaf_exp/v4_train/e034c_fast_struct_verify
+learned_leaf_exp/v4_train/e042_calibrate
+learned_leaf_exp/v4_train/e043_conv5x5_probe
+learned_leaf_exp/v4_train/e043_descent_sim
+learned_leaf_exp/v4_train/e046_voi_probe
+
