@@ -434,6 +434,7 @@
 
 <script>
 let S = null, selected = null, autoTimer = null, autoRunId = 0, animating = false;
+let handBestDelta = null;  // 当前手牌的最佳一步合并分（候选刷新时更新）
 let dispGrid = null, dispGhosts = {}, dispHL = {}, dispScore = null, dispShake = false;
 let dispDanger = new Set(), hoverPair = null;
 let lastPieceKey = null, lastScore = 0;
@@ -543,6 +544,7 @@ function render() {
   const pkey = piece ? `${st.turn}:${piece.kind}:${piece.num1}-${piece.num2}` : "over";
   const pieceNew = !isStage && pkey !== lastPieceKey;
   if (!isStage) lastPieceKey = pkey;
+  if (pieceNew) handBestDelta = null;
   if (!piece) { $("piece").innerHTML = ""; $("pieceHint").textContent = "游戏结束 — 点「开新局」再来"; }
   else {
     const tile = (n, idx = "") =>
@@ -556,7 +558,11 @@ function render() {
       : piece.kind === "single" ? "点空格放下" : "";
   }
   const mh = $("manualHint");
-  if (mh) mh.textContent = st.game_over ? "本局已结束" : (selected ? "再点相邻金框空格" : "点空格直接落子");
+  if (mh) {
+    mh.textContent = st.game_over ? "本局已结束" : (selected ? "再点相邻金框空格" : "点空格直接落子");
+    if (mode === "manual" && !st.game_over && !selected && handBestDelta === 0 && st.empty_count <= 8 && st.rerolls_left > 0)
+      mh.textContent += ` · 这手没有直接合并步，可考虑重抽（剩 ${st.rerolls_left} 次）`;
+  }
   const legal = legalCells(), compat = compatCells();
   const pvSrc = hoverPair;
   let html = "<tr><th></th>" + COLS.split("").map(c => `<th scope="col">${c}</th>`).join("") + "</tr>";
@@ -909,6 +915,8 @@ async function refreshCandidates() {
     const sig = S.state.turn + "|" + pcSig + "|" + S.state.grid.flat().join(",") + "|" + JSON.stringify(d.candidates.slice(0, 4).map(c => [c.action, c.delta, c.blasts, c.empty_after, !!c.v31_pick]));
     if (sig === lastCandSig) return;
     lastCandSig = sig;
+    handBestDelta = d.candidates.length ? Math.max(...d.candidates.map(c => c.delta || 0)) : null;
+    render(false);  // 让重抽提示立即反映到手动提示行
     const cd0 = $("candDetail");
     if (cd0) cd0.textContent = "";
     chips.innerHTML = "";
