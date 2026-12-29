@@ -59,10 +59,10 @@ V31_MODELS = [
 
 # V4.1 冠军集成（Hybrid31_ens4_gnorm，val Mode4 5055.1±521.5，见 e029_full_summary）
 V41_MODELS = [
-    "learned_leaf_exp/v4_train/models/phase3b/V41_Score_g990_l70_s2_swa.bin",
-    "learned_leaf_exp/v4_train/models/phase3b/V41_Score_g995_l70_s2_swa.bin",
-    "learned_leaf_exp/v4_train/models/phase3b/V41_Score_g992_l75_s2_swa.bin",
-    "learned_leaf_exp/v4_train/models/phase3b/V41_Surv_g992_l60_s2_swa.bin",
+    "learned_leaf_exp/v4_train/champion_weights/V41_Score_g990_l70_s2_swa.bin",
+    "learned_leaf_exp/v4_train/champion_weights/V41_Score_g995_l70_s2_swa.bin",
+    "learned_leaf_exp/v4_train/champion_weights/V41_Score_g992_l75_s2_swa.bin",
+    "learned_leaf_exp/v4_train/champion_weights/V41_Surv_g992_l60_s2_swa.bin",
 ]
 V41_SCALES = [1.25, 0.625, 1.0, 8.33]
 
@@ -252,13 +252,13 @@ class TDPolicy:
 
 
 POLICIES = {
-    "v41_m4": ("自对弈 AI · V4.1 冠军（深算版）", lambda seed: V41Policy(search_mode=4)),
-    "v31_m2": ("自对弈 AI · V3.1 流畅版（推荐）", lambda seed: V31Policy(search_mode=2)),
-    "v31_m4": ("自对弈 AI · V3.1 深算版（5000+分）", lambda seed: V31Policy(search_mode=4)),
-    "td": ("自对弈 AI · V2（旧版单模型）", lambda seed: TDPolicy()),
-    "continuity": ("手写规则（进化连星公式）", lambda seed: GenomePolicy(ROOT / "evolution/genomes/star_swarm_continuity.py")),
-    "greedy": ("贪心规则（只看眼前分）", lambda seed: GreedyScorePolicy()),
-    "random": ("纯随机（下限对照）", lambda seed: RandomPolicy(seed=1)),
+    "v41_m4": ("冠军 AI（练出来 · V4.1 深算版）", lambda seed: V41Policy(search_mode=4)),
+    "v31_m2": ("快手 AI（练出来 · V3.1 流畅版）", lambda seed: V31Policy(search_mode=2)),
+    "v31_m4": ("深算 AI（练出来 · V3.1 深算版）", lambda seed: V31Policy(search_mode=4)),
+    "td": ("旧版 AI（练出来 · V2 单模型）", lambda seed: TDPolicy()),
+    "continuity": ("照规则下（人写的规则）", lambda seed: GenomePolicy(ROOT / "evolution/genomes/star_swarm_continuity.py")),
+    "greedy": ("只看眼前（贪心规则）", lambda seed: GreedyScorePolicy()),
+    "random": ("乱下（纯随机）", lambda seed: RandomPolicy(seed=1)),
 }
 BATCH_OK = ["continuity", "greedy", "random"]
 
@@ -546,6 +546,7 @@ class Handler(BaseHTTPRequestHandler):
                 ns, d, b, c = apply_placement(st, i1, n1, i2, n2)
                 scored.append((_variant_score(ns, d, b, c, params), a.format(), d, b, ns))
             scored.sort(key=lambda t: t[0], reverse=True)
+            best_delta = max((d for _, _, d, _, _ in scored), default=0)
             dedup, seen = [], set()
             for v, fmt, d, b, ns in scored:
                 key = (tuple(ns.grid), d)
@@ -583,7 +584,7 @@ class Handler(BaseHTTPRequestHandler):
                         break
             if pick_fmt:  # V3.1 选择置顶（UI 只显示前 4 个，保证推荐在内）
                 cands.sort(key=lambda c: 0 if c["v31_pick"] else 1)
-            self._send({"ok": True, "candidates": cands, "v31_reroll": pick_reroll})
+            self._send({"ok": True, "candidates": cands, "v31_reroll": pick_reroll, "best_delta": best_delta})
         elif self.path == "/api/action":
             _do_action(parse_action(str(body["action"])))
             self._send(_public_state())

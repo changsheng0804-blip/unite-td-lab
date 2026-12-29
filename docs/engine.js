@@ -283,12 +283,12 @@
   function emptyOf(g) { let c = 0; for (const v of g) if (!v) c++; return c; }
 
   const POLICIES = {
-    v41: "自对弈 AI · V4.1 冠军（深算版）",
-    v31: "自对弈 AI · V3.1 流畅版（推荐）",
-    v31deep: "自对弈 AI · V3.1 深算版",
-    heuristic: "手工规则（局势健康打分）",
-    greedy: "贪心规则（只看眼前分）",
-    random: "纯随机（下限对照）",
+    v41: "冠军 AI（练出来 · V4.1 深算版）",
+    v31: "快手 AI（练出来 · V3.1 流畅版）",
+    v31deep: "深算 AI（练出来 · V3.1 深算版）",
+    heuristic: "照规则下（人写的规则）",
+    greedy: "只看眼前（贪心规则）",
+    random: "乱下（纯随机）",
   };
   // ---- V3.1 WASM 接入（优先走 Web Worker 不阻塞主线程；不可用时回退主线程）----
   const V31_FILES = [
@@ -631,21 +631,22 @@
       });
     }
     rows.sort((x, y) => y.score - x.score);
+    const bestDelta = rows.reduce((m, r) => Math.max(m, r.delta || 0), 0);
     const seen = new Set(), out = [];
     for (const r of rows) { if (!seen.has(r._key)) { seen.add(r._key); out.push(r); } if (out.length >= 6) break; }
-    return out.map(({ _key, ...rest }) => rest);
+    return { list: out.map(({ _key, ...rest }) => rest), bestDelta };
   }
 
   async function candidatesWithPick() {
-    if (!G || !G.piece) return { list: [], reroll: false };
+    if (!G || !G.piece) return { list: [], reroll: false, bestDelta: null };
     const snapTurn = G.turn, snapRerolls = G.turnRerolls, snapSeed = G.seed;
-    const list = candidates();
+    const { list, bestDelta } = candidates();
     let pick = null, reroll = false;
     try {
       const sel = await selectV31(2);
       // 若 Worker 推理期间盘面已变（玩家抢先落子或重抽），忽略过时推荐
       if (!G || G.turn !== snapTurn || G.turnRerolls !== snapRerolls || G.seed !== snapSeed) {
-        return { list: [], reroll: false };
+        return { list: [], reroll: false, bestDelta: null };
       }
       if (sel.kind === "reroll") reroll = true; else pick = fmtAction(sel);
     } catch (e) { /* WASM 不可用时无标记，界面回退到第一名 */ }
@@ -660,7 +661,7 @@
       }
     }
     if (found) list.sort((a, b) => (b.v31_pick ? 1 : 0) - (a.v31_pick ? 1 : 0));
-    return { list, reroll };
+    return { list, reroll, bestDelta };
   }
 
   window.localApi = async function (path, body) {
@@ -719,7 +720,7 @@
       const r = simOf(act);
       return { ok: true, action_ok: true, error_message: "", score_delta: r.scoreDelta, events: r.events, grid: grid2d(r.st.grid), outlook: null };
     }
-    if (path === "/api/candidates") { const r = await candidatesWithPick(); return { ok: true, candidates: r.list, v31_reroll: r.reroll }; }
+    if (path === "/api/candidates") { const r = await candidatesWithPick(); return { ok: true, candidates: r.list, v31_reroll: r.reroll, best_delta: r.bestDelta }; }
     if (path === "/api/deep-compare") return { ok: true, candidates: [] };
     return { ok: false, error: "not found: " + path };
   };
