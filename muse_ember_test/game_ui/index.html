@@ -76,32 +76,22 @@
   .demo-settings{display:flex;align-items:center;gap:12px;margin-top:10px}
   .demo-settings select{flex:1;min-width:0}
   .demo-settings .chk{margin-top:0;flex:none}
-  /* 下棋者选择器：按经验来源分组的卡片，老版本名只留作小字 */
-  .policy-picker{position:relative;flex:1;min-width:0}
-  .policy-picker-btn{width:100%;display:flex;align-items:center;gap:8px;text-align:left;min-height:34px}
-  .policy-picker-btn .pp-label{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .policy-picker-btn .pp-label b{font-weight:700}
-  .policy-picker-btn .pp-chev{flex:none;color:#6e6e73;font-size:11px;transition:transform .15s}
-  .policy-picker.open .policy-picker-btn .pp-chev{transform:rotate(180deg)}
-  .policy-menu{display:none;position:absolute;right:0;top:calc(100% + 6px);width:min(356px,92vw);z-index:40;padding:10px;border-radius:16px;background:rgba(255,255,255,.98);border:1px solid rgba(0,0,0,.12);box-shadow:0 14px 36px rgba(30,32,48,.20)}
-  .policy-intro{font-size:12px;color:#424245;line-height:1.5;background:rgba(0,113,227,.06);border:1px solid rgba(0,113,227,.18);border-radius:10px;padding:8px 10px;margin-bottom:6px}
-  .policy-intro b{color:#1d1d1f}
-  .policy-picker.open .policy-menu{display:block}
-  .policy-group{font-size:12px;font-weight:700;color:#6e6e73;margin:8px 2px 6px}
-  .policy-group:first-child{margin-top:0}
-  .policy-group small{font-weight:400;color:#86868b}
-  .policy-card{display:flex;width:100%;align-items:center;gap:10px;text-align:left;padding:8px 10px;margin-bottom:6px;border-radius:12px;background:rgba(255,255,255,.9);cursor:pointer}
-  .policy-card:last-child{margin-bottom:0}
-  .policy-card:hover{border-color:#0071e3}
-  .policy-card.sel{border-color:#0071e3;background:#e8f2fd;box-shadow:inset 0 0 0 1px #0071e3}
-  .policy-card .pc-main{flex:1;min-width:0}
-  .policy-card .pc-name{font-size:14px;font-weight:700;color:#1d1d1f}
-  .policy-card .pc-desc{font-size:12px;color:#6e6e73;line-height:1.35;margin-top:1px}
-  .policy-card .pc-band{font-size:11px;color:#8a5a00;line-height:1.35;margin-top:1px;font-variant-numeric:tabular-nums}
-  .policy-footnote{font-size:11px;color:#86868b;line-height:1.4;margin-top:8px;padding:0 2px}
-  .policy-card .pc-tech{flex:none;font-size:11px;color:#86868b;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .policy-card .pc-check{flex:none;width:18px;text-align:center;color:#0071e3;font-weight:800;visibility:hidden}
-  .policy-card.sel .pc-check{visibility:visible}
+  /* 下棋者选择：两层——先选知识存哪（代码规则 / 练出来的权重），再选具体选手 */
+  .demo-settings.policy-contrast{display:block;margin-top:10px}
+  .pc-head{display:flex;justify-content:space-between;align-items:center}
+  .pc-title{font-size:12px;font-weight:600;letter-spacing:.14em;color:#86868b}
+  .pc-head .chk{font-size:12px;color:#6e6e73}
+  .pol-seg{display:flex;gap:3px;background:#f2f2f5;border-radius:999px;padding:3px;margin-top:8px}
+  .pol-seg button{flex:1;border:0;background:transparent;box-shadow:none;border-radius:999px;padding:7px 10px;font-size:13px;font-weight:600;color:#6e6e73;cursor:pointer;white-space:nowrap}
+  .pol-seg button:hover{color:#1d1d1f}
+  .pol-seg button.sel{background:#1d1d1f;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+  .pol-opts{display:flex;align-items:center;gap:8px;margin-top:9px;min-height:30px;flex-wrap:wrap}
+  .pol-opt{display:inline-flex;align-items:baseline;gap:6px;border:1px solid rgba(0,0,0,.14);background:rgba(255,255,255,.9);border-radius:999px;padding:5px 12px;cursor:pointer}
+  .pol-opt:hover{border-color:#0071e3}
+  .pol-opt.sel{border-color:#0071e3;background:#e8f2fd;box-shadow:inset 0 0 0 1px #0071e3}
+  .pol-opt .po-name{font-size:13px;font-weight:700;color:#1d1d1f}
+  .pol-opt .po-meta{font-size:12px;color:#6e6e73;font-variant-numeric:tabular-nums}
+  .pol-note{font-size:12px;color:#86868b}
   .charthead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px}
   .charthead .secttl{margin:0;white-space:nowrap}
   .chart-actions{display:flex;align-items:center;gap:4px;flex:none}
@@ -416,17 +406,11 @@
     <h2><span class="ana-demo">回放分析</span><span class="ana-manual" style="display:none">落子决策</span></h2>
     <div class="sub ana-demo">拖动下方走势图或点事件跳转 · 解读在暂停时显示</div>
     <div class="sub ana-manual" style="display:none">点空格直接落子 · 候选仅供预览参考</div>
-    <div class="demo-settings demo-only">
-      <div class="policy-picker" id="policyPicker">
-        <button type="button" class="policy-picker-btn" id="policyBtn" aria-haspopup="true" aria-expanded="false" title="换一个下棋的：看人写的规则，还是它自己练出来的">
-          <span class="pp-label" id="policyBtnLabel">下棋的 AI：<b>加载中…</b></span><span class="pp-chev">▼</span>
-        </button>
-        <div class="policy-menu" id="policyMenu" role="radiogroup" aria-label="选择下棋的AI"></div>
-      </div>
+    <div class="demo-settings demo-only policy-contrast">
+      <div class="pc-head"><span class="pc-title">谁在下棋？</span><label class="chk"><input type="checkbox" id="pauseOnEvent"> 遇大事件暂停</label></div>
+      <div id="policyRows" role="radiogroup" aria-label="选择下棋的AI"></div>
       <select id="policy" aria-label="策略版本" style="display:none"></select>
-      <label class="chk"><input type="checkbox" id="pauseOnEvent"> 遇大事件暂停</label>
     </div>
-
     <div class="events">
       <div class="secttl">关键时刻（点任意一条跳到该回合）</div>
       <div id="eventList"><div class="hint">走几步后这里会列出合并/星爆事件。</div></div>
@@ -1204,35 +1188,58 @@ function drawChart() {
   ctx.fillText(`总分 ${curS} · 星爆 ${blastCnt} · 最高 +${maxD}`, 14*dpr, 12*dpr);
 }
 
-// 给普通人看的名字：按“经验从哪来”分组；技术版本号只作小字保留。key 兼容静态版与本地版两套命名。
+// 两层选择：先选知识存哪（代码写的规则 / 自己练出来的权重），再选具体选手。版本号和细节收进 title。
 const POLICY_CARDS = {
-  random:     { group: "代码写的规则", name: "乱下", desc: "随便放，碰运气", band: "●○○○○ · 大概几十分就结束", tech: "纯随机" },
-  greedy:     { group: "代码写的规则", gdesc: "人写好规则，它照着下", name: "只看眼前", desc: "只看眼前得分，不管以后", band: "●●○○○ · 大概一百来分，常被堵死", tech: "贪心规则" },
-  heuristic:  { group: "代码写的规则", name: "照规则下", desc: "把保空间、留空位写成公式打分。规则一多就互相打架", band: "●●●○○ · 大概两千分", tech: "手工规则" },
-  continuity: { group: "代码写的规则", name: "照规则下", desc: "把保空间、留空位写成公式打分。规则一多就互相打架", band: "●●●○○ · 大概两千分", tech: "进化规则" },
-  v31_m2:     { group: "练出来的经验", gdesc: "自己玩了上千万局攒下的账本", name: "快手 AI", desc: "练出来的直觉，反应快，推荐日常看它下", tech: "V3.1 流畅版" },
-  v31:        { group: "练出来的经验", gdesc: "自己玩了上千万局攒下的账本", name: "快手 AI", desc: "练出来的直觉，反应快，推荐日常看它下", tech: "V3.1 流畅版" },
-  v31_m4:     { group: "练出来的经验", name: "深算 AI", desc: "同一本账本，多往后想几步再下", tech: "V3.1 深算版" },
-  v31deep:    { group: "练出来的经验", name: "深算 AI", desc: "同一本账本，多往后想几步再下", tech: "V3.1 深算版" },
-  td:         { group: "练出来的经验", name: "旧版 AI", desc: "早期练出来的版本，只作留念对照", tech: "V2 单模型" },
-  v41_m4:     { group: "自己练出来的权重", gdesc: "不是人教的，是它自己练的", name: "冠军 AI", desc: "自己下了上千万局，攒出一本分数账；下棋时查账本，再多想几步", band: "●●●●● · 大概五千分", tech: "V4.1 深算版" },
-  v41:        { group: "自己练出来的权重", gdesc: "不是人教的，是它自己练的", name: "冠军 AI", desc: "自己下了上千万局，攒出一本分数账；下棋时查账本，再多想几步", band: "●●●●● · 大概五千分", tech: "V4.1 深算版" },
+  random:     { group: "code", name: "乱下", meta: "约几十分", desc: "随便放，碰运气" },
+  greedy:     { group: "code", name: "只看眼前", meta: "约一百来分", desc: "只看眼前得分，不管以后" },
+  heuristic:  { group: "code", name: "照规则下", meta: "约两千分", desc: "人把保空间、留空位写成公式打分。规则一多就互相打架" },
+  continuity: { group: "code", name: "照规则下", meta: "约两千分", desc: "人把保空间、留空位写成公式打分。规则一多就互相打架" },
+  v41_m4:     { group: "weights", name: "冠军 AI", meta: "自己练的账本 · 约五千分", desc: "机器学习权重：自己下上千万局练出来的分数账；下棋时查账本，再多想几步（V4.1 深算版）" },
+  v41:        { group: "weights", name: "冠军 AI", meta: "自己练的账本 · 约五千分", desc: "机器学习权重：自己下上千万局练出来的分数账；下棋时查账本，再多想几步（V4.1 深算版）" },
+  v31_m2:     { group: "weights", name: "快手 AI", meta: "约四千分出头", desc: "同一本账本，下得快（V3.1 流畅版）" },
+  v31:        { group: "weights", name: "快手 AI", meta: "约四千分出头", desc: "同一本账本，下得快（V3.1 流畅版）" },
+  v31_m4:     { group: "weights", name: "深算 AI", meta: "约五千分", desc: "同一本账本，多往后想几步（V3.1 深算版）" },
+  v31deep:    { group: "weights", name: "深算 AI", meta: "约五千分", desc: "同一本账本，多往后想几步（V3.1 深算版）" },
+  td:         { group: "weights", name: "旧版 AI", meta: "约三千分", desc: "早期练出来的版本（V2 单模型）" },
 };
-// 普通人向只留三级：乱下太弱不展示，快手/深算/旧版与冠军版差别太小，合并显示（引擎入口保留在 select 中，批量统计不受影响）
+const POLICY_GROUPS = [
+  { id: "code", label: "代码写的规则" },
+  { id: "weights", label: "自己练出来的权重" },
+];
+// 普通人向只留三张：乱下太弱不展示，快手/深算/旧版与冠军版差别太小，合并显示（引擎入口保留在 select 中，批量统计不受影响）
 const POLICY_HIDDEN = new Set(["random", "v31_m2", "v31", "v31_m4", "v31deep", "td"]);
+const POLICY_GROUP_DEFAULT = { code: ["heuristic", "continuity", "greedy"], weights: ["v41", "v41_m4"] };
+let policyGroup = "weights";
 function policyCardMeta(k, fallback) {
-  return POLICY_CARDS[k] || { group: "其他", name: fallback || k, desc: "", tech: k };
+  return POLICY_CARDS[k] || { group: "weights", name: fallback || k, meta: "", desc: "" };
 }
-function syncPolicyPicker() {
+function syncPolicySel() {
   const sel = $("policy");
   const k = sel.value;
-  const meta = policyCardMeta(k, sel.options[sel.selectedIndex]?.textContent);
-  const bl = $("policyBtnLabel");
-  if (bl) bl.innerHTML = `下棋的 AI：<b>${meta.name}</b> · ${meta.group}`;
-  document.querySelectorAll(".policy-card").forEach(el => {
+  const g = policyCardMeta(k).group;
+  if (POLICY_GROUPS.some(x => x.id === g)) policyGroup = g;
+  document.querySelectorAll(".pol-seg button").forEach(el => {
+    const on = el.dataset.group === policyGroup;
+    el.classList.toggle("sel", on);
+    el.setAttribute("aria-checked", on ? "true" : "false");
+  });
+  document.querySelectorAll(".pol-opt").forEach(el => {
     const on = el.dataset.value === k;
     el.classList.toggle("sel", on);
     el.setAttribute("aria-checked", on ? "true" : "false");
+  });
+}
+function renderPolicyOpts() {
+  const wrap = $("policyOpts");
+  if (!wrap) return;
+  const names = S.policies || {};
+  const keys = Object.keys(names).filter(k => !POLICY_HIDDEN.has(k) && policyCardMeta(k).group === policyGroup);
+  wrap.innerHTML = keys.map(k => {
+    const m = policyCardMeta(k, names[k]);
+    return `<button type="button" class="pol-opt" role="radio" aria-checked="false" data-value="${k}" title="${m.desc}"><span class="po-name">${m.name}</span><span class="po-meta">${m.meta}</span></button>`;
+  }).join("") + (policyGroup === "weights" ? `<span class="pol-note">同一批牌测的</span>` : "");
+  wrap.querySelectorAll(".pol-opt").forEach(el => {
+    el.onclick = () => { $("policy").value = el.dataset.value; syncPolicySel(); };
   });
 }
 function fillPolicies() {
@@ -1241,53 +1248,25 @@ function fillPolicies() {
   sel.innerHTML = Object.entries(names).map(([k,v]) => `<option value="${k}">${v}</option>`).join("");
   const bpEl = $("batchPolicy"); if (bpEl) bpEl.innerHTML = (S.batch_policies || []).map(k => `<option value="${k}">${names[k] || k}</option>`).join("");
   sel.value = names.v41_m4 ? "v41_m4" : (names.v41 ? "v41" : (names.v31_m2 ? "v31_m2" : (names.v31 ? "v31" : (Object.keys(names)[0] || ""))));
-  // 分组卡片：按知识存在哪（代码写的规则 → 权重存的经验），组内由弱到强
-  const menu = $("policyMenu");
-  if (menu) {
-    const groupOrder = ["代码写的规则", "自己练出来的权重", "其他"];
-    const keys = Object.keys(names).filter(k => !POLICY_HIDDEN.has(k));
-    keys.sort((a, b) => {
-      const ga = groupOrder.indexOf(policyCardMeta(a).group), gb = groupOrder.indexOf(policyCardMeta(b).group);
-      if (ga !== gb) return ga - gb;
-      return Object.keys(POLICY_CARDS).indexOf(a) - Object.keys(POLICY_CARDS).indexOf(b);
-    });
-    let html = `<div class="policy-intro">两种下法：一种是<b>人写好规则</b>让它照着下；另一种是<b>它自己下几百万局练出来</b>的。</div>`, lastGroup = null;
-    for (const k of keys) {
-      const m = policyCardMeta(k, names[k]);
-      if (m.group !== lastGroup) {
-        html += `<div class="policy-group">${m.group}${m.gdesc ? ` <small>· ${m.gdesc}</small>` : ""}</div>`;
-        lastGroup = m.group;
-      }
-      html += `<button type="button" class="policy-card" role="radio" aria-checked="false" data-value="${k}"><span class="pc-check">✓</span><span class="pc-main"><span class="pc-name">${m.name}</span><div class="pc-desc">${m.desc}</div>${m.band ? `<div class="pc-band">${m.band}</div>` : ""}</span><span class="pc-tech">${m.tech}</span></button>`;
-    }
-    html += `<div class="policy-footnote">分数是同一批牌的大概水平，冠军 AI 每步想得更久。</div>`;
-    menu.innerHTML = html;
-    menu.querySelectorAll(".policy-card").forEach(el => {
+  policyGroup = policyCardMeta(sel.value).group;
+  const rowsEl = $("policyRows");
+  if (rowsEl) {
+    rowsEl.innerHTML = `<div class="pol-seg" role="radiogroup" aria-label="知识存在哪">` +
+      POLICY_GROUPS.map(g => `<button type="button" data-group="${g.id}" aria-checked="false">${g.label}</button>`).join("") +
+      `</div><div class="pol-opts" id="policyOpts"></div>`;
+    rowsEl.querySelectorAll(".pol-seg button").forEach(el => {
       el.onclick = () => {
-        sel.value = el.dataset.value;
-        syncPolicyPicker();
-        $("policyPicker").classList.remove("open");
-        $("policyBtn").setAttribute("aria-expanded", "false");
+        policyGroup = el.dataset.group;
+        const pref = (POLICY_GROUP_DEFAULT[policyGroup] || []).find(k => names[k] && !POLICY_HIDDEN.has(k));
+        const first = Object.keys(names).find(k => !POLICY_HIDDEN.has(k) && policyCardMeta(k).group === policyGroup);
+        if (pref || first) sel.value = pref || first;
+        renderPolicyOpts();
+        syncPolicySel();
       };
     });
+    renderPolicyOpts();
   }
-  syncPolicyPicker();
-}
-{ // 选择器的开合（只绑一次；点选择器之外关闭）
-  const pk = $("policyPicker"), btn = $("policyBtn");
-  if (pk && btn) {
-    btn.onclick = ev => {
-      ev.stopPropagation();
-      const open = pk.classList.toggle("open");
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-    };
-    document.addEventListener("click", ev => {
-      if (pk.classList.contains("open") && !pk.contains(ev.target)) {
-        pk.classList.remove("open");
-        btn.setAttribute("aria-expanded", "false");
-      }
-    });
-  }
+  syncPolicySel();
 }
 
 function setMode(m) {
@@ -1548,7 +1527,7 @@ function buildEventList() {
     const gain = evs.reduce((a, e) => a + (e.score_delta || 0), 0);
     const type = evs.some(e => e.type === "explosion") ? "星爆" : "合并";
     return {turn: +t, gain, type};
-  }).filter(r => r.gain > 0 && snapshots[r.turn]).sort((a, b) => b.gain - a.gain).slice(0, 3).sort((a, b) => a.turn - b.turn);
+  }).filter(r => r.gain > 0 && snapshots[r.turn]).sort((a, b) => b.gain - a.gain).slice(0, 2).sort((a, b) => a.turn - b.turn);
   if (!recs.length) { box.innerHTML = `<div class="hint">走几步后这里会列出合并/星爆事件。</div>`; return; }
   box.innerHTML = "";
   recs.forEach(r => {
