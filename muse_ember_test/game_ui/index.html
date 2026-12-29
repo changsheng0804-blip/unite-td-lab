@@ -266,10 +266,29 @@
   body.manual .ana-demo{display:none!important}
   body.manual .ana-manual{display:block!important}
   body:not(.manual) .ana-manual{display:none!important}
-  #rulesPanel{display:none;position:fixed;top:60px;right:16px;width:min(430px,calc(100vw - 24px));max-height:calc(100dvh - 80px);
-    overflow-y:auto;z-index:60;background:rgba(255,255,255,.97);border:1px solid rgba(0,0,0,.12);border-radius:14px;
-    box-shadow:0 14px 36px rgba(30,32,48,.18);padding:14px 16px}
-  #rulesPanel .rules-title{margin:0 0 6px;font-size:14px;font-weight:700;color:#1d1d1f}
+  #rulesPanel{display:none;position:fixed;top:60px;right:16px;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 76px);
+    overflow-y:hidden;z-index:60;background:rgba(255,255,255,.97);border:1px solid rgba(0,0,0,.12);border-radius:14px;
+    box-shadow:0 14px 36px rgba(30,32,48,.18);padding:11px 14px}
+  #rulesPanel .rules-title{margin:0 0 4px;font-size:14px;font-weight:700;color:#1d1d1f}
+  .rules-demo{margin:2px 0 6px}
+  .rules-demo-head{display:flex;align-items:baseline;justify-content:space-between;min-height:18px}
+  .rules-demo-head .rd-step{font-size:12px;font-weight:700;color:#6e6e73}
+  .rules-demo-score{font-size:16px;font-weight:800;color:#b7791f;font-variant-numeric:tabular-nums}
+  .rules-demo-board{margin:4px auto 0;width:fit-content;display:grid;grid-template-columns:repeat(5,28px);gap:3px;padding:6px;border-radius:14px;background:linear-gradient(165deg,#f6ecd4,#ecdfc0 60%,#e0cfa8);border:1px solid rgba(120,100,50,.35)}
+  .rd-cell{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.35);box-shadow:inset 0 2px 3px rgba(255,255,255,.55),inset 0 -6px 0 rgba(0,0,0,.16),0 3px 7px rgba(60,50,20,.30)}
+  .rd-cell.empty{background:rgba(255,255,255,.35);border:1.5px dashed rgba(110,95,55,.4);box-shadow:none}
+  .rd-cell.v1{background:linear-gradient(180deg,#7db0f4,#4f8de6 42%,#3a6fd0)}
+  .rd-cell.v2{background:linear-gradient(180deg,#9fe3cb,#5fc7a8 42%,#45ad8f)}
+  .rd-cell.v3{background:linear-gradient(180deg,#a5dd6d,#74c33e 42%,#5da92e)}
+  .rd-cell.v4{background:linear-gradient(180deg,#f8bd63,#f09a35 42%,#dd7f1f)}
+  .rd-cell.v5{background:linear-gradient(180deg,#c48cf2,#a55eea 42%,#8f46d8)}
+  .rd-cell.v6{background:linear-gradient(180deg,#f58cab,#ec6592 42%,#dd4c79)}
+  .rd-cell.star{background:linear-gradient(180deg,#ffdf7a,#f7bd2e 45%,#eaa916)}
+  .rd-cell.pop{animation:popIn .4s ease}
+  .rd-cell.boom{animation:boomFlash .9s ease}
+  .rules-demo-cap{text-align:center;font-size:12px;color:#424245;margin-top:5px;min-height:16px}
+  .rules-watch{width:100%;margin-top:7px;background:#0071e3;border-color:#0071e3;color:#fff;font-weight:600;box-shadow:0 2px 8px rgba(0,113,227,.35)}
+  .rules-watch:hover{background:#0077ed}
   /* 窄屏与移动端响应式单栏布局（棋盘置顶、触控友好） */
   @media (max-width:899px),(max-height:479px),(orientation:portrait){
     html,body{height:auto;min-height:100%;overflow-y:auto;overflow-x:hidden}
@@ -453,14 +472,19 @@
 
 <div id="rulesPanel" role="dialog" aria-label="玩法说明">
   <p class="rules-title">玩法说明（30 秒看懂）</p>
-  <div style="font-size:13px;line-height:1.65;color:#424245">
-    <p style="margin:5px 0">· <b>怎么下</b>：每回合来 1 个单块或 1 对双块，点空格放下；双块先点 ① 号数字的格子、再点相邻的 ② 号。</p>
-    <p style="margin:5px 0">· <b>合并得分</b>：相同数字上下左右连成 <b>3 个以上</b>自动合并变大 1 号（落在最后放的那格），得分 = 数字 × 个数，如 3 个 2 → 变 3，得 +6，还可能连锁。</p>
-    <p style="margin:5px 0">· <b>星星</b>：6 合并成 ★；3 颗 ★ 连一起爆炸，<b>清掉周围 3×3 一圈</b>腾位（被炸的不计分）。</p>
-    <p style="margin:5px 0">· <b>结束</b>：结算完空格为 0 就结束；有空格就一定有地方放。</p>
-    <p style="margin:5px 0">· <b>重抽</b>：每局 3 次，换掉当前手牌，不占格、不扣回合。</p>
-    <p style="margin:5px 0">· <b>小窍门</b>：留连续空地、同数贴成团、星星留在中间——爆炸清的格子最多。支持方向键选格、Enter 落子、⌘/Ctrl+Z 撤销。</p>
+  <div class="rules-demo">
+    <div class="rules-demo-head"><span class="rd-step" id="rulesDemoStep"></span><span class="rules-demo-score" id="rulesDemoScore"></span></div>
+    <div class="rules-demo-board" id="rulesDemoBoard"></div>
+    <div class="rules-demo-cap" id="rulesDemoCap"></div>
   </div>
+  <div style="font-size:12.5px;line-height:1.5;color:#424245">
+    <p style="margin:3px 0">· <b>怎么下</b>：每回合来 1 个单块或 1 对双块，点空格放下；双块先点 ① 号、再点相邻的 ② 号。放下就焊死，不能移动。</p>
+    <p style="margin:3px 0">· <b>合并</b>：相同数字连成 <b>3 个以上</b>自动合并变大 1 号，得分 = 数字 × 个数，还可能连锁。</p>
+    <p style="margin:3px 0">· <b>星星</b>：6 合并成 ★；3 颗 ★ 连起来炸掉周围一圈，腾出空位继续玩。</p>
+    <p style="margin:3px 0">· <b>重抽</b>：每局 3 次，换掉当前手牌，不占格、不扣回合。</p>
+    <p style="margin:3px 0">· <b>目标</b>：活得久比多得分重要。留连续空地、同数贴成团、星星放中间，炸得最多。</p>
+  </div>
+  <button type="button" class="rules-watch" id="rulesWatchBtn">看 AI 下一局（30 秒看懂）</button>
 </div>
 
 
@@ -1289,6 +1313,55 @@ $("rulesBtn").onclick = ev => {
   const p = $("rulesPanel");
   p.style.display = p.style.display === "block" ? "none" : "block";
 };
+// ---- 玩法小演示：循环两帧组（合并 / 星爆），面板关了就停 ----
+let rulesDemoRunning = false;
+const RULES_DEMO_FRAMES = [
+  { step: "合并", cap: "先放两个 2", score: "", hold: 1100, cells: { 6:["v2","2"], 7:["v2","2"] } },
+  { step: "合并", cap: "第三个 2 连上，凑满三个", score: "", hold: 1100, pop: [8], cells: { 6:["v2","2"], 7:["v2","2"], 8:["v2","2"] } },
+  { step: "合并", cap: "合成一个 3，得分 = 数字 × 个数", score: "+6", hold: 1700, pop: [8], cells: { 8:["v3","3"] } },
+  { step: "星星", cap: "把三颗星养在中间，周围摆满", score: "", hold: 1400, cells: { 0:["v1","1"], 24:["v4","4"], 6:["v4","4"], 7:["v1","1"], 8:["v5","5"], 11:["star","★"], 12:["star","★"], 13:["star","★"], 16:["v6","6"], 17:["v3","3"], 18:["v2","2"] } },
+  { step: "星星", cap: "三颗星连起来：炸掉周围一圈，腾出空位继续玩", score: "+21", hold: 2000, boom: true, cells: { 0:["v1","1"], 24:["v4","4"] } },
+];
+function renderRulesDemo(fr) {
+  const board = $("rulesDemoBoard"); if (!board) return;
+  $("rulesDemoStep").textContent = fr.step;
+  $("rulesDemoScore").textContent = fr.score || "";
+  $("rulesDemoCap").textContent = fr.cap;
+  let html = "";
+  for (let i = 0; i < 25; i++) {
+    const c = fr.cells[i];
+    if (!c) { html += '<div class="rd-cell empty"></div>'; continue; }
+    const pop = (fr.pop && fr.pop.includes(i)) ? " pop" : "";
+    const boom = fr.boom ? " boom" : "";
+    html += `<div class="rd-cell ${c[0]}${pop}${boom}">${c[1]}</div>`;
+  }
+  board.innerHTML = html;
+}
+async function runRulesDemo() {
+  if (rulesDemoRunning) return;
+  rulesDemoRunning = true;
+  const panel = $("rulesPanel");
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  let fi = 0;
+  while (panel && panel.style.display === "block") {
+    const fr = RULES_DEMO_FRAMES[fi % RULES_DEMO_FRAMES.length];
+    renderRulesDemo(fr);
+    fi++;
+    await wait(fr.hold);
+  }
+  rulesDemoRunning = false;
+}
+{ const rb = $("rulesBtn");
+  if (rb) rb.addEventListener("click", () => { if ($("rulesPanel").style.display === "block") runRulesDemo(); });
+}
+{ const wb = $("rulesWatchBtn");
+  if (wb) wb.onclick = () => {
+    $("rulesPanel").style.display = "none";
+    setMode("demo");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (!document.body.classList.contains("playing")) $("autoBtn").click();
+  };
+}
 document.addEventListener("click", ev => {
   const p = $("rulesPanel");
   if (p && p.style.display === "block" && !p.contains(ev.target)) p.style.display = "none";
